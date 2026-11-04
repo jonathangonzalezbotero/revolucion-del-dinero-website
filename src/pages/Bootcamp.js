@@ -218,7 +218,16 @@ function Bootcamp() {
       const res = await fetch('/api/create-bootcamp-checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nombre, email, tel, amigoNombre, amigoTel, tier }),
+        body: JSON.stringify({
+          nombre,
+          email,
+          tel,
+          amigoNombre,
+          amigoTel,
+          tier,
+          empresa: empresaRef.current?.value || '',
+          startedAt: abiertoEnRef.current,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.url) throw new Error(data.error || 'No se pudo iniciar el pago.');
