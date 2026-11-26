@@ -7,7 +7,8 @@
 
 export const FECHA_LARGA = 'Sábado 28 de noviembre de 2026';
 export const FECHA_CORTA = 'Sáb 28 de nov. de 2026';
-export const HORARIO = '10:00 a 7-8:00pm';
+// Horario decidido por Jonathan el 9 nov: 10:00–20:00 (de 20:00 a 21:00 se recoge).
+export const HORARIO = '10:00 a 8:00pm';
 export const REGISTRO = '09:30';
 export const LUGAR = 'Gold Coast, Australia';
 

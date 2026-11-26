@@ -56,7 +56,7 @@ export const PRICE_IDS = {
 export const BOOTCAMP_INCLUIDO = {
   fecha: 'Sábado 28 de noviembre de 2026',
   fechaCorta: 'Sáb 28 de nov. de 2026',
-  horario: '10:00 a 19:00',
+  horario: '10:00 a 20:00',
   registro: '09:30',
   lugar: 'Australia',
   valorSuelto: 250,
