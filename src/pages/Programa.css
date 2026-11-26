@@ -1,0 +1,123 @@
+/*
+  Programas de un año — /ruta, /base y /circulo (src/pages/Programa.js).
+
+  La página reutiliza Bootcamp.css (.bc-*) y Circulo.css (.cir-*). Acá solo va lo propio,
+  siempre con prefijo .pg- y bajo .page-programa, por el mismo motivo que en esos dos
+  archivos: CRA importa el CSS de forma global.
+*/
+
+/* ---------- lista corta de "qué incluye" en el hero ---------- */
+.page-programa .pg-check {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.page-programa .pg-check li {
+  position: relative;
+  padding-left: 30px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.page-programa .pg-check li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 800;
+}
+.page-programa .pg-check li.pg-star::before {
+  content: "★";
+  background: #f4c56a;
+  color: var(--ink);
+}
+
+/* ---------- los tres caminos ---------- */
+.page-programa .pg-ladder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.page-programa .pg-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 30px 24px 24px;
+}
+.page-programa .pg-step-on {
+  border: 2px solid var(--emerald);
+  box-shadow: 0 18px 40px -24px rgba(15, 107, 79, .55);
+}
+.page-programa .pg-step-flag {
+  position: absolute;
+  top: -12px;
+  left: 22px;
+  background: var(--emerald);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.page-programa .pg-step h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+.page-programa .pg-step-price {
+  font-family: var(--font-display, inherit);
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+.page-programa .pg-step-price sup {
+  font-size: .5em;
+  top: -.7em;
+  margin-right: 2px;
+}
+.page-programa .pg-step-price em {
+  font-style: normal;
+  font-size: .38em;
+  font-weight: 700;
+  color: var(--ink-soft);
+  letter-spacing: .04em;
+}
+.page-programa .pg-step-sub {
+  margin: 8px 0 16px;
+  font-size: .88rem;
+  color: var(--ink-soft);
+}
+.page-programa .pg-step-res {
+  font-size: .97rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.page-programa .pg-step-res b { color: var(--ink); }
+.page-programa .pg-step-seg {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--emerald);
+  margin-bottom: 20px;
+}
+.page-programa .pg-step .btn { margin-top: auto; }
+
+@media (max-width: 860px) {
+  .page-programa .pg-ladder { grid-template-columns: 1fr; gap: 22px; }
+}

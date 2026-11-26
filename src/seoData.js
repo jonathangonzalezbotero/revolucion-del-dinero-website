@@ -69,7 +69,7 @@ const EVENTO_JSON_LD = {
 };
 
 const BOOTCAMP_TITLE = 'Bootcamp Financiero en Gold Coast · Sábado 28 de noviembre de 2026 | Revolución del Dinero';
-const BOOTCAMP_DESCRIPTION = 'Un día presencial en español para ordenar tu plata: tus números, tus deudas, tus hábitos y tu proyección del año. Sábado 28 de noviembre de 2026, de 10:00 a 19:00, en Gold Coast, Australia. $250 AUD por persona o $400 AUD para dos, con el curso completo «Proyección anual financiera» incluido.';
+const BOOTCAMP_DESCRIPTION = 'Un día presencial en español para ordenar tu plata: tus números, tus deudas, tus hábitos y tu proyección del año. Sábado 28 de noviembre de 2026, de 10:00 a 20:00, en Gold Coast, Australia. $250 AUD por persona o $400 AUD para dos, con el curso completo «Proyección anual financiera» incluido.';
 
 // Educación y formación — deliberadamente sin temario publicado. Ver la cabecera de
 // src/pages/Bootcamp.js.
@@ -79,7 +79,7 @@ const BOOTCAMP_JSON_LD = {
   name: 'Bootcamp Financiero — Revolución del Dinero',
   description: BOOTCAMP_DESCRIPTION,
   startDate: '2026-11-28T10:00:00+10:00',
-  endDate: '2026-11-28T19:00:00+10:00',
+  endDate: '2026-11-28T20:00:00+10:00',
   doorTime: '2026-11-28T09:30:00+10:00',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',
@@ -125,13 +125,16 @@ const BOOTCAMP_JSON_LD = {
 const BOOTCAMP_GRACIAS_TITLE = 'Tu lugar en el Bootcamp está confirmado | Revolución del Dinero';
 const BOOTCAMP_GRACIAS_DESCRIPTION = 'Confirmación de compra del Bootcamp Financiero del sábado 28 de noviembre de 2026 en Gold Coast, con el curso «Proyección anual financiera» incluido.';
 
-// Disclaimer legal obligatorio. Va en el pie de /circulo y /circulo/gracias, y en
-// /terminos. Jonathan no tiene licencia AFSL en Australia y opera bajo su ABN personal:
+// Disclaimer legal obligatorio. Va en /terminos y en el JSON-LD de los programas. Jonathan no tiene licencia AFSL en Australia y opera bajo su ABN personal:
 // esta línea es la que separa educación financiera general de asesoría sobre productos
 // financieros. Se declara una sola vez acá para que no pueda divergir entre páginas, y se
 // pinta legible (ver .cir-disclaimer), no gris sobre gris.
 const DISCLAIMER_AFSL = 'Revolución del Dinero ofrece educación financiera general. No damos asesoría sobre productos financieros específicos. Para decisiones sobre inversiones, seguros, superannuation, préstamos o impuestos, consulta a un profesional licenciado en Australia.';
 
+// CIRCULO_* describe la página anterior de /circulo (el "Círculo Presencial" de $1.000,
+// que hoy es Revolución Base). Solo lo usan src/pages/Circulo.js y CirculoGracias.js, que
+// se conservan como referencia y ya no tienen ruta. /circulo es ahora el Círculo Privado:
+// ver PROGRAMAS_SEO más abajo.
 const CIRCULO_TITLE = 'Círculo Presencial — Un año de acompañamiento financiero en español, en Australia | Revolución del Dinero';
 const CIRCULO_DESCRIPTION = 'Un año con Jonathan González y un grupo pequeño de latinos en Australia para ordenar tu plata: grupo privado de WhatsApp, sesiones mensuales en grupo, 4 sesiones uno a uno, el Bootcamp Financiero de noviembre y el evento «Libera tu potencial» de marzo, presenciales e incluidos. $1.000 AUD o 6 cuotas de $180. Todo en español.';
 
@@ -180,6 +183,71 @@ const CIRCULO_JSON_LD = {
 const CIRCULO_GRACIAS_TITLE = 'Ya estás en el Círculo Presencial | Revolución del Dinero';
 const CIRCULO_GRACIAS_DESCRIPTION = 'Confirmación de tu entrada al Círculo Presencial de Revolución del Dinero, con tu plan de pago, el enlace para agendar tu primera sesión uno a uno y la fecha del Bootcamp Financiero incluido.';
 
+// --- Los tres programas de un año (/ruta, /base, /circulo) -------------------------------
+//
+// Qué incluye cada uno sale de src/config/programas.js; acá va solo lo que leen Google,
+// WhatsApp y Meta. Se declaran como Service: son programas de un año, no una fecha. El
+// mismo texto está copiado en middleware.js, que corre en otro runtime y no puede
+// importar este archivo.
+function programaJsonLd({ nombre, path, description, individual, pareja }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `${nombre} — Revolución del Dinero`,
+    description,
+    serviceType: 'Programa de educación financiera en español',
+    inLanguage: 'es',
+    provider: {
+      '@type': 'Person',
+      name: 'Jonathan González Botero',
+      url: SITE_URL,
+    },
+    image: [DEFAULT_OG_IMAGE],
+    offers: [
+      {
+        '@type': 'Offer',
+        name: `${nombre} — Individual`,
+        price: String(individual),
+        priceCurrency: 'AUD',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE_URL}${path}`,
+      },
+      {
+        '@type': 'Offer',
+        name: `${nombre} — Para dos personas`,
+        price: String(pareja),
+        priceCurrency: 'AUD',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE_URL}${path}`,
+      },
+    ],
+    termsOfService: `${SITE_URL}/terminos`,
+    disclaimer: DISCLAIMER_AFSL,
+  };
+}
+
+const RUTA_DESCRIPTION = 'Las 7 etapas de la Ruta del Revolucionario en Skool, con una carpeta nueva cada dos semanas, Q&A mensual en vivo, la comunidad online, las plantillas y el curso «Proyección anual financiera». Un año, a tu ritmo, en español y desde cualquier país. $700 AUD, $1.000 para dos, o 6 cuotas de $126.';
+const BASE_DESCRIPTION = 'La Ruta del Revolucionario completa, una bienvenida 1:1 con Jonathan González, 12 mentorías grupales con tus números en pantalla, expertos invitados de Australia, 12 noches de Cashflow online, Revolución 360 y tu entrada al Bootcamp Financiero, presencial o en vivo. Un año, en español. $1.000 AUD, $1.500 para dos, o 6 cuotas de $180.';
+const PRIVADO_DESCRIPTION = 'Todo lo de Revolución Base, más 12 mentorías 1:1 de una hora con Jonathan González, una al mes, la Ruta del Emprendedor, la Libreta Revolución del Dinero y una entrada extra al Bootcamp Financiero. Un año, en español. $3.000 AUD, $4.500 para dos, o 6 cuotas de $540.';
+
+const PROGRAMAS_SEO = {
+  ruta: {
+    title: 'Ruta del Revolucionario — El camino completo para ordenar tu plata, online y en español | Revolución del Dinero',
+    description: RUTA_DESCRIPTION,
+    jsonLd: programaJsonLd({ nombre: 'Ruta del Revolucionario', path: '/ruta', description: RUTA_DESCRIPTION, individual: 700, pareja: 1000 }),
+  },
+  base: {
+    title: 'Revolución Base — La Ruta completa, con mentorías grupales y Bootcamp | Revolución del Dinero',
+    description: BASE_DESCRIPTION,
+    jsonLd: programaJsonLd({ nombre: 'Revolución Base', path: '/base', description: BASE_DESCRIPTION, individual: 1000, pareja: 1500 }),
+  },
+  privado: {
+    title: 'Círculo Privado — Un año con Jonathan González, uno a uno | Revolución del Dinero',
+    description: PRIVADO_DESCRIPTION,
+    jsonLd: programaJsonLd({ nombre: 'Círculo Privado', path: '/circulo', description: PRIVADO_DESCRIPTION, individual: 3000, pareja: 4500 }),
+  },
+};
+
 const TERMINOS_TITLE = 'Términos y política de reembolso | Revolución del Dinero';
 const TERMINOS_DESCRIPTION = 'Términos de compra y política de reembolso de los programas y eventos presenciales de Revolución del Dinero, en lenguaje llano.';
 
@@ -203,12 +271,30 @@ const ROUTES = [
     jsonLd: BOOTCAMP_JSON_LD,
   },
   {
+    path: '/ruta',
+    outputFile: 'ruta/index.html',
+    title: PROGRAMAS_SEO.ruta.title,
+    description: PROGRAMAS_SEO.ruta.description,
+    image: DEFAULT_OG_IMAGE,
+    jsonLd: PROGRAMAS_SEO.ruta.jsonLd,
+  },
+  {
+    path: '/base',
+    outputFile: 'base/index.html',
+    noindex: true,
+    title: PROGRAMAS_SEO.base.title,
+    description: PROGRAMAS_SEO.base.description,
+    image: DEFAULT_OG_IMAGE,
+    jsonLd: PROGRAMAS_SEO.base.jsonLd,
+  },
+  {
     path: '/circulo',
     outputFile: 'circulo/index.html',
-    title: CIRCULO_TITLE,
-    description: CIRCULO_DESCRIPTION,
+    noindex: true,
+    title: PROGRAMAS_SEO.privado.title,
+    description: PROGRAMAS_SEO.privado.description,
     image: DEFAULT_OG_IMAGE,
-    jsonLd: CIRCULO_JSON_LD,
+    jsonLd: PROGRAMAS_SEO.privado.jsonLd,
   },
 ];
 
@@ -232,6 +318,7 @@ module.exports = {
   CIRCULO_JSON_LD,
   CIRCULO_GRACIAS_TITLE,
   CIRCULO_GRACIAS_DESCRIPTION,
+  PROGRAMAS_SEO,
   DISCLAIMER_AFSL,
   TERMINOS_TITLE,
   TERMINOS_DESCRIPTION,

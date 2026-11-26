@@ -2,8 +2,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import Bootcamp from './pages/Bootcamp';
 import BootcampGracias from './pages/BootcampGracias';
-import Circulo from './pages/Circulo';
-import CirculoGracias from './pages/CirculoGracias';
+import Programa from './pages/Programa';
+import ProgramaGracias from './pages/ProgramaGracias';
 import Terminos from './pages/Terminos';
 import Checkin from './pages/Checkin';
 import useFacebookPixelPageView from './hooks/useFacebookPixelPageView';
@@ -25,8 +25,17 @@ function App() {
             a /bootcamp con un 308. Evento.js se conserva en el repo como referencia. */}
         <Route path="/bootcamp" element={<Bootcamp />} />
         <Route path="/bootcamp/gracias" element={<BootcampGracias />} />
-        <Route path="/circulo" element={<Circulo />} />
-        <Route path="/circulo/gracias" element={<CirculoGracias />} />
+        {/* Los tres programas de un año, una sola página (src/config/programas.js).
+            /circulo era el "Círculo Presencial" de $1.000 —hoy Revolución Base, en /base—
+            y pasó a ser el Círculo Privado. Circulo.js y CirculoGracias.js se conservan en
+            el repo como referencia, igual que Evento.js. `key` fuerza un formulario
+            limpio al saltar de un programa a otro desde "Los tres caminos". */}
+        <Route path="/ruta" element={<Programa key="ruta" programaId="ruta" />} />
+        <Route path="/ruta/gracias" element={<ProgramaGracias programaId="ruta" />} />
+        <Route path="/base" element={<Programa key="base" programaId="base" />} />
+        <Route path="/base/gracias" element={<ProgramaGracias programaId="base" />} />
+        <Route path="/circulo" element={<Programa key="privado" programaId="privado" />} />
+        <Route path="/circulo/gracias" element={<ProgramaGracias programaId="privado" />} />
         <Route path="/terminos" element={<Terminos />} />
         <Route path="/checkin" element={<Checkin />} />
       </Routes>

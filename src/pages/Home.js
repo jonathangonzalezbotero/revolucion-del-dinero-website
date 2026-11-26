@@ -7,8 +7,19 @@ import AboutSection from '../components/AboutSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import Seo from '../components/Seo';
-import { HOME_TITLE, HOME_DESCRIPTION, HOME_JSON_LD, SKOOL_URL } from '../seoData';
+import { HOME_TITLE, HOME_DESCRIPTION, HOME_JSON_LD } from '../seoData';
 import { FECHA_CORTA, HORARIO, LUGAR, PRECIO_INDIVIDUAL, PRECIO_PAREJA, CURSO_NOMBRE } from '../config/bootcamp';
+import { PROGRAMAS, NUMERO_CUOTAS } from '../config/programas';
+
+// Lo que muestra la tarjeta de la Ruta en la home. La lista completa vive en /ruta.
+// Base y el Círculo Privado no se muestran acá: se venden solo en el Bootcamp (decisión
+// de Jonathan, 26 nov 2026). Sus páginas existen para el QR de la sala.
+const RUTA_BULLETS = [
+  'Las 7 etapas, con una carpeta nueva cada dos semanas',
+  'Q&A mensual en vivo y la comunidad en Skool',
+  'El curso «Proyección anual financiera»',
+  '100% online, desde cualquier país',
+];
 
 const LOGO_URL = Logo;
 
@@ -107,7 +118,7 @@ function Home() {
           </nav>
           <div className="nav-cta">
             <Link to="/bootcamp" className="btn btn-outline">Bootcamp Financiero</Link>
-            <a href={SKOOL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-emerald">Unirme a la comunidad</a>
+            <a href="#comunidad" className="btn btn-emerald">Unirme a la comunidad</a>
           </div>
           <div className="burger" onClick={() => setMenuOpen((o) => !o)}>
             <span></span><span></span><span></span>
@@ -127,7 +138,6 @@ function Home() {
             <h1>Ganas más que allá. <span className="ital">¿Y tienes más</span> <span className="u">guardado?</span></h1>
             {/* <p className="lead">Soy Jonathan González. Te ayudo a reprogramar tu mente, administrar lo que ganas e invertir con confianza — para que dejes de trabajar 50–60 horas y aun así sentir que el dinero no alcanza.</p> */}
             <div className="hero-cta">
-              {/* <a href={SKOOL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-emerald btn-lg">Unirme a la comunidad <span className="ar">→</span></a> */}
               <Link to="/bootcamp" className="btn btn-outline btn-lg">Ir al Bootcamp Financiero</Link>
             </div>
           </div>
@@ -197,25 +207,26 @@ function Home() {
           <div className="sec-head center reveal">
             <span className="eyebrow" style={{ justifyContent: 'center' }}>Cómo trabajamos juntos</span>
             <h2>Por dónde puedes <span className="accent ital">empezar.</span></h2>
-            <p>Tres formas de entrar, según dónde estés viviendo y qué tanto te quieras meter.</p>
+            <p>Dos formas de entrar: a tu ritmo, desde cualquier país, o un sábado entero conmigo, acá en Australia.</p>
           </div>
-          <div className="offers">
+          {/*
+            Ruta del Revolucionario + Bootcamp. Base y el Círculo Privado se venden solo en
+            el Bootcamp (26 nov 2026): no se enlazan desde la web.
+          */}
+          <div className="offers offers-2">
             <div className="offer feat reveal">
               <div className="top">
-                <span className="kicker k-em">🌎 Empieza aquí</span>
-                <h3>Círculo Online</h3>
+                <span className="kicker k-em">🌎 Desde cualquier país</span>
+                <h3>{PROGRAMAS.ruta.nombre}</h3>
               </div>
-              <p className="desc">Para latinos que viven fuera de su país, estén donde estén. Aprendes a tu ritmo, con gente que va en la misma dirección. Es la puerta de entrada más fácil si no estás en Australia.</p>
+              <p className="desc">{PROGRAMAS.ruta.resumen} {PROGRAMAS.ruta.paraQuien}</p>
               <ul>
-                <li>Formación paso a paso en español</li>
-                <li>Comunidad activa que te impulsa</li>
-                <li>Recursos y plantillas prácticas</li>
-                <li>Acceso directo a las sesiones en vivo</li>
+                {RUTA_BULLETS.map((item) => <li key={item}>{item}</li>)}
               </ul>
               <div className="foot">
-                <div className="price"><span className="free">$50 USD/mes</span></div>
-                <div className="price-note">O $500 USD al año</div>
-                <a href={SKOOL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-emerald">Unirme en Skool →</a>
+                <div className="price"><span className="free">${PROGRAMAS.ruta.precios.individual.unico.anunciado} AUD</span></div>
+                <div className="price-note">O {NUMERO_CUOTAS} cuotas de ${PROGRAMAS.ruta.precios.individual.cuotas.mensual} · un año completo</div>
+                <Link to={PROGRAMAS.ruta.path} className="btn btn-emerald">Ver la Ruta →</Link>
               </div>
             </div>
             <div className="offer reveal">
@@ -234,36 +245,8 @@ function Home() {
                 <div className="price"><span className="free">${PRECIO_INDIVIDUAL} AUD</span></div>
                 <div className="price-note">O ${PRECIO_PAREJA} para dos · {FECHA_CORTA}</div>
                 <Link to="/bootcamp" className="btn btn-ink">Sí, reservar mi entrada →</Link>
-              </div>
-            </div>
-            {/*
-              Esta tarjeta existía antes de que /circulo existiera: no tenía precio, decía
-              "Cupos limitados" (que va contra la regla de no anunciar aforo) y su botón
-              abría el formulario de solicitud. Ahora lleva a la página del producto, con
-              su precio real. El modal de solicitud sigue existiendo para la mentoría.
-            */}
-            <div className="offer reveal">
-              <div className="top">
-                <span className="kicker k-soon">🎯 Programa de 1 año</span>
-                <h3>Círculo Presencial</h3>
-              </div>
-              <p className="desc">Un año de acompañamiento directo conmigo y con un grupo pequeño, en Australia, para trabajar esto a fondo y no solo enterarte de que existe.</p>
-              <ul>
-                <li>Un año completo desde el día que entras</li>
-                <li>El Bootcamp Financiero presencial incluido</li>
-                <li>Sesión mensual con todo el grupo</li>
-                <li>Sesiones uno a uno conmigo durante el año</li>
-              </ul>
-              <div className="foot">
-                <div className="price"><span className="free">$1.000 AUD</span></div>
-                <div className="price-note">O 6 cuotas de $180 · un año completo</div>
-                <Link to="/circulo" className="btn btn-ink">Ver el Círculo →</Link>
-                {/*
-                  Este botón era el único punto de entrada al modal de solicitud (y con él
-                  a /api/mentor-request y sus correos). Se conserva como vía secundaria
-                  para quien prefiere hablar antes de decidir: quitarlo dejaría muerto un
-                  formulario que funciona.
-                */}
+                {/* Único punto de entrada al modal de solicitud (/api/mentor-request). Se
+                    conserva para quien prefiere hablar antes de decidir. */}
                 <button type="button" className="ask-call" onClick={openMentorModal}>
                   ¿Prefieres que hablemos primero? Escríbeme
                 </button>
@@ -308,9 +291,9 @@ function Home() {
             <h2>Lo que más me <span className="accent ital">preguntan.</span></h2>
           </div>
           <div className="faq">
-            <details className="qa reveal"><summary>¿Necesito estar en Australia? <span className="pl">+</span></summary><div className="ans">Para el Círculo Online, no. Es <b>100% en español</b> y puedes entrar desde cualquier país. Los eventos presenciales y el Círculo Presencial sí son acá en Australia.</div></details>
+            <details className="qa reveal"><summary>¿Necesito estar en Australia? <span className="pl">+</span></summary><div className="ans">Para la Ruta del Revolucionario, no: es online, <b>100% en español</b>, y puedes entrar desde cualquier país. El Bootcamp Financiero sí es presencial, acá en Australia.</div></details>
             <details className="qa reveal"><summary>No soy bueno con los números, ¿esto es para mí? <span className="pl">+</span></summary><div className="ans">Esa frase es de las primeras que revisamos, porque casi siempre viene de la casa y no de la realidad. No hay matemáticas complicadas acá: sumar, restar y sacar porcentajes.</div></details>
-            <details className="qa reveal"><summary>¿Cuánto cuesta unirme? <span className="pl">+</span></summary><div className="ans">El Círculo Online cuesta <b>$50 USD al mes</b>, o $500 al año si prefieres pagarlo de una. El taller presencial son $10 AUD y admite dos personas.</div></details>
+            <details className="qa reveal"><summary>¿Cuánto cuesta unirme? <span className="pl">+</span></summary><div className="ans">La Ruta del Revolucionario cuesta <b>$700 AUD el año</b>, o $1.000 si entras con alguien, y se puede pagar en {NUMERO_CUOTAS} cuotas. El Bootcamp Financiero cuesta ${PRECIO_INDIVIDUAL} AUD, o ${PRECIO_PAREJA} para dos.</div></details>
             <details className="qa reveal"><summary>¿Qué voy a aprender exactamente? <span className="pl">+</span></summary><div className="ans">Las creencias sobre el dinero que traes de tu casa, qué es libertad financiera y cuál es tu número, cómo repartir lo que ganas cada mes, y cómo construir tu fondo de emergencia desde cero.</div></details>
           </div>
         </div>
@@ -325,7 +308,7 @@ function Home() {
               <h2>Únete a los que decidieron <span className="ital">tomar el control.</span></h2>
               <p>Adentro vas a encontrar el contenido, los encuentros en vivo y gente que está haciendo exactamente lo mismo que tú. Eso último es lo que más cuesta encontrar solo.</p>
               <div className="join-cta">
-                <a href={SKOOL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-lg">Unirme a la comunidad →</a>
+                <a href="#comunidad" className="btn btn-gold btn-lg">Unirme a la comunidad →</a>
                 <Link to="/bootcamp" className="btn btn-outline btn-lg" style={{ borderColor: 'rgba(246,241,231,.4)', color: 'var(--cream)' }}>Ir al Bootcamp Financiero</Link>
               </div>
             </div>
@@ -350,7 +333,7 @@ function Home() {
             </div>
             <div className="grp">
               <b>Empieza</b>
-              <a href={SKOOL_URL} target="_blank" rel="noopener noreferrer">Comunidad en Skool</a>
+              <Link to="/ruta">Ruta del Revolucionario</Link>
               <Link to="/bootcamp">Bootcamp Financiero</Link>
             </div>
           </div>

@@ -4,7 +4,7 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from '../seoData';
 
 export { SITE_URL, DEFAULT_OG_IMAGE };
 
-function Seo({ title, description, path = '/', image = DEFAULT_OG_IMAGE, type = 'website', jsonLd }) {
+function Seo({ title, description, path = '/', image = DEFAULT_OG_IMAGE, type = 'website', jsonLd, noindex = false }) {
   const url = `${SITE_URL}${path}`;
   const jsonLdList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 
@@ -23,6 +23,7 @@ function Seo({ title, description, path = '/', image = DEFAULT_OG_IMAGE, type = 
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       <meta property="og:type" content={type} />
       <meta property="og:url" content={url} />

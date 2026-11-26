@@ -2,10 +2,13 @@ const Stripe = require('stripe');
 const { syncPaidCheckoutSession } = require('./_lib/eventoRegistration');
 const { syncPaidBootcampSession } = require('./_lib/bootcampRegistration');
 const { syncPaidCirculoSession } = require('./_lib/circuloRegistration');
+const { syncPaidProgramaSession } = require('./_lib/programaRegistration');
+const { programaPorOferta } = require('./_lib/programas');
 const { cancelAtTrasCuotas } = require('./_lib/planCuotas');
 
-// Cuántas mensualidades se cobran en el plan en cuotas del Círculo. Tiene que coincidir
-// con NUMERO_CUOTAS de src/config/circulo.js, que es lo que anuncia la página.
+// Cuántas mensualidades se cobran en el plan en cuotas. Tiene que coincidir con
+// NUMERO_CUOTAS de src/config/programas.js (y de src/config/circulo.js), que es lo que
+// anuncian las páginas.
 const NUMERO_CUOTAS = 6;
 
 // Source of truth for "this person paid." Stripe calls this once a Checkout Session
@@ -46,11 +49,16 @@ module.exports = async (req, res) => {
 
   const session = event.data.object;
 
-  // One Stripe account, one webhook, three products — so the session has to be routed by
+  // One Stripe account, one webhook, several products — so the session has to be routed by
   // what it was sold as, or a Bootcamp or Círculo buyer would be tagged into the September
   // event's systeme.io automation. Only the newer pages set metadata.oferta; an event
   // session has no such key, so it falls through to exactly the path it has always taken.
   const oferta = session.metadata?.oferta;
+
+  // Ruta del Revolucionario, Revolución Base o Círculo Privado. La misma `oferta` llega
+  // desde las páginas (/ruta, /base, /circulo) y desde los 12 payment links de los QR,
+  // que la llevan en su metadata y Stripe la copia a la sesión.
+  const programa = programaPorOferta(oferta);
 
   // Best-effort CRM sync: always ack 200 to Stripe (no retries) so a systeme.io hiccup
   // never holds up or duplicates a registration. Anything not synced is logged so it can
@@ -59,6 +67,7 @@ module.exports = async (req, res) => {
     let result;
     if (oferta === 'bootcamp') result = await syncPaidBootcampSession(session);
     else if (oferta === 'circulo-presencial') result = await syncPaidCirculoSession(session);
+    else if (programa) result = await syncPaidProgramaSession(session, programa);
     else result = await syncPaidCheckoutSession(session);
 
     if (!result.synced) {
@@ -76,9 +85,14 @@ module.exports = async (req, res) => {
   // mes, el octavo y el noveno. Es un cargo no autorizado a alguien que pagó $1.000 —
   // disputa y reputación. Va después del sync del CRM y en su propio try, para que un
   // fallo del CRM no impida programar la cancelación ni al revés.
-  if (oferta === 'circulo-presencial' && session.mode === 'subscription' && session.subscription) {
+  //
+  // Vale para el Círculo Presencial (la página anterior de /circulo) y para los tres
+  // programas nuevos, vengan de la página o de un QR: una suscripción creada desde un
+  // payment link tampoco trae fecha de fin.
+  const esPlanEnCuotas = oferta === 'circulo-presencial' || Boolean(programa);
+  if (esPlanEnCuotas && session.mode === 'subscription' && session.subscription) {
     try {
-      await programarFinDeCuotas(stripe, session.subscription);
+      await programarFinDeCuotas(stripe, session.subscription, session.metadata);
     } catch (err) {
       // Se registra con prefijo identificable y con el ID de la suscripción, porque esto
       // hay que arreglarlo a mano en el dashboard si falla. No se le devuelve error a
@@ -100,7 +114,10 @@ module.exports = async (req, res) => {
 //
 // Idempotente: si la suscripción ya trae un `cancel_at`, no se toca. Stripe puede reenviar
 // el mismo evento, y reescribirlo no aportaría nada.
-async function programarFinDeCuotas(stripe, subscriptionId) {
+//
+// De paso copia la metadata de la sesión a la suscripción cuando esta viene vacía, que es
+// lo que pasa con los payment links: así en el dashboard se ve a qué programa pertenece.
+async function programarFinDeCuotas(stripe, subscriptionId, sessionMetadata) {
   const sub = await stripe.subscriptions.retrieve(subscriptionId);
 
   if (sub.cancel_at) {
@@ -111,10 +128,14 @@ async function programarFinDeCuotas(stripe, subscriptionId) {
   const anchor = sub.billing_cycle_anchor || sub.start_date || sub.created;
   const cancelAt = cancelAtTrasCuotas(anchor, NUMERO_CUOTAS);
 
-  await stripe.subscriptions.update(subscriptionId, { cancel_at: cancelAt });
+  const sinMetadata = !sub.metadata?.oferta && sessionMetadata?.oferta;
+  await stripe.subscriptions.update(subscriptionId, {
+    cancel_at: cancelAt,
+    ...(sinMetadata ? { metadata: sessionMetadata } : {}),
+  });
 
   console.log(
-    `stripe-webhook: cuotas del Círculo programadas — ${NUMERO_CUOTAS} cobros, suscripción ${subscriptionId}`,
+    `stripe-webhook: cuotas programadas — ${NUMERO_CUOTAS} cobros, suscripción ${subscriptionId}`,
     `se apaga el ${new Date(cancelAt * 1000).toISOString()}`,
   );
 }

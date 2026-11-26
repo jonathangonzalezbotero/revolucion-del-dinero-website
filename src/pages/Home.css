@@ -496,6 +496,13 @@ header:not(.scrolled) .burger span {
   gap: 24px
 }
 
+/* Dos tarjetas (Ruta + Bootcamp): Base y el Círculo Privado se venden solo en el Bootcamp. */
+.offers.offers-2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 880px;
+  margin: 0 auto
+}
+
 .offer {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -899,7 +906,8 @@ footer {
   }
 
   .pillars,
-  .offers {
+  .offers,
+  .offers.offers-2 {
     grid-template-columns: 1fr
   }
 

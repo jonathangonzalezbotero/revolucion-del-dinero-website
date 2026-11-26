@@ -1,4 +1,14 @@
 {
+  "headers": [
+    {
+      "source": "/base(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/circulo(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
   "redirects": [
     {
       "source": "/evento",
@@ -23,6 +33,22 @@
     {
       "source": "/bootcamp/",
       "destination": "/bootcamp/index.html"
+    },
+    {
+      "source": "/ruta",
+      "destination": "/ruta/index.html"
+    },
+    {
+      "source": "/ruta/",
+      "destination": "/ruta/index.html"
+    },
+    {
+      "source": "/base",
+      "destination": "/base/index.html"
+    },
+    {
+      "source": "/base/",
+      "destination": "/base/index.html"
     },
     {
       "source": "/circulo",

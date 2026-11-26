@@ -46,6 +46,7 @@ function buildHead(route) {
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" data-prerendered="true" />`,
     `<link rel="canonical" href="${url}" data-prerendered="true" />`,
+    route.noindex ? `<meta name="robots" content="noindex, nofollow" data-prerendered="true" />` : '',
     `<meta property="og:type" content="website" data-prerendered="true" />`,
     `<meta property="og:url" content="${url}" data-prerendered="true" />`,
     `<meta property="og:title" content="${title}" data-prerendered="true" />`,

@@ -20,12 +20,15 @@ import Logo from '../assets/images/logo.webp';
 import Seo from '../components/Seo';
 import { TERMINOS_TITLE, TERMINOS_DESCRIPTION } from '../seoData';
 import { FECHA_LARGA, HORARIO, LUGAR, PRECIO_INDIVIDUAL, PRECIO_PAREJA, COBRO_INDIVIDUAL, COBRO_PAREJA, CURSO_NOMBRE } from '../config/bootcamp';
-import { PRECIOS, NUMERO_CUOTAS, RECARGO_CUOTAS_PCT, CURSO_NEGOCIO, RITMO_CONTENIDO, EVENTO_MARZO, SESIONES_1A1 } from '../config/circulo';
+import { PROGRAMAS, ESCALERA, NUMERO_CUOTAS, RECARGO_CUOTAS_PCT } from '../config/programas';
+// El Círculo Presencial ya no se vende, pero sus condiciones siguen publicadas para quien
+// lo compró: ver la sección "compras anteriores" más abajo.
+import { PRECIOS as CIRCULO_PRESENCIAL, CURSO_NEGOCIO, RITMO_CONTENIDO, EVENTO_MARZO, SESIONES_1A1 } from '../config/circulo';
 
-// ⚠️ TODO PARA JONATHAN: no había ninguna dirección de contacto en el repositorio, así
-// que este valor es un supuesto. Cámbialo por la dirección real que lees a diario —
-// Stripe espera poder contactarte por acá en una disputa.
-const CONTACTO = 'hola@revoluciondeldinero.com';
+const pesos = (n) => n.toLocaleString('es-CO');
+
+// Correo de contacto para reembolsos y garantías: confirmado por Jonathan el 26 nov 2026.
+const CONTACTO = 'admin@revoluciondeldinero.com';
 
 function Terminos() {
   return (
@@ -41,7 +44,7 @@ function Terminos() {
           <div className="bc-legal-inner">
           <span className="bc-eyebrow">Lo legal, en lenguaje llano</span>
           <h1 style={{ marginTop: 16 }}>Términos y política de reembolso</h1>
-          <p className="bc-updated">Última actualización: septiembre de 2026</p>
+          <p className="bc-updated">Última actualización: noviembre de 2026</p>
 
           <p>
             Esta página está escrita en lenguaje llano a propósito: son las condiciones de
@@ -67,7 +70,7 @@ function Terminos() {
             <strong>No es asesoría sobre productos financieros</strong> y no debe tomarse
             como tal. Jonathan González Botero no está licenciado para dar asesoría sobre
             productos financieros en Australia y no la da. Nada de lo que se enseñe en el
-            Bootcamp, en el Círculo Presencial, en los eventos presenciales o en esta web
+            Bootcamp, en los programas de un año, en los eventos presenciales o en esta web
             constituye una recomendación personal sobre ningún producto financiero. Eso
             incluye las sesiones uno a uno: son para trabajar tu presupuesto, tus deudas,
             tus hábitos y cómo tienes organizadas tus cuentas, no para decidir qué producto
@@ -152,24 +155,153 @@ function Terminos() {
             es un producto aparte.
           </p>
 
-          <h2>El Círculo Presencial: qué es y qué cuesta</h2>
+          <h2>Los programas de un año: qué son y qué cuestan</h2>
+          <p>
+            Son tres: <strong>Ruta del Revolucionario</strong>, <strong>Revolución
+            Base</strong> y <strong>Círculo Privado</strong>. Los tres duran{' '}
+            <strong>un año</strong>, contado desde el día en que compras. Cada uno tiene su
+            propia lista de lo que incluye.
+          </p>
+          <ul>
+            {ESCALERA.map((id) => {
+              const p = PROGRAMAS[id];
+              const ind = p.precios.individual;
+              const par = p.precios.pareja;
+              return (
+                <li key={id}>
+                  <strong>{p.nombre}.</strong> Precio anunciado: ${pesos(ind.unico.anunciado)} AUD
+                  individual y ${pesos(par.unico.anunciado)} AUD para dos personas. En pago
+                  único se cobran ${pesos(ind.unico.cobro)} AUD y ${pesos(par.unico.cobro)} AUD
+                  respectivamente. En cuotas: {NUMERO_CUOTAS} pagos mensuales de $
+                  {pesos(ind.cuotas.mensual)} AUD (total ${pesos(ind.cuotas.total)}) o de $
+                  {pesos(par.cuotas.mensual)} AUD (total ${pesos(par.cuotas.total)}).
+                  Incluye: {p.incluye.map((item) => item.titulo).join('; ')}.
+                </li>
+              );
+            })}
+          </ul>
+          <ul>
+            <li>
+              <strong>Pago único:</strong> la diferencia entre el precio anunciado y lo que
+              se cobra es la comisión de la pasarela de pago y no se queda en Revolución del
+              Dinero.
+            </li>
+            <li>
+              <strong>En cuotas:</strong> el recargo del {RECARGO_CUOTAS_PCT}% es por
+              financiar el pago. <strong>La suscripción se cancela automáticamente después
+              del sexto cobro</strong>: no hay un séptimo pago y no tienes que cancelar
+              nada. Tu acceso es el año completo, no seis meses.
+            </li>
+            <li>
+              <strong>Para dos personas:</strong> cada una recibe su propio acceso, en su
+              propio correo.
+            </li>
+            <li>
+              <strong>Dónde:</strong> los programas son online. El contenido y la comunidad
+              viven en Skool. Revolución Base y el Círculo Privado tienen además un grupo de
+              WhatsApp; la Ruta del Revolucionario no.
+            </li>
+            <li>
+              <strong>Sobre el contenido de la Ruta del Revolucionario:</strong> el camino
+              tiene 7 etapas y se publica a un ritmo comprometido: una carpeta nueva cada
+              dos semanas. Lo que se compromete es esa cadencia de publicación. No se
+              promete que las 7 etapas estén disponibles el día que compras.
+            </li>
+            <li>
+              <strong>El Bootcamp Financiero</strong> (Revolución Base y Círculo Privado):
+              la entrada sirve presencial o en vivo online; no se entrega grabado. Si
+              compras el programa el mismo día del Bootcamp, ese día cuenta como tu entrada.
+            </li>
+            <li>
+              <strong>Los bonos de 48 horas</strong> (3 meses de Revolución 360 en la Ruta;
+              el curso «Empieza tu idea de negocio» en Revolución Base) son para quien
+              compra dentro de las 48 horas que se anuncian en la oferta.
+            </li>
+            <li>
+              <strong>Las mentorías 1:1 del Círculo Privado</strong> son 12, una al mes, de
+              una hora. La sesión que no se usa en su mes se pierde: no se acumula.
+            </li>
+            <li>
+              <strong>La Ruta del Inversionista</strong>, incluida en el Círculo Privado, se
+              suma a tu acceso cuando se publique.
+            </li>
+            <li>
+              <strong>Qué no incluye:</strong> el almuerzo del Bootcamp, los
+              desplazamientos a los eventos presenciales, ni ningún servicio de asesoría
+              sobre productos financieros.
+            </li>
+            <li>
+              <strong>Renovación:</strong> no hay renovación automática. Al terminar el año,
+              si quieres seguir, puedes renovar por <strong>3 años al mismo precio que
+              pagaste al entrar</strong>. En el Círculo Privado la renovación es de
+              $5.000 AUD por 3 años. Si no renuevas, el acceso termina y no se cobra nada
+              más.
+            </li>
+          </ul>
+
+          <h2>La garantía: Ruta del Revolucionario</h2>
+          <p>
+            <strong>Garantía de 30 días.</strong> Si en los primeros 30 días haces las
+            etapas de Despertar y Claridad y no tienes claro a dónde se va tu plata, te
+            devolvemos tu dinero. Escríbenos a <a href={`mailto:${CONTACTO}`}>{CONTACTO}</a>{' '}
+            dentro de esos 30 días y lo procesamos.
+          </p>
+
+          <h2>La garantía doble: Revolución Base y Círculo Privado</h2>
+          <p>
+            <strong>1. Garantía de 30 días.</strong> Si en los primeros 30 días haces las
+            etapas de Despertar y Claridad y no tienes claro a dónde se va tu plata, te
+            devolvemos tu dinero. Escríbenos a <a href={`mailto:${CONTACTO}`}>{CONTACTO}</a>{' '}
+            dentro de esos 30 días y lo procesamos.
+          </p>
+          <p>
+            <strong>2. Garantía de los 12 meses.</strong> Si sigues la ruta, vas a las
+            mentorías y a los 12 meses no tienes tu colchón armado y tu primer portafolio
+            andando, nos sentamos tú y Jonathan a revisar tu plan completo y encontrar dónde
+            falló. Esta segunda parte no es un reembolso: es una revisión completa de tu
+            plan.
+          </p>
+
+          <h2>Cómo pedir tu dinero de vuelta: programas de un año</h2>
+          <p>
+            Pasados los 30 días no devolvemos el año en curso, porque a esa altura ya hay
+            trabajo hecho contigo. Pero si tu situación cambia de verdad — te vas del país,
+            te cambia la visa, se te complica la vida — escríbenos y lo hablamos caso por
+            caso. Preferimos resolverlo hablando que escondernos detrás de una cláusula.
+          </p>
+          <p>
+            Si compraste <strong>en cuotas</strong> y se aprueba el reembolso dentro de los
+            30 días, se devuelve lo cobrado hasta ese momento y se cancela la suscripción de
+            inmediato, sin cobros posteriores.
+          </p>
+          <p>
+            Si tenemos que cancelar el programa, te devolvemos la parte proporcional del año
+            que no se haya prestado, sin que tengas que pedirlo.
+          </p>
+
+          <h2>El Círculo Presencial (compras anteriores)</h2>
+          <p>
+            El Círculo Presencial ya no se vende: hoy se llama Revolución Base, con otras
+            condiciones. Si compraste el Círculo Presencial, estas siguen siendo tus
+            condiciones, tal como estaban el día de tu compra.
+          </p>
           <ul>
             <li><strong>Qué es:</strong> un programa de acompañamiento en grupo de <strong>un año</strong>, contado desde el día en que compras.</li>
             <li>
-              <strong>Precios anunciados:</strong> ${PRECIOS['circulo-individual'].unico.anunciado} AUD
-              individual y ${PRECIOS['circulo-pareja'].unico.anunciado} AUD para dos personas, en pago único.
+              <strong>Precios anunciados:</strong> ${CIRCULO_PRESENCIAL['circulo-individual'].unico.anunciado} AUD
+              individual y ${CIRCULO_PRESENCIAL['circulo-pareja'].unico.anunciado} AUD para dos personas, en pago único.
             </li>
             <li>
-              <strong>Lo que se cobra en pago único:</strong> ${PRECIOS['circulo-individual'].unico.cobro} AUD
-              y ${PRECIOS['circulo-pareja'].unico.cobro} AUD respectivamente. La diferencia es la
+              <strong>Lo que se cobra en pago único:</strong> ${CIRCULO_PRESENCIAL['circulo-individual'].unico.cobro} AUD
+              y ${CIRCULO_PRESENCIAL['circulo-pareja'].unico.cobro} AUD respectivamente. La diferencia es la
               comisión de la pasarela de pago y no se queda en Revolución del Dinero.
             </li>
             <li>
               <strong>En cuotas:</strong> {NUMERO_CUOTAS} pagos mensuales de $
-              {PRECIOS['circulo-individual'].cuotas.mensual} AUD (total $
-              {PRECIOS['circulo-individual'].cuotas.total}) o de $
-              {PRECIOS['circulo-pareja'].cuotas.mensual} AUD (total $
-              {PRECIOS['circulo-pareja'].cuotas.total}). El recargo del {RECARGO_CUOTAS_PCT}% es
+              {CIRCULO_PRESENCIAL['circulo-individual'].cuotas.mensual} AUD (total $
+              {CIRCULO_PRESENCIAL['circulo-individual'].cuotas.total}) o de $
+              {CIRCULO_PRESENCIAL['circulo-pareja'].cuotas.mensual} AUD (total $
+              {CIRCULO_PRESENCIAL['circulo-pareja'].cuotas.total}). El recargo del {RECARGO_CUOTAS_PCT}% es
               por financiar el pago. <strong>La suscripción se cancela automáticamente
               después del sexto cobro</strong>: no hay un séptimo pago y no tienes que
               cancelar nada. Tu acceso es el año completo, no seis meses.

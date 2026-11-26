@@ -9,12 +9,12 @@
 // this only intercepts requests whose User-Agent matches a known crawler.
 //
 // Keep HOME_HTML / BOOTCAMP_HTML / CIRCULO_HTML's title/description/JSON-LD in sync with
-// src/pages/Home.js, Bootcamp.js and Circulo.js (via src/components/Seo.js) if
+// src/pages/Home.js, Bootcamp.js and Programa.js (via src/components/Seo.js) if
 // that copy changes — this file can't share code with the React bundle since
 // it runs in a separate Edge runtime.
 
 export const config = {
-  matcher: ['/', '/bootcamp', '/circulo'],
+  matcher: ['/', '/bootcamp', '/ruta', '/base', '/circulo'],
 };
 
 const SITE_URL = 'https://www.revoluciondeldinero.com';
@@ -30,7 +30,7 @@ function safeJsonLd(obj) {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
 
-function page({ title, description, path, image = OG_IMAGE, type = 'website', jsonLd, heading, body }) {
+function page({ title, description, path, image = OG_IMAGE, type = 'website', jsonLd, heading, body, noindex = false }) {
   const url = `${SITE_URL}${path}`;
   const jsonLdList = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 
@@ -41,7 +41,7 @@ function page({ title, description, path, image = OG_IMAGE, type = 'website', js
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${title}</title>
 <meta name="description" content="${description}" />
-<link rel="canonical" href="${url}" />
+<link rel="canonical" href="${url}" />${noindex ? '\n<meta name="robots" content="noindex, nofollow" />' : ''}
 <meta property="og:type" content="${type}" />
 <meta property="og:url" content="${url}" />
 <meta property="og:site_name" content="Revolución del Dinero" />
@@ -89,7 +89,7 @@ const HOME_HTML = page({
 // la página real: esto es lo que WhatsApp, Meta y Google leen del enlace /bootcamp, así
 // que es texto publicado con el mismo peso que el de src/pages/Bootcamp.js.
 const BOOTCAMP_DESCRIPTION =
-  'Un día presencial en español para ordenar tu plata: tus números, tus deudas, tus hábitos y tu proyección del año. Sábado 28 de noviembre de 2026, de 10:00 a 19:00, en Gold Coast, Australia. $250 AUD por persona o $400 AUD para dos, con el curso completo «Proyección anual financiera» incluido.';
+  'Un día presencial en español para ordenar tu plata: tus números, tus deudas, tus hábitos y tu proyección del año. Sábado 28 de noviembre de 2026, de 10:00 a 20:00, en Gold Coast, Australia. $250 AUD por persona o $400 AUD para dos, con el curso completo «Proyección anual financiera» incluido.';
 
 const BOOTCAMP_HTML = page({
   title: 'Bootcamp Financiero en Gold Coast · Sábado 28 de noviembre de 2026 | Revolución del Dinero',
@@ -103,7 +103,7 @@ const BOOTCAMP_HTML = page({
     name: 'Bootcamp Financiero — Revolución del Dinero',
     description: BOOTCAMP_DESCRIPTION,
     startDate: '2026-11-28T10:00:00+10:00',
-    endDate: '2026-11-28T19:00:00+10:00',
+    endDate: '2026-11-28T20:00:00+10:00',
     doorTime: '2026-11-28T09:30:00+10:00',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
@@ -138,53 +138,90 @@ const BOOTCAMP_HTML = page({
   },
 });
 
-// Sin conteo de contenido y sin lenguaje de asesoría sobre productos financieros, igual
-// que la página real: esto es lo que WhatsApp, Meta y Google leen del enlace /circulo.
-const CIRCULO_DESCRIPTION =
-  'Un año con Jonathan González y un grupo pequeño de latinos en Australia para ordenar tu plata: comunidad privada, sesiones mensuales en grupo, sesiones uno a uno y el Bootcamp Financiero presencial incluido. $1.000 AUD o 6 cuotas de $180. Todo en español.';
+// Los tres programas de un año. Mismos textos que PROGRAMAS_SEO de src/seoData.js: esto es
+// lo que WhatsApp, Meta y Google leen de los enlaces /ruta, /base y /circulo.
+const DISCLAIMER =
+  'Revolución del Dinero ofrece educación financiera general. No damos asesoría sobre productos financieros específicos. Para decisiones sobre inversiones, seguros, superannuation, préstamos o impuestos, consulta a un profesional licenciado en Australia.';
 
-const CIRCULO_HTML = page({
-  title: 'Círculo Presencial — Un año de acompañamiento financiero en español, en Australia | Revolución del Dinero',
-  description: CIRCULO_DESCRIPTION,
+function programaPage({ nombre, path, title, description, individual, pareja, noindex = false }) {
+  return page({
+    noindex,
+    title,
+    description,
+    path,
+    heading: title.replace(' | Revolución del Dinero', ''),
+    body: description,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: `${nombre} — Revolución del Dinero`,
+      description,
+      serviceType: 'Programa de educación financiera en español',
+      inLanguage: 'es',
+      provider: { '@type': 'Person', name: 'Jonathan González Botero', url: SITE_URL },
+      image: [OG_IMAGE],
+      offers: [
+        {
+          '@type': 'Offer',
+          name: `${nombre} — Individual`,
+          price: String(individual),
+          priceCurrency: 'AUD',
+          availability: 'https://schema.org/InStock',
+          url: `${SITE_URL}${path}`,
+        },
+        {
+          '@type': 'Offer',
+          name: `${nombre} — Para dos personas`,
+          price: String(pareja),
+          priceCurrency: 'AUD',
+          availability: 'https://schema.org/InStock',
+          url: `${SITE_URL}${path}`,
+        },
+      ],
+      termsOfService: `${SITE_URL}/terminos`,
+      disclaimer: DISCLAIMER,
+    },
+  });
+}
+
+const RUTA_HTML = programaPage({
+  nombre: 'Ruta del Revolucionario',
+  path: '/ruta',
+  title: 'Ruta del Revolucionario — El camino completo para ordenar tu plata, online y en español | Revolución del Dinero',
+  description:
+    'Las 7 etapas de la Ruta del Revolucionario en Skool, con una carpeta nueva cada dos semanas, Q&A mensual en vivo, la comunidad online, las plantillas y el curso «Proyección anual financiera». Un año, a tu ritmo, en español y desde cualquier país. $700 AUD, $1.000 para dos, o 6 cuotas de $126.',
+  individual: 700,
+  pareja: 1000,
+});
+
+const BASE_HTML = programaPage({
+  nombre: 'Revolución Base',
+  path: '/base',
+  title: 'Revolución Base — La Ruta completa, con mentorías grupales y Bootcamp | Revolución del Dinero',
+  description:
+    'La Ruta del Revolucionario completa, una bienvenida 1:1 con Jonathan González, 12 mentorías grupales con tus números en pantalla, expertos invitados de Australia, 12 noches de Cashflow online, Revolución 360 y tu entrada al Bootcamp Financiero, presencial o en vivo. Un año, en español. $1.000 AUD, $1.500 para dos, o 6 cuotas de $180.',
+  individual: 1000,
+  pareja: 1500,
+  noindex: true, // se vende solo en el Bootcamp
+});
+
+// /circulo era el "Círculo Presencial" de $1.000 (hoy Revolución Base, en /base). Desde el
+// 26 nov 2026 es el Círculo Privado.
+const CIRCULO_HTML = programaPage({
+  nombre: 'Círculo Privado',
   path: '/circulo',
-  heading: 'Círculo Presencial — Un año de acompañamiento financiero en español, en Australia',
-  body: CIRCULO_DESCRIPTION,
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Círculo Presencial — Revolución del Dinero',
-    description: CIRCULO_DESCRIPTION,
-    serviceType: 'Programa de educación financiera y acompañamiento en grupo',
-    inLanguage: 'es',
-    areaServed: { '@type': 'Place', name: 'Gold Coast, Queensland, Australia' },
-    provider: { '@type': 'Person', name: 'Jonathan González Botero', url: SITE_URL },
-    image: [OG_IMAGE],
-    offers: [
-      {
-        '@type': 'Offer',
-        name: 'Círculo Presencial — Individual',
-        price: '1000',
-        priceCurrency: 'AUD',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/circulo`,
-      },
-      {
-        '@type': 'Offer',
-        name: 'Círculo Presencial — Para dos personas',
-        price: '1500',
-        priceCurrency: 'AUD',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/circulo`,
-      },
-    ],
-    termsOfService: `${SITE_URL}/terminos`,
-    disclaimer:
-      'Revolución del Dinero ofrece educación financiera general. No damos asesoría sobre productos financieros específicos. Para decisiones sobre inversiones, seguros, superannuation, préstamos o impuestos, consulta a un profesional licenciado en Australia.',
-  },
+  title: 'Círculo Privado — Un año con Jonathan González, uno a uno | Revolución del Dinero',
+  description:
+    'Todo lo de Revolución Base, más 12 mentorías 1:1 de una hora con Jonathan González, una al mes, la Ruta del Emprendedor, la Libreta Revolución del Dinero y una entrada extra al Bootcamp Financiero. Un año, en español. $3.000 AUD, $4.500 para dos, o 6 cuotas de $540.',
+  individual: 3000,
+  pareja: 4500,
+  noindex: true, // se vende solo en el Bootcamp
 });
 
 const CRAWLER_PAGES = {
   '/bootcamp': BOOTCAMP_HTML,
+  '/ruta': RUTA_HTML,
+  '/base': BASE_HTML,
   '/circulo': CIRCULO_HTML,
 };
 
