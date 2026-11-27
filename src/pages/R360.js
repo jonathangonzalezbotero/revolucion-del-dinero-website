@@ -319,11 +319,12 @@ function R360() {
       <section className="r3-sec" id="precio">
         <div className="r3-wrap r3-price-wrap">
           <div className="r3-head r3-reveal">
-            <span className="r3-eyebrow">Precio</span>
-            <h2>Empiezas por un dólar.</h2>
+            <span className="r3-eyebrow">Muy pronto</span>
+            <h2>Empiezas a usarla en diciembre.</h2>
+            <p>La fecha exacta te la doy yo. Esto es lo que va a costar cuando abra.</p>
           </div>
           <div className="r3-price r3-reveal">
-            <span className="r3-label">El primer mes</span>
+            <span className="r3-label">Cuando abra, el primer mes</span>
             <div className="r3-price-big">US$1</div>
             <p className="r3-price-after">Después, <b>US$8 al mes</b> o <b>US$80 al año</b>.</p>
             <ul>
@@ -332,7 +333,7 @@ function R360() {
               <li>Proyección de 12 meses</li>
               <li>Academia, retos y racha</li>
             </ul>
-            <p className="r3-note">Se cobra en dólares estadounidenses. Necesitas una tarjeta para registrarte.</p>
+            <p className="r3-note">Se cobra en dólares estadounidenses.</p>
           </div>
           <div className="r3-aviso r3-reveal">
             <b>¿Eres de Revolución Base o del Círculo Privado?</b>
