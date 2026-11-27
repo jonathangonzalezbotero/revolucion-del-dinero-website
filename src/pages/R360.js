@@ -18,9 +18,8 @@ import Seo from '../components/Seo';
 import { R360_TITLE, R360_DESCRIPTION } from '../seoData';
 import './R360.css';
 
-// ⚠️ PENDIENTE PARA JONATHAN: dónde se registra la gente. Hoy apunta a donde va a vivir
-// la app; cámbialo si el enlace de registro es otro.
-const APP_URL = 'https://app.revoluciondeldinero.com';
+// Sin botones de registro todavía (Jonathan, 27 nov 2026): la página muestra la app, no la
+// vende. Cuando se abra el registro, los botones apuntan a https://app.revoluciondeldinero.com.
 
 const IMG = '/360';
 
@@ -199,7 +198,6 @@ function R360() {
           <nav className="r3-nav-links">
             <a href="#funciones">Funciones</a>
             <a href="#precio">Precio</a>
-            <a href={APP_URL} className="r3-btn r3-btn-sm">Empezar por US$1</a>
           </nav>
         </div>
       </header>
@@ -214,7 +212,6 @@ function R360() {
             nota del celular. Revolución 360 la pone toda en un solo lugar.
           </p>
           <div className="r3-hero-cta">
-            <a href={APP_URL} className="r3-btn r3-btn-yellow">Empezar por US$1</a>
             <a href="#funciones" className="r3-link-light">Ver cómo funciona ›</a>
           </div>
         </div>
@@ -335,7 +332,6 @@ function R360() {
               <li>Proyección de 12 meses</li>
               <li>Academia, retos y racha</li>
             </ul>
-            <a href={APP_URL} className="r3-btn r3-btn-block">Empezar por US$1</a>
             <p className="r3-note">Se cobra en dólares estadounidenses. Necesitas una tarjeta para registrarte.</p>
           </div>
           <div className="r3-aviso r3-reveal">
@@ -349,7 +345,6 @@ function R360() {
       <section className="r3-final">
         <div className="r3-wrap r3-reveal">
           <h2>Deja de adivinar <span className="r3-ital">a dónde se va tu plata.</span></h2>
-          <a href={APP_URL} className="r3-btn">Empezar por US$1</a>
         </div>
       </section>
 
