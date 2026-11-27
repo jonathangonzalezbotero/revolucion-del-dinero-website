@@ -5,6 +5,7 @@ import BootcampGracias from './pages/BootcampGracias';
 import Programa from './pages/Programa';
 import ProgramaGracias from './pages/ProgramaGracias';
 import Terminos from './pages/Terminos';
+import R360 from './pages/R360';
 import Checkin from './pages/Checkin';
 import useFacebookPixelPageView from './hooks/useFacebookPixelPageView';
 
@@ -36,6 +37,7 @@ function App() {
         <Route path="/base/gracias" element={<ProgramaGracias programaId="base" />} />
         <Route path="/circulo" element={<Programa key="privado" programaId="privado" />} />
         <Route path="/circulo/gracias" element={<ProgramaGracias programaId="privado" />} />
+        <Route path="/360" element={<R360 />} />
         <Route path="/terminos" element={<Terminos />} />
         <Route path="/checkin" element={<Checkin />} />
       </Routes>

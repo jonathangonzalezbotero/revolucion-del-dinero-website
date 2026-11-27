@@ -35,6 +35,14 @@
       "destination": "/bootcamp/index.html"
     },
     {
+      "source": "/360",
+      "destination": "/360/index.html"
+    },
+    {
+      "source": "/360/",
+      "destination": "/360/index.html"
+    },
+    {
       "source": "/ruta",
       "destination": "/ruta/index.html"
     },

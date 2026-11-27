@@ -248,6 +248,10 @@ const PROGRAMAS_SEO = {
   },
 };
 
+// /360 — Revolución 360, la app.
+const R360_TITLE = 'Revolución 360 — Tu plata, por fin, en un solo lugar | Revolución del Dinero';
+const R360_DESCRIPTION = 'Tu plan del año, tus metas, tus deudas y tus inversiones en una sola app, en español y pensada para quien vive entre dos países. US$1 el primer mes; después US$8 al mes o US$80 al año.';
+
 const TERMINOS_TITLE = 'Términos y política de reembolso | Revolución del Dinero';
 const TERMINOS_DESCRIPTION = 'Términos de compra y política de reembolso de los programas y eventos presenciales de Revolución del Dinero, en lenguaje llano.';
 
@@ -269,6 +273,14 @@ const ROUTES = [
     description: BOOTCAMP_DESCRIPTION,
     image: DEFAULT_OG_IMAGE,
     jsonLd: BOOTCAMP_JSON_LD,
+  },
+  {
+    path: '/360',
+    outputFile: '360/index.html',
+    title: R360_TITLE,
+    description: R360_DESCRIPTION,
+    image: DEFAULT_OG_IMAGE,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: R360_TITLE, description: R360_DESCRIPTION, url: `${SITE_URL}/360`, inLanguage: 'es' },
   },
   {
     path: '/ruta',
@@ -319,6 +331,8 @@ module.exports = {
   CIRCULO_GRACIAS_TITLE,
   CIRCULO_GRACIAS_DESCRIPTION,
   PROGRAMAS_SEO,
+  R360_TITLE,
+  R360_DESCRIPTION,
   DISCLAIMER_AFSL,
   TERMINOS_TITLE,
   TERMINOS_DESCRIPTION,
