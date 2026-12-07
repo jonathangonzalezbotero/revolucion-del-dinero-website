@@ -27,8 +27,8 @@ const PASOS = [
   {
     id: 'inicio',
     eyebrow: 'Inicio',
-    titulo: 'Cada mañana sabes cuánto puedes gastar hoy.',
-    texto: 'Abres la app y ves cuánto te sobra este mes, qué falta por pagar y cuánto puedes gastar hoy sin salirte de tu plan. Se acabó revisar el app del banco en la noche sin saber qué hacer con lo que ves.',
+    titulo: 'Cada mañana sabes qué te falta por pagar.',
+    texto: 'Abres la app y ves cuánto te sobra este mes, qué se paga hoy y qué falta por pagar. Se acabó revisar el app del banco en la noche sin saber qué hacer con lo que ves.',
   },
   {
     id: 'plan',
@@ -84,7 +84,7 @@ const HECHO = [
   { img: 'il-billetera.webp', titulo: 'Tu plata en un solo lugar', texto: 'Bancos, tarjetas y efectivo, en una sola vista.' },
   { img: 'il-meta.webp', titulo: 'Metas con fecha', texto: 'Sabes cuánto apartar cada mes para llegar.' },
   { img: 'il-racha.webp', titulo: 'El hábito', texto: 'Una racha semanal que te recuerda volver.' },
-  { img: 'il-seguridad.webp', titulo: 'Sin conectar tu banco', texto: 'Tú decides qué pones. Escríbelo o importa tu extracto.' },
+  { img: 'il-seguridad.webp', titulo: 'Sin conectar tu banco', texto: 'Tú decides qué pones. Lo escribes tú: nadie entra a tus cuentas.' },
   { img: 'il-planta.webp', titulo: 'Academia incluida', texto: 'Cómo usar la app y cómo manejar tu dinero.' },
   { img: 'il-calendario.webp', titulo: 'Para quien vive entre dos países', texto: 'En español, de tú, pensado para quien manda plata a casa.' },
 ];
