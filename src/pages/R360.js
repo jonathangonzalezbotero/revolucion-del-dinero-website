@@ -2,9 +2,9 @@
  * /360 — Revolución 360, la app.
  *
  * Página de producto al estilo de las páginas de Apple: el teléfono se queda quieto y las
- * pantallas cambian mientras haces scroll. Las pantallas salen del mockup de la app
- * (artifact "App de finanzas personales — mockup"), renderizadas a imagen con datos de
- * demostración: sin el nombre ni el negocio de Jonathan, cifras ilustrativas.
+ * pantallas cambian mientras haces scroll. Las pantallas son capturas de la app real
+ * (8 dic 2026) con una persona de demostración: sin el nombre ni el negocio de Jonathan,
+ * cifras ilustrativas.
  *
  * Diseño: sistema de diseño de Revolución del Dinero (papel, tinta, amarillo #F2CD00,
  * Newsreader + Geist). Un solo bloque oscuro por página: el hero.
@@ -18,8 +18,9 @@ import Seo from '../components/Seo';
 import { R360_TITLE, R360_DESCRIPTION } from '../seoData';
 import './R360.css';
 
-// Sin botones de registro todavía (Jonathan, 27 nov 2026): la página muestra la app, no la
-// vende. Cuando se abra el registro, los botones apuntan a https://app.revoluciondeldinero.com.
+// La app ya está abierta (Jonathan, 8 dic 2026): los botones llevan al registro.
+const APP_URL = 'https://app.revoluciondeldinero.com/registro';
+const ENTRAR_URL = 'https://app.revoluciondeldinero.com/entrar';
 
 const IMG = '/360';
 
@@ -29,6 +30,12 @@ const PASOS = [
     eyebrow: 'Inicio',
     titulo: 'Cada mañana sabes qué te falta por pagar.',
     texto: 'Abres la app y ves cuánto te sobra este mes, qué se paga hoy y qué falta por pagar. Se acabó revisar el app del banco en la noche sin saber qué hacer con lo que ves.',
+  },
+  {
+    id: 'hoy',
+    eyebrow: 'Hoy',
+    titulo: 'Pagas algo, lo marcas, y ya.',
+    texto: 'Marcas el arriendo como pagado y la app hace el resto: sale la plata de tu cuenta, baja la deuda si era una cuota y sube tu meta si era un ahorro. No tienes que anotar cada café ni cuadrar nada a mano.',
   },
   {
     id: 'plan',
@@ -46,19 +53,19 @@ const PASOS = [
     id: 'deudas',
     eyebrow: 'Deudas e impuestos',
     titulo: 'Tus deudas, con fecha de salida.',
-    texto: 'Cuánto debes, cuánto pagas cada mes y cuándo termina cada una. Y si cobras con ABN, te ayuda a apartar lo de los impuestos para que no te coja por sorpresa.',
+    texto: 'Cuánto debes, cuánto pagas cada mes y cuándo termina cada una. Con cada cuota ves cuánto se fue en intereses y cuánto bajó de verdad la deuda. Y si cobras con ABN, te ayuda a apartar lo de los impuestos para que no te coja por sorpresa.',
   },
   {
     id: 'inversiones',
     eyebrow: 'Inversiones',
     titulo: 'Lo que tienes invertido, sin hojas de Excel.',
-    texto: 'Tus ETF, tu super, tu cripto: cuánto pusiste y cuánto vale hoy, todo junto. Lo escribes tú, sin conectar tu banco.',
+    texto: 'Tus ETF, tu super, tu cripto y hasta tu apartamento: cuánto pusiste y cuánto vale hoy, todo junto. Lo escribes tú, sin conectar tu banco.',
   },
   {
     id: 'cierre',
     eyebrow: 'Cierre de mes',
     titulo: 'Cierras el mes en cinco minutos.',
-    texto: 'Una vez al mes la app te pregunta qué quedó pendiente, comparas con tu plan y ajustas el mes que viene. El mes ya no se acaba sin que sepas qué pasó.',
+    texto: 'Una vez al mes la app te pregunta qué quedó pendiente, revisas tus saldos contra el banco y ajustas el mes que viene. El mes ya no se acaba sin que sepas qué pasó.',
   },
   {
     id: 'diagnostico',
@@ -198,6 +205,8 @@ function R360() {
           <nav className="r3-nav-links">
             <a href="#funciones">Funciones</a>
             <a href="#precio">Precio</a>
+            <a href={ENTRAR_URL}>Entrar</a>
+            <a href={APP_URL} className="r3-btn r3-btn-sm">Empezar por US$1</a>
           </nav>
         </div>
       </header>
@@ -212,6 +221,7 @@ function R360() {
             nota del celular. Revolución 360 la pone toda en un solo lugar.
           </p>
           <div className="r3-hero-cta">
+            <a href={APP_URL} className="r3-btn r3-btn-yellow">Empezar por US$1</a>
             <a href="#funciones" className="r3-link-light">Ver cómo funciona ›</a>
           </div>
         </div>
@@ -319,12 +329,11 @@ function R360() {
       <section className="r3-sec" id="precio">
         <div className="r3-wrap r3-price-wrap">
           <div className="r3-head r3-reveal">
-            <span className="r3-eyebrow">Muy pronto</span>
-            <h2>Empiezas a usarla en diciembre.</h2>
-            <p>La fecha exacta te la doy yo. Esto es lo que va a costar cuando abra.</p>
+            <span className="r3-eyebrow">Precio</span>
+            <h2>Empiezas por un dólar.</h2>
           </div>
           <div className="r3-price r3-reveal">
-            <span className="r3-label">Cuando abra, el primer mes</span>
+            <span className="r3-label">El primer mes</span>
             <div className="r3-price-big">US$1</div>
             <p className="r3-price-after">Después, <b>US$8 al mes</b> o <b>US$80 al año</b>.</p>
             <ul>
@@ -333,7 +342,8 @@ function R360() {
               <li>Proyección de 12 meses</li>
               <li>Academia, retos y racha</li>
             </ul>
-            <p className="r3-note">Se cobra en dólares estadounidenses.</p>
+            <a href={APP_URL} className="r3-btn r3-btn-block">Empezar por US$1</a>
+            <p className="r3-note">Se cobra en dólares estadounidenses. Necesitas una tarjeta para registrarte.</p>
           </div>
           <div className="r3-aviso r3-reveal">
             <b>¿Eres de Revolución Base o del Círculo Privado?</b>
@@ -346,6 +356,7 @@ function R360() {
       <section className="r3-final">
         <div className="r3-wrap r3-reveal">
           <h2>Deja de adivinar <span className="r3-ital">a dónde se va tu plata.</span></h2>
+          <a href={APP_URL} className="r3-btn">Empezar por US$1</a>
         </div>
       </section>
 
