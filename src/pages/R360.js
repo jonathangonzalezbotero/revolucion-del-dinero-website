@@ -47,19 +47,19 @@ const PASOS = [
     id: 'metas',
     eyebrow: 'Metas',
     titulo: 'Ahorra sabiendo para qué.',
-    texto: 'El viaje a Colombia, el fondo de emergencia, la deuda que te quieres sacar de encima. Cada meta con su fecha, lo que llevas y el ritmo al que vas a llegar.',
+    texto: 'El viaje que llevas años aplazando, el fondo de emergencia, la deuda que te quieres sacar de encima. Cada meta con su fecha, lo que llevas y el ritmo al que vas a llegar.',
   },
   {
     id: 'deudas',
     eyebrow: 'Deudas e impuestos',
     titulo: 'Tus deudas, con fecha de salida.',
-    texto: 'Cuánto debes, cuánto pagas cada mes y cuándo termina cada una. Con cada cuota ves cuánto se fue en intereses y cuánto bajó de verdad la deuda. Y si cobras con ABN, te ayuda a apartar lo de los impuestos para que no te coja por sorpresa.',
+    texto: 'Cuánto debes, cuánto pagas cada mes y cuándo termina cada una. Con cada cuota ves cuánto se fue en intereses y cuánto bajó de verdad la deuda. Y si trabajas por tu cuenta, te ayuda a apartar lo de los impuestos para que no te coja por sorpresa.',
   },
   {
     id: 'inversiones',
     eyebrow: 'Inversiones',
     titulo: 'Lo que tienes invertido, sin hojas de Excel.',
-    texto: 'Tus ETF, tu super, tu cripto y hasta tu apartamento: cuánto pusiste y cuánto vale hoy, todo junto. Lo escribes tú, sin conectar tu banco.',
+    texto: 'Tus ETF, tu fondo de pensión, tu cripto y hasta tu apartamento: cuánto pusiste y cuánto vale hoy, todo junto. Lo escribes tú, sin conectar tu banco.',
   },
   {
     id: 'cierre',
@@ -93,7 +93,7 @@ const HECHO = [
   { img: 'il-racha.webp', titulo: 'El hábito', texto: 'Una racha semanal que te recuerda volver.' },
   { img: 'il-seguridad.webp', titulo: 'Sin conectar tu banco', texto: 'Tú decides qué pones. Lo escribes tú: nadie entra a tus cuentas.' },
   { img: 'il-planta.webp', titulo: 'Academia incluida', texto: 'Empiezas con la guía de la app; las clases de plata van llegando.' },
-  { img: 'il-calendario.webp', titulo: 'Para quien vive entre dos países', texto: 'En español, de tú, pensado para quien manda plata a casa.' },
+  { img: 'il-calendario.webp', titulo: 'En tu moneda, a tu ritmo', texto: 'Eliges tu moneda y cada cuánto te pagan. En español y de tú.' },
 ];
 
 const FRASE = 'Vas a hacer tu plan del año, vas a cerrar cada mes y te vas a dar cuenta de a dónde se va tu plata antes de que se vaya.';
@@ -217,8 +217,8 @@ function R360() {
           <img className="r3-hero-logo" src={`${IMG}/logo-360-oscuro.png`} alt="Revolución 360" />
           <h1>Tu plata, por fin, <span className="r3-ital">en un solo lugar.</span></h1>
           <p>
-            Te fuiste para que tu vida cambiara, y tu plata vive en tres bancos, dos países y una
-            nota del celular. Revolución 360 la pone toda en un solo lugar.
+            Tu plata vive en tres bancos, dos tarjetas y una nota del celular. Revolución 360 la
+            pone toda en un solo lugar.
           </p>
           <div className="r3-hero-cta">
             <a href={APP_URL} className="r3-btn r3-btn-yellow">Empezar por US$1</a>
@@ -292,7 +292,7 @@ function R360() {
         <div className="r3-wrap">
           <div className="r3-head r3-reveal">
             <span className="r3-eyebrow">Hecho para ti</span>
-            <h2>Pensado para quien no sabe en qué país va a estar en tres años.</h2>
+            <h2>No tienes que saber de finanzas para poner tu plata en orden.</h2>
           </div>
           <div className="r3-bento">
             {HECHO.map((h) => (
