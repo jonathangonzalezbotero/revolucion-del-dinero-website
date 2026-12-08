@@ -83,7 +83,7 @@ const PASOS = [
     id: 'academia',
     eyebrow: 'Academia y retos',
     titulo: 'Aprendes y, esta vez, no lo sueltas.',
-    texto: 'Clases cortas para usar la app y manejar tu plata, retos de 7 y de 30 días y una racha que te hace volver. El presupuesto que empiezas en enero ya no se queda en febrero.',
+    texto: 'Una guía para arrancar con la app, retos de 7 y de 30 días y una racha que te hace volver. Las clases de plata van llegando de a poco. El presupuesto que empiezas en enero ya no se queda en febrero.',
   },
 ];
 
@@ -92,7 +92,7 @@ const HECHO = [
   { img: 'il-meta.webp', titulo: 'Metas con fecha', texto: 'Sabes cuánto apartar cada mes para llegar.' },
   { img: 'il-racha.webp', titulo: 'El hábito', texto: 'Una racha semanal que te recuerda volver.' },
   { img: 'il-seguridad.webp', titulo: 'Sin conectar tu banco', texto: 'Tú decides qué pones. Lo escribes tú: nadie entra a tus cuentas.' },
-  { img: 'il-planta.webp', titulo: 'Academia incluida', texto: 'Cómo usar la app y cómo manejar tu dinero.' },
+  { img: 'il-planta.webp', titulo: 'Academia incluida', texto: 'Empiezas con la guía de la app; las clases de plata van llegando.' },
   { img: 'il-calendario.webp', titulo: 'Para quien vive entre dos países', texto: 'En español, de tú, pensado para quien manda plata a casa.' },
 ];
 
