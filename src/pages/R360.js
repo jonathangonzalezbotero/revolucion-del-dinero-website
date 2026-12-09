@@ -35,7 +35,7 @@ const PASOS = [
     id: 'hoy',
     eyebrow: 'Por pagar',
     titulo: 'Pagas algo, lo marcas, y ya.',
-    texto: 'En Inicio ves lo que te toca pagar. Marcas el arriendo como pagado, ahí mismo, y la app hace el resto: sale la plata de tu cuenta, baja la deuda si era una cuota y sube tu meta si era un ahorro. No tienes que anotar cada café ni cuadrar nada a mano.',
+    texto: 'En Inicio ves lo que te toca pagar. Marcas el alquiler como pagado, ahí mismo, y la app hace el resto: sale el dinero de tu cuenta, baja la deuda si era una cuota y sube tu meta si era un ahorro. No tienes que anotar cada café ni cuadrar nada a mano.',
   },
   {
     id: 'plan',
@@ -59,7 +59,7 @@ const PASOS = [
     id: 'inversiones',
     eyebrow: 'Inversiones',
     titulo: 'Lo que tienes invertido, sin hojas de Excel.',
-    texto: 'Tus ETF, tu fondo de pensión, tu cripto y hasta tu apartamento: cuánto pusiste y cuánto vale hoy, todo junto. Lo escribes tú, sin conectar tu banco.',
+    texto: 'Tus ETF, tu fondo de pensión, tu cripto y hasta tu casa: cuánto pusiste y cuánto vale hoy, todo junto. Lo escribes tú, sin conectar tu banco.',
   },
   {
     id: 'cierre',
@@ -70,7 +70,7 @@ const PASOS = [
   {
     id: 'diagnostico',
     eyebrow: 'Tu diagnóstico',
-    titulo: 'Lo que nadie te había dicho de tu plata.',
+    titulo: 'Lo que nadie te había dicho de tu dinero.',
     texto: 'Cuánto te sobra, cuánto ahorras, cuánto se te va en deudas y cuántos meses aguantas sin sueldo. En palabras, con tu siguiente paso, y sin regañarte.',
   },
   {
@@ -90,7 +90,7 @@ const HECHO = [
   { img: 'il-calendario.webp', titulo: 'Se ajusta a cómo te pagan', texto: 'Semanal, quincenal o mensual, y en tu moneda: tu plan se arma con eso.' },
 ];
 
-const FRASE = 'Vas a hacer tu plan del año, vas a cerrar cada mes y te vas a dar cuenta de a dónde se va tu plata antes de que se vaya.';
+const FRASE = 'Vas a hacer tu plan del año, vas a cerrar cada mes y te vas a dar cuenta de a dónde se va tu dinero antes de que se vaya.';
 
 const prefiereQuieto = () =>
   typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -209,10 +209,10 @@ function R360() {
       <section className="r3-hero" ref={heroRef}>
         <div className="r3-wrap r3-hero-text">
           <img className="r3-hero-logo" src={`${IMG}/logo-360-oscuro.png`} alt="Revolución 360" />
-          <h1>Tu plata, por fin, <span className="r3-ital">en un solo lugar.</span></h1>
+          <h1>Tu dinero, por fin, <span className="r3-ital">en un solo lugar.</span></h1>
           <p>
-            Tu plata vive en tres bancos, dos tarjetas y una nota del celular. Revolución 360 la
-            pone toda en un solo lugar.
+            Tu dinero vive en tres bancos, dos tarjetas y una nota del teléfono. Revolución 360 lo
+            pone todo en un solo lugar.
           </p>
           <div className="r3-hero-cta">
             <a href={APP_URL} className="r3-btn r3-btn-yellow">Empezar por US$1</a>
@@ -286,7 +286,7 @@ function R360() {
         <div className="r3-wrap">
           <div className="r3-head r3-reveal">
             <span className="r3-eyebrow">Hecho para ti</span>
-            <h2>No tienes que saber de finanzas para poner tu plata en orden.</h2>
+            <h2>No tienes que saber de finanzas para poner tu dinero en orden.</h2>
           </div>
           <div className="r3-bento">
             {HECHO.map((h) => (
@@ -304,14 +304,14 @@ function R360() {
       <section className="r3-laptop-sec" ref={laptopRef}>
         <div className="r3-wrap">
           <div className="r3-head r3-reveal">
-            <span className="r3-eyebrow">También en tu computador</span>
+            <span className="r3-eyebrow">También en tu computadora</span>
             <h2>Y cuando quieras verlo en grande, <span className="r3-ital">también.</span></h2>
-            <p>La misma app en el computador, con todo tu año a la vista.</p>
+            <p>La misma app en la computadora, con todo tu año a la vista.</p>
           </div>
           <div className="r3-laptop">
             <div className="r3-laptop-lid">
               <div className="r3-laptop-screen">
-                <img src={`${IMG}/d-inicio.webp`} alt="Revolución 360 en el computador" loading="lazy" />
+                <img src={`${IMG}/d-inicio.webp`} alt="Revolución 360 en la computadora" loading="lazy" />
               </div>
             </div>
             <div className="r3-laptop-base" aria-hidden="true" />
@@ -348,7 +348,7 @@ function R360() {
       {/* ---------- CIERRE ---------- */}
       <section className="r3-final">
         <div className="r3-wrap r3-reveal">
-          <h2>Deja de adivinar <span className="r3-ital">a dónde se va tu plata.</span></h2>
+          <h2>Deja de adivinar <span className="r3-ital">a dónde se va tu dinero.</span></h2>
           <a href={APP_URL} className="r3-btn">Empezar por US$1</a>
         </div>
       </section>

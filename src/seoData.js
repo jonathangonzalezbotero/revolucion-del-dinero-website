@@ -249,7 +249,7 @@ const PROGRAMAS_SEO = {
 };
 
 // /360 — Revolución 360, la app.
-const R360_TITLE = 'Revolución 360 — Tu plata, por fin, en un solo lugar | Revolución del Dinero';
+const R360_TITLE = 'Revolución 360 — Tu dinero, por fin, en un solo lugar | Revolución del Dinero';
 // Imagen para compartir: escena hecha en Higgsfield + captura de Inicio + logo (1200x630).
 const R360_OG_IMAGE = `${SITE_URL}/360/og-360.jpg`;
 const R360_DESCRIPTION = 'Tu plan del año, tus metas, tus deudas y tus inversiones en una sola app, en español y sin conectar tu banco. US$1 el primer mes; después US$8 al mes o US$80 al año.';
