@@ -15,7 +15,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../components/Seo';
-import { R360_TITLE, R360_DESCRIPTION } from '../seoData';
+import { R360_TITLE, R360_DESCRIPTION, R360_OG_IMAGE } from '../seoData';
 import './R360.css';
 
 // La app ya está abierta (Jonathan, 8 dic 2026): los botones llevan al registro.
@@ -188,7 +188,7 @@ function R360() {
 
   return (
     <div className="r3">
-      <Seo title={R360_TITLE} description={R360_DESCRIPTION} path="/360" />
+      <Seo title={R360_TITLE} description={R360_DESCRIPTION} path="/360" image={R360_OG_IMAGE} />
       <Helmet>
         <link
           rel="stylesheet"

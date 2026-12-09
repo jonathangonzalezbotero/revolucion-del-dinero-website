@@ -250,6 +250,8 @@ const PROGRAMAS_SEO = {
 
 // /360 — Revolución 360, la app.
 const R360_TITLE = 'Revolución 360 — Tu plata, por fin, en un solo lugar | Revolución del Dinero';
+// Imagen para compartir: escena hecha en Higgsfield + captura de Inicio + logo (1200x630).
+const R360_OG_IMAGE = `${SITE_URL}/360/og-360.jpg`;
 const R360_DESCRIPTION = 'Tu plan del año, tus metas, tus deudas y tus inversiones en una sola app, en español y sin conectar tu banco. US$1 el primer mes; después US$8 al mes o US$80 al año.';
 
 const TERMINOS_TITLE = 'Términos y política de reembolso | Revolución del Dinero';
@@ -279,7 +281,7 @@ const ROUTES = [
     outputFile: '360/index.html',
     title: R360_TITLE,
     description: R360_DESCRIPTION,
-    image: DEFAULT_OG_IMAGE,
+    image: R360_OG_IMAGE,
     jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: R360_TITLE, description: R360_DESCRIPTION, url: `${SITE_URL}/360`, inLanguage: 'es' },
   },
   {
@@ -333,6 +335,7 @@ module.exports = {
   PROGRAMAS_SEO,
   R360_TITLE,
   R360_DESCRIPTION,
+  R360_OG_IMAGE,
   DISCLAIMER_AFSL,
   TERMINOS_TITLE,
   TERMINOS_DESCRIPTION,
