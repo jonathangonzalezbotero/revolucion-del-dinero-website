@@ -28,8 +28,8 @@ const PASOS = [
   {
     id: 'inicio',
     eyebrow: 'Inicio',
-    titulo: 'Cada mañana sabes qué te falta por pagar.',
-    texto: 'Abres la app y ves cuánto te sobra este mes, qué se paga hoy y qué falta por pagar. Se acabó revisar el app del banco en la noche sin saber qué hacer con lo que ves.',
+    titulo: 'Abres la app y sabes cómo vas.',
+    texto: 'Cuánto entra y cuánto sale este mes, cuánto te falta por pagar y cuánto tienes en total. Se acabó abrir la app del banco en la noche sin saber qué hacer con lo que ves.',
   },
   {
     id: 'hoy',
@@ -41,19 +41,19 @@ const PASOS = [
     id: 'plan',
     eyebrow: 'Plan anual',
     titulo: 'Tu año completo, en una sola pantalla.',
-    texto: 'Vas a poner lo que entra y lo que sale, mes a mes, y desde enero vas a saber cuánto te sobra en el año. Si eres de los que solo quieren planear, con esto ya tienes.',
+    texto: 'Anotas lo que entra y lo que sale cada mes y, desde enero, ves cuánto te va a sobrar en el año. Si solo quieres planear, con esto ya tienes.',
   },
   {
     id: 'metas',
     eyebrow: 'Metas',
     titulo: 'Ahorra sabiendo para qué.',
-    texto: 'El viaje que llevas años aplazando, el fondo de emergencia, la deuda que te quieres sacar de encima. Cada meta con su fecha, lo que llevas y el ritmo al que vas a llegar.',
+    texto: 'El viaje que llevas años aplazando, el fondo de emergencia, la deuda que te quieres sacar de encima. Cada meta con su fecha, lo que llevas y cuándo llegas si sigues a este ritmo.',
   },
   {
     id: 'deudas',
     eyebrow: 'Deudas e impuestos',
     titulo: 'Tus deudas, con fecha de salida.',
-    texto: 'Cuánto debes, cuánto pagas cada mes y cuándo termina cada una. Con cada cuota ves cuánto se fue en intereses y cuánto bajó de verdad la deuda. Y si trabajas por tu cuenta, te ayuda a apartar lo de los impuestos para que no te coja por sorpresa.',
+    texto: 'Cuánto debes, cuánto pagas cada mes y cuándo termina cada una. Con cada cuota ves cuánto se fue en intereses y cuánto bajó de verdad la deuda. Y si trabajas por tu cuenta, te ayuda a apartar lo de los impuestos para que no te tome por sorpresa.',
   },
   {
     id: 'inversiones',
@@ -77,17 +77,17 @@ const PASOS = [
     id: 'academia',
     eyebrow: 'Academia y retos',
     titulo: 'Aprendes y, esta vez, no lo sueltas.',
-    texto: 'Una guía para arrancar con la app, retos de 7 y de 30 días y una racha que te hace volver. Las clases de plata van llegando de a poco. El presupuesto que empiezas en enero ya no se queda en febrero.',
+    texto: 'Una guía para arrancar con la app, retos de 7 y de 30 días y una racha semanal. Las clases cortas las vamos sumando. Así, el presupuesto que empiezas en enero no se queda en febrero.',
   },
 ];
 
 const HECHO = [
-  { img: 'il-billetera.webp', titulo: 'Tu plata en un solo lugar', texto: 'Bancos, tarjetas y efectivo, en una sola vista.' },
-  { img: 'il-meta.webp', titulo: 'Metas con fecha', texto: 'Sabes cuánto apartar cada mes para llegar.' },
-  { img: 'il-racha.webp', titulo: 'El hábito', texto: 'Una racha semanal que te recuerda volver.' },
-  { img: 'il-seguridad.webp', titulo: 'Sin conectar tu banco', texto: 'Tú decides qué pones. Lo escribes tú: nadie entra a tus cuentas.' },
-  { img: 'il-planta.webp', titulo: 'Academia incluida', texto: 'Empiezas con la guía de la app; las clases de plata van llegando.' },
-  { img: 'il-calendario.webp', titulo: 'En tu moneda, a tu ritmo', texto: 'Eliges tu moneda y cada cuánto te pagan. En español y de tú.' },
+  { img: 'il-billetera.webp', titulo: 'Todo junto, por fin', texto: 'Bancos, tarjetas, efectivo y deudas en una sola pantalla.' },
+  { img: 'il-meta.webp', titulo: 'Metas con fecha', texto: 'Le pones fecha a tu meta y sabes cuánto apartar cada mes.' },
+  { img: 'il-racha.webp', titulo: 'Para que no lo sueltes', texto: 'Retos cortos y una racha semanal que te traen de vuelta.' },
+  { img: 'il-seguridad.webp', titulo: 'Sin las claves de tu banco', texto: 'Tú anotas lo que quieres. Nadie entra a tus cuentas.' },
+  { img: 'il-planta.webp', titulo: 'Aprendes mientras la usas', texto: 'Una guía para arrancar y clases cortas que vamos sumando.' },
+  { img: 'il-calendario.webp', titulo: 'Se ajusta a cómo te pagan', texto: 'Semanal, quincenal o mensual, y en tu moneda: tu plan se arma con eso.' },
 ];
 
 const FRASE = 'Vas a hacer tu plan del año, vas a cerrar cada mes y te vas a dar cuenta de a dónde se va tu plata antes de que se vaya.';
