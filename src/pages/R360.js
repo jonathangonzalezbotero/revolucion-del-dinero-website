@@ -33,9 +33,9 @@ const PASOS = [
   },
   {
     id: 'hoy',
-    eyebrow: 'Hoy',
+    eyebrow: 'Por pagar',
     titulo: 'Pagas algo, lo marcas, y ya.',
-    texto: 'Marcas el arriendo como pagado y la app hace el resto: sale la plata de tu cuenta, baja la deuda si era una cuota y sube tu meta si era un ahorro. No tienes que anotar cada café ni cuadrar nada a mano.',
+    texto: 'En Inicio ves lo que te toca pagar. Marcas el arriendo como pagado, ahí mismo, y la app hace el resto: sale la plata de tu cuenta, baja la deuda si era una cuota y sube tu meta si era un ahorro. No tienes que anotar cada café ni cuadrar nada a mano.',
   },
   {
     id: 'plan',
@@ -72,12 +72,6 @@ const PASOS = [
     eyebrow: 'Tu diagnóstico',
     titulo: 'Lo que nadie te había dicho de tu plata.',
     texto: 'Cuánto te sobra, cuánto ahorras, cuánto se te va en deudas y cuántos meses aguantas sin sueldo. En palabras, con tu siguiente paso, y sin regañarte.',
-  },
-  {
-    id: 'proyeccion',
-    eyebrow: 'Proyección',
-    titulo: 'Tus próximos 12 meses, antes de vivirlos.',
-    texto: '¿Y si pierdo un ingreso? ¿Y si dejo de aportar a algo? Mueves una pieza y ves de una qué le pasa a tu saldo.',
   },
   {
     id: 'academia',
@@ -339,7 +333,6 @@ function R360() {
             <ul>
               <li>Plan anual, metas, deudas, inversiones y cuentas</li>
               <li>Cierre de mes guiado y tu diagnóstico</li>
-              <li>Proyección de 12 meses</li>
               <li>Academia, retos y racha</li>
             </ul>
             <a href={APP_URL} className="r3-btn r3-btn-block">Empezar por US$1</a>
