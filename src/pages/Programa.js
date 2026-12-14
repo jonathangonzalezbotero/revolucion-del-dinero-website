@@ -72,7 +72,7 @@ function enviarContactoAlCrm(payload) {
 
 const pesos = (n) => n.toLocaleString('es-CO');
 
-function Programa({ programaId }) {
+function Programa({ programaId, soloPago = false }) {
   const programa = PROGRAMAS[programaId];
   const seo = PROGRAMAS_SEO[programaId];
 
@@ -213,59 +213,8 @@ function Programa({ programaId }) {
     }
   };
 
-  return (
-    <div className="page-bootcamp page-circulo page-programa">
-      <Seo title={seo.title} description={seo.description} path={programa.path} jsonLd={seo.jsonLd} noindex={!programa.publico} />
-
-      <div className="bc-ann">
-        {programa.nombre} · <b>Un año completo desde el día que entras</b>
-      </div>
-
-      {/* ---------- HERO + TARJETA DE COMPRA ---------- */}
-      <section className="bc-hero">
-        <div className="bc-hero-bg">
-          <video src="/videos/hero-bg.mp4" poster="/videos/hero-bg-poster.webp" autoPlay muted loop playsInline />
-        </div>
-
-        <div className="wrap bc-hero-grid">
-          <div className="bc-hero-copy">
-            <span className="bc-badge">{programa.badge}</span>
-            <h1>{programa.titular}</h1>
-            <p className="bc-lead">{programa.lead}</p>
-
-            <div className="bc-hero-cta">
-              <button type="button" className="btn btn-gold btn-block btn-lg" onClick={irAComprar}>
-                {programa.cta}
-              </button>
-            </div>
-
-            <div className="bc-meta-row">
-              <div className="bc-chip">
-                <div className="bc-chip-head"><small>Dónde</small></div>
-                <b>Online, en Skool</b>
-              </div>
-              <div className="bc-chip">
-                <div className="bc-chip-head"><small>Cuánto dura</small></div>
-                <b>Un año</b>
-              </div>
-              <div className="bc-chip bc-chip-price">
-                <div className="bc-chip-head"><small>Qué cuesta</small></div>
-                <b>
-                  ${pesos(individual.unico.anunciado)} · o {NUMERO_CUOTAS} cuotas de ${pesos(individual.cuotas.mensual)}
-                </b>
-              </div>
-            </div>
-
-            <ul className="pg-check">
-              {programa.incluye.map((item) => (
-                <li key={item.titulo} className={item.estrella ? 'pg-star' : ''}>
-                  {item.titulo}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* ---------- LA TARJETA DE COMPRA (única en la página) ---------- */}
+  // La tarjeta de compra (única en la página). La usan la página de ventas y /<programa>/pagar.
+  const tarjetaCompra = (
           <div className="bc-formcard-sticky" id="entrar" ref={compraRef}>
             <div className="bc-formcard">
               <h3>{programa.nombre}</h3>
@@ -416,6 +365,93 @@ function Programa({ programaId }) {
               </form>
             </div>
           </div>
+  );
+
+  // /ruta/pagar y /base/pagar: pago directo de los enlaces de referido. Mismo formulario y
+  // misma lógica de arriba; solo se quita lo que vende.
+  if (soloPago) {
+    return (
+      <div className="page-bootcamp page-circulo page-programa pg-solo">
+        <Seo
+          title={`Pagar ${programa.nombre} | Revolución del Dinero`}
+          description={`Paga ${programa.nombre}: un año completo, solo o con alguien, de una vez o en ${NUMERO_CUOTAS} cuotas.`}
+          path={`${programa.path}/pagar`}
+          noindex
+        />
+        <section className="bc-hero">
+          <div className="bc-hero-bg" />
+          <div className="wrap pg-solo-wrap">
+            <img className="pg-solo-logo" src={Logo} alt="Revolución del Dinero" />
+            {tarjetaCompra}
+          </div>
+        </section>
+        <footer className="bc-footer">
+          <div className="wrap">
+            <div>
+              <a href="/terminos">Términos y política de reembolso</a>
+            </div>
+            <div className="bc-cr">
+              © 2026 Revolución del Dinero · Jonathan González Botero · Gold Coast, Australia
+            </div>
+          </div>
+        </footer>
+      </div>
+    );
+  }
+
+  return (
+    <div className="page-bootcamp page-circulo page-programa">
+      <Seo title={seo.title} description={seo.description} path={programa.path} jsonLd={seo.jsonLd} noindex={!programa.publico} />
+
+      <div className="bc-ann">
+        {programa.nombre} · <b>Un año completo desde el día que entras</b>
+      </div>
+
+      {/* ---------- HERO + TARJETA DE COMPRA ---------- */}
+      <section className="bc-hero">
+        <div className="bc-hero-bg">
+          <video src="/videos/hero-bg.mp4" poster="/videos/hero-bg-poster.webp" autoPlay muted loop playsInline />
+        </div>
+
+        <div className="wrap bc-hero-grid">
+          <div className="bc-hero-copy">
+            <span className="bc-badge">{programa.badge}</span>
+            <h1>{programa.titular}</h1>
+            <p className="bc-lead">{programa.lead}</p>
+
+            <div className="bc-hero-cta">
+              <button type="button" className="btn btn-gold btn-block btn-lg" onClick={irAComprar}>
+                {programa.cta}
+              </button>
+            </div>
+
+            <div className="bc-meta-row">
+              <div className="bc-chip">
+                <div className="bc-chip-head"><small>Dónde</small></div>
+                <b>Online, en Skool</b>
+              </div>
+              <div className="bc-chip">
+                <div className="bc-chip-head"><small>Cuánto dura</small></div>
+                <b>Un año</b>
+              </div>
+              <div className="bc-chip bc-chip-price">
+                <div className="bc-chip-head"><small>Qué cuesta</small></div>
+                <b>
+                  ${pesos(individual.unico.anunciado)} · o {NUMERO_CUOTAS} cuotas de ${pesos(individual.cuotas.mensual)}
+                </b>
+              </div>
+            </div>
+
+            <ul className="pg-check">
+              {programa.incluye.map((item) => (
+                <li key={item.titulo} className={item.estrella ? 'pg-star' : ''}>
+                  {item.titulo}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {tarjetaCompra}
         </div>
       </section>
 
