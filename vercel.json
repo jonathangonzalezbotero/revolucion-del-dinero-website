@@ -43,6 +43,14 @@
       "destination": "/360/index.html"
     },
     {
+      "source": "/en/360",
+      "destination": "/en/360/index.html"
+    },
+    {
+      "source": "/en/360/",
+      "destination": "/en/360/index.html"
+    },
+    {
       "source": "/ruta",
       "destination": "/ruta/index.html"
     },

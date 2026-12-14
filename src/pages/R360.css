@@ -61,20 +61,23 @@
 .r3-nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; }
 .r3-nav-links > a:not(.r3-btn) { text-decoration: none; color: var(--tinta-suave); }
 .r3-nav-links > a:not(.r3-btn):hover { color: var(--tinta); }
+/* Selector de idioma (ES / EN): también en celular, donde los demás enlaces se esconden. */
+.r3-nav-links > a.r3-lang { font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 4px 8px; border: 1px solid var(--linea, #E6E4DC); border-radius: 999px; }
 
 /* ---------- Teléfono ---------- */
 .r3-phone {
   position: relative;
-  width: 300px; aspect-ratio: 390 / 844;
+  width: 300px;
   padding: 11px; border-radius: 50px;
   background: linear-gradient(145deg, #2a2c27, #0b0c0a 60%);
   box-shadow: 0 0 0 1.5px #3a3c36 inset, 0 40px 80px -30px rgba(20,22,18,.45);
 }
 .r3-phone-screen {
-  position: relative; width: 100%; height: 100%;
+  /* La pantalla (no el marco) lleva la proporción de las capturas (390×844): así se ven enteras, sin cortes. */
+  position: relative; width: 100%; aspect-ratio: 390 / 844;
   border-radius: 40px; overflow: hidden; background: var(--papel);
 }
-.r3-phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.r3-phone-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .r3-phone-island {
   position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
   width: 84px; height: 24px; border-radius: 20px; background: #0b0c0a;
@@ -106,11 +109,11 @@
 .r3-link-light { color: var(--papel) !important; text-decoration: none; font-weight: 600; }
 .r3-link-light:hover { text-decoration: underline; text-decoration-color: var(--amarillo); text-underline-offset: 4px; }
 .r3-hero-stage {
-  position: relative; margin-top: 64px; height: 560px;
-  display: flex; justify-content: center;
+  position: relative; margin-top: 64px; height: 780px;
+  display: flex; justify-content: center; align-items: flex-start; /* sin estirar el marco del teléfono */
 }
 .r3-hero-phone {
-  width: 330px;
+  width: 340px; /* Jonathan (14 dic 2026): mismo ancho, más alto visible: el escenario muestra el teléfono casi completo */
   transform: translateY(calc(var(--p) * -120px)) scale(calc(0.94 + var(--p) * 0.1));
   transform-origin: top center;
   will-change: transform;
@@ -178,7 +181,7 @@
   padding: 28px; display: flex; flex-direction: column; gap: 8px;
 }
 .r3-card img { width: 112px; height: 112px; object-fit: contain; margin: -6px 0 10px -10px; }
-.r3-card h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.r3-card h3 { font-family: var(--display); font-size: 20px; line-height: 28px; font-weight: 600; }
 .r3-card p { color: var(--gris); font-size: 15px; line-height: 23px; }
 
 /* ---------- Laptop ---------- */
@@ -252,11 +255,13 @@
 
 /* ---------- Celular ---------- */
 @media (max-width: 900px) {
-  .r3-nav-links > a:not(.r3-btn) { display: none; }
+  .r3-nav-links > a:not(.r3-btn):not(.r3-lang) { display: none; }
+  .r3-nav-links { gap: 12px; }
   .r3-hero { padding-top: 56px; }
   .r3-hero p { font-size: 17px; line-height: 26px; }
-  .r3-hero-stage { height: 470px; margin-top: 48px; }
-  .r3-hero-phone { width: 270px; }
+  .r3-hero-stage { height: 600px; margin-top: 48px; }
+  /* En celular solo crece con el scroll: si además sube, tapa los botones de arriba. */
+  .r3-hero-phone { width: 270px; transform: scale(calc(0.94 + var(--p) * 0.1)); }
   .r3-frase { height: 180vh; }
   .r3-tour-grid { grid-template-columns: 1fr; gap: 0; }
   .r3-tour-stage { display: none; }

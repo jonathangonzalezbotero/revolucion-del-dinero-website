@@ -253,6 +253,18 @@ const R360_TITLE = 'Revolución 360 — Tu dinero, por fin, en un solo lugar | R
 // Imagen para compartir: escena hecha en Higgsfield + captura de Inicio + logo (1200x630).
 const R360_OG_IMAGE = `${SITE_URL}/360/og-360.jpg`;
 const R360_DESCRIPTION = 'Tu plan del año, tus metas, tus deudas y tus inversiones en una sola app, en español y sin conectar tu banco. US$1 el primer mes; después US$8 al mes o US$80 al año.';
+// /en/360 — la misma página en inglés (14 dic 2026). Mismo precio. hreflang une las dos versiones para Google.
+const R360_EN_TITLE = 'Revolución 360 — All your money, finally in one place | Revolución del Dinero';
+const R360_EN_DESCRIPTION = 'Your yearly plan, goals, debts and investments in one app, in English or Spanish, without connecting your bank. US$1 for the first month, then US$8 a month or US$80 a year.';
+const R360_ALTERNATES = [
+  { lang: 'es', path: '/360' },
+  { lang: 'en', path: '/en/360' },
+  { lang: 'x-default', path: '/360' },
+];
+const R360_SEO = {
+  es: { title: R360_TITLE, description: R360_DESCRIPTION, ogLocale: 'es_AU' },
+  en: { title: R360_EN_TITLE, description: R360_EN_DESCRIPTION, ogLocale: 'en_US' },
+};
 
 const TERMINOS_TITLE = 'Términos y política de reembolso | Revolución del Dinero';
 const TERMINOS_DESCRIPTION = 'Términos de compra y política de reembolso de los programas y eventos presenciales de Revolución del Dinero, en lenguaje llano.';
@@ -283,6 +295,18 @@ const ROUTES = [
     description: R360_DESCRIPTION,
     image: R360_OG_IMAGE,
     jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: R360_TITLE, description: R360_DESCRIPTION, url: `${SITE_URL}/360`, inLanguage: 'es' },
+    alternates: R360_ALTERNATES,
+  },
+  {
+    path: '/en/360',
+    outputFile: 'en/360/index.html',
+    title: R360_EN_TITLE,
+    description: R360_EN_DESCRIPTION,
+    image: R360_OG_IMAGE,
+    ogLocale: 'en_US',
+    htmlLang: 'en',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: R360_EN_TITLE, description: R360_EN_DESCRIPTION, url: `${SITE_URL}/en/360`, inLanguage: 'en' },
+    alternates: R360_ALTERNATES,
   },
   {
     path: '/ruta',
@@ -335,6 +359,7 @@ module.exports = {
   PROGRAMAS_SEO,
   R360_TITLE,
   R360_DESCRIPTION,
+  R360_SEO,
   R360_OG_IMAGE,
   DISCLAIMER_AFSL,
   TERMINOS_TITLE,
