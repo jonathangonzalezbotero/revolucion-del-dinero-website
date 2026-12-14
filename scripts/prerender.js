@@ -52,7 +52,8 @@ function buildHead(route) {
     `<meta property="og:title" content="${title}" data-prerendered="true" />`,
     `<meta property="og:description" content="${description}" data-prerendered="true" />`,
     `<meta property="og:image" content="${route.image}" data-prerendered="true" />`,
-    `<meta property="og:locale" content="es_AU" data-prerendered="true" />`,
+    `<meta property="og:locale" content="${route.ogLocale || 'es_AU'}" data-prerendered="true" />`,
+    ...(route.alternates || []).map((a) => `<link rel="alternate" hreflang="${a.lang}" href="${seoData.SITE_URL}${a.path}" data-prerendered="true" />`),
     `<meta property="og:site_name" content="Revolución del Dinero" data-prerendered="true" />`,
     `<meta name="twitter:card" content="summary_large_image" data-prerendered="true" />`,
     `<meta name="twitter:title" content="${title}" data-prerendered="true" />`,
@@ -66,6 +67,7 @@ let count = 0;
 for (const route of seoData.ROUTES) {
   let html = template.replace(/<meta name="description"[^>]*>/, '');
   html = html.replace(/<title>[^<]*<\/title>/, buildHead(route));
+  if (route.htmlLang) html = html.replace(/<html lang="[^"]*"/, `<html lang="${route.htmlLang}"`);
 
   const outPath = path.join(buildDir, route.outputFile);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });

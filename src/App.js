@@ -37,7 +37,8 @@ function App() {
         <Route path="/base/gracias" element={<ProgramaGracias programaId="base" />} />
         <Route path="/circulo" element={<Programa key="privado" programaId="privado" />} />
         <Route path="/circulo/gracias" element={<ProgramaGracias programaId="privado" />} />
-        <Route path="/360" element={<R360 />} />
+        <Route path="/360" element={<R360 key="es" lang="es" />} />
+        <Route path="/en/360" element={<R360 key="en" lang="en" />} />
         <Route path="/terminos" element={<Terminos />} />
         <Route path="/checkin" element={<Checkin />} />
       </Routes>

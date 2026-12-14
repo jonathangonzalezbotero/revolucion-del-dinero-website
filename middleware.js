@@ -14,7 +14,7 @@
 // it runs in a separate Edge runtime.
 
 export const config = {
-  matcher: ['/', '/bootcamp', '/ruta', '/base', '/circulo'],
+  matcher: ['/', '/bootcamp', '/ruta', '/base', '/circulo', '/360'],
 };
 
 const SITE_URL = 'https://www.revoluciondeldinero.com';
@@ -225,11 +225,42 @@ const CRAWLER_PAGES = {
   '/circulo': CIRCULO_HTML,
 };
 
+// /360 en el idioma del navegador (decisión de Jonathan, 14 dic 2026): quien prefiere inglés va a /en/360, salvo que
+// ya haya elegido idioma con el selector de la página (cookie rd_lang). Los robots nunca se redirigen: cada versión
+// tiene su HTML prerenderizado con hreflang, así Google indexa las dos.
+function prefersEnglish(acceptLanguage) {
+  if (!acceptLanguage) return false;
+  const langs = acceptLanguage
+    .split(',')
+    .map((part, i) => {
+      const [tag, ...params] = part.trim().split(';');
+      const q = params.map((x) => x.trim()).find((x) => x.startsWith('q='));
+      const weight = q ? Number(q.slice(2)) : 1;
+      return { lang: tag.trim().toLowerCase().split('-')[0], weight: Number.isFinite(weight) ? weight : 0, i };
+    })
+    .sort((a, b) => b.weight - a.weight || a.i - b.i);
+  const hit = langs.find((l) => l.weight > 0 && (l.lang === 'es' || l.lang === 'en'));
+  return !!hit && hit.lang === 'en';
+}
+
 export default function middleware(request) {
   const ua = request.headers.get('user-agent') || '';
+  const url = new URL(request.url);
+  const { pathname } = url;
+
+  if (pathname === '/360') {
+    if (BOT_UA_RE.test(ua)) return; // build/360/index.html ya trae su <head>
+    const cookie = request.headers.get('cookie') || '';
+    const chose = /(?:^|;\s*)rd_lang=(es|en)/.exec(cookie);
+    if (chose ? chose[1] === 'en' : prefersEnglish(request.headers.get('accept-language'))) {
+      url.pathname = '/en/360';
+      return new Response(null, { status: 307, headers: { location: url.toString(), vary: 'Accept-Language, Cookie' } });
+    }
+    return;
+  }
+
   if (!BOT_UA_RE.test(ua)) return;
 
-  const { pathname } = new URL(request.url);
   const html = CRAWLER_PAGES[pathname] || HOME_HTML;
 
   return new Response(html, {

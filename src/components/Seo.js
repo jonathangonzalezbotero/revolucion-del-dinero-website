@@ -4,7 +4,7 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from '../seoData';
 
 export { SITE_URL, DEFAULT_OG_IMAGE };
 
-function Seo({ title, description, path = '/', image = DEFAULT_OG_IMAGE, type = 'website', jsonLd, noindex = false }) {
+function Seo({ title, description, path = '/', image = DEFAULT_OG_IMAGE, type = 'website', jsonLd, noindex = false, locale = 'es_AU', alternates = [] }) {
   const url = `${SITE_URL}${path}`;
   const jsonLdList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 
@@ -30,7 +30,10 @@ function Seo({ title, description, path = '/', image = DEFAULT_OG_IMAGE, type = 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
-      <meta property="og:locale" content="es_AU" />
+      <meta property="og:locale" content={locale} />
+      {alternates.map((a) => (
+        <link key={a.lang} rel="alternate" hrefLang={a.lang} href={`${SITE_URL}${a.path}`} />
+      ))}
       <meta property="og:site_name" content="Revolución del Dinero" />
 
       <meta name="twitter:card" content="summary_large_image" />
