@@ -5,6 +5,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/ruta/pagar(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/circulo(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
@@ -25,6 +29,11 @@
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
+    },
+    { "source": "/r/:codigo/:destino", "destination": "/api/ref?codigo=:codigo&destino=:destino" },
+    {
+      "source": "/r/:codigo",
+      "destination": "/api/ref?codigo=:codigo"
     },
     {
       "source": "/bootcamp",

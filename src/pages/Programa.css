@@ -121,3 +121,17 @@
 @media (max-width: 860px) {
   .page-programa .pg-ladder { grid-template-columns: 1fr; gap: 22px; }
 }
+
+/* /<programa>/pagar: solo la tarjeta de compra, centrada. */
+.page-programa.pg-solo .pg-solo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.page-programa.pg-solo .pg-solo-logo { height: 44px; width: auto; }
+.page-programa.pg-solo .bc-formcard-sticky {
+  position: static;
+  width: 100%;
+  max-width: 520px;
+}

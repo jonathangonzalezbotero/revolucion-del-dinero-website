@@ -1,4 +1,5 @@
 const Stripe = require('stripe');
+const { codigoDeCookie } = require('./_lib/referido');
 const { programaPorId, precioDe } = require('./_lib/programas');
 const {
   isTrustedOrigin,
@@ -113,6 +114,13 @@ module.exports = async (req, res) => {
     oferta: programa.oferta,
     origen: 'web',
   };
+
+  // Referido: solo Ruta y Base (el Círculo Privado se vende 1:1 y no se refiere). El
+  // código sale de la cookie r360_ref y se valida acá; sin cookie válida no cambia nada.
+  if (programa.id === 'ruta' || programa.id === 'base') {
+    const ref = codigoDeCookie(req.headers.cookie);
+    if (ref) metadata.ref = ref;
+  }
 
   try {
     const stripe = new Stripe(stripeSecret);

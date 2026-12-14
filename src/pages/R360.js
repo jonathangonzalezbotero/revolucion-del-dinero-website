@@ -12,6 +12,7 @@
  * Imágenes en public/360/. Para cambiar una pantalla, reemplaza su .webp (390×844 a 2x).
  */
 import { useEffect, useRef, useState } from 'react';
+import { refActual } from '../referido';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../components/Seo';
@@ -166,7 +167,8 @@ function Telefono({ src, alt, className = '' }) {
 function R360({ lang = 'es' }) {
   const t = COPY[lang];
   const otro = lang === 'es' ? 'en' : 'es';
-  const APP_URL = `${APP}/registro?lang=${lang}`;
+  const ref = refActual();
+  const APP_URL = `${APP}/registro?lang=${lang}${ref ? `&ref=${ref}` : ''}`;
   const ENTRAR_URL = `${APP}/entrar?lang=${lang}`;
   const heroRef = useRef(null);
   const fraseRef = useRef(null);
