@@ -163,10 +163,19 @@ function Telefono({ src, alt, className = '' }) {
   );
 }
 
+// Código de referido (cookie r360_ref que deja /r/<código>). Se valida igual que en el servidor.
+function codigoRef() {
+  if (typeof document === 'undefined') return null;
+  const m = document.cookie.match(/(?:^|;\s*)r360_ref=([^;]*)/);
+  const v = m ? m[1].trim().toLowerCase() : '';
+  return /^[a-z0-9]{4,16}$/.test(v) ? v : null;
+}
+
 function R360({ lang = 'es' }) {
   const t = COPY[lang];
   const otro = lang === 'es' ? 'en' : 'es';
-  const APP_URL = `${APP}/registro?lang=${lang}`;
+  const ref = codigoRef();
+  const APP_URL = `${APP}/registro?lang=${lang}${ref ? `&ref=${ref}` : ''}`;
   const ENTRAR_URL = `${APP}/entrar?lang=${lang}`;
   const heroRef = useRef(null);
   const fraseRef = useRef(null);
