@@ -59,7 +59,7 @@
 .r3-nav-links > a:not(.r3-btn):hover { color: var(--tinta); }
 /* Selector de idioma (ES / EN): también en celular, donde los demás enlaces se esconden. */
 .r3-nav-links > a.r3-lang { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 4px 10px 4px 6px; border: 1px solid var(--linea, #E6E4DC); border-radius: 999px; }
-.r3-flag { width: 20px; height: 14px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(20,22,18,.12); display: block; }
+.r3-flag { height: 14px; width: auto; border-radius: 2px; flex: none; display: block; }
 
 /* Menú de hamburguesa (solo celular) */
 .r3-burger {
@@ -79,24 +79,27 @@
 .r3-nav-open .r3-burger span::after { transform: translateY(-7px) rotate(-45deg); background: var(--tinta); }
 .r3-burger:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(242,205,0,.6); border-radius: 10px; }
 .r3-menu {
-  position: fixed; top: 60px; left: 0; right: 0; bottom: 0; z-index: 49;
-  background: var(--papel); overflow-y: auto;
+  position: fixed; top: 60px; left: 0; right: 0; z-index: 49;
+  background: var(--papel); border-bottom: 1px solid var(--linea);
+  box-shadow: 0 24px 40px -24px rgba(20,22,18,.35);
 }
+.r3-menu-fondo { position: fixed; top: 60px; left: 0; right: 0; bottom: 0; z-index: 48; background: rgba(20,22,18,.4); }
 .r3-menu[hidden] { display: none; }
 /* El desenfoque del nav encierra a los hijos fijos: con el menú abierto se quita. */
 .r3-nav.r3-nav-open { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--papel); }
-.r3-menu-in { display: flex; flex-direction: column; padding-top: 24px; padding-bottom: 40px; }
-.r3-menu-in .r3-btn { height: 52px; font-size: 16px; margin-bottom: 12px; }
+.r3-menu-in { display: flex; flex-direction: column; padding-top: 4px; padding-bottom: 20px; }
 .r3-menu-link {
-  display: flex; align-items: center; min-height: 60px; border-bottom: 1px solid var(--linea);
-  font-family: var(--display); font-size: 26px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none;
+  display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--linea);
+  font-size: 17px; font-weight: 500; text-decoration: none;
 }
-.r3-menu-lang { display: flex; gap: 10px; margin-top: 28px; }
-.r3-menu-lang a {
-  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px;
-  border: 1px solid var(--linea); border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px;
+.r3-menu-lang { display: flex; align-items: center; justify-content: space-between; min-height: 64px; margin-bottom: 12px; font-size: 17px; font-weight: 500; }
+.r3-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--superficie-suave); border: 1px solid var(--linea); }
+.r3-seg a {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px;
+  text-decoration: none; font-size: 14px; font-weight: 600; color: var(--tinta-suave);
 }
-.r3-menu-lang a[aria-current] { border-color: var(--tinta); background: var(--superficie); }
+.r3-seg a[aria-current] { background: var(--superficie); color: var(--tinta); box-shadow: 0 1px 3px rgba(20,22,18,.14); }
+.r3-menu-in .r3-btn { height: 52px; font-size: 16px; }
 
 /* ---------- Teléfono ---------- */
 .r3-phone {

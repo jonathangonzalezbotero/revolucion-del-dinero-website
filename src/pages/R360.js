@@ -155,7 +155,7 @@ const IDIOMAS = [
 
 function BanderaCol() {
   return (
-    <svg className="r3-flag" viewBox="0 0 30 20" aria-hidden="true">
+    <svg className="r3-flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true">
       <rect width="30" height="10" fill="#FCD116" />
       <rect y="10" width="30" height="5" fill="#003893" />
       <rect y="15" width="30" height="5" fill="#CE1126" />
@@ -174,7 +174,7 @@ const estrella = (cx, cy, r, n = 7) =>
 function BanderaAu() {
   const id = useId().replace(/:/g, '');
   return (
-    <svg className="r3-flag" viewBox="0 0 60 30" aria-hidden="true">
+    <svg className="r3-flag" viewBox="0 0 60 30" width="28" height="14" aria-hidden="true">
       <defs>
         <clipPath id={`s${id}`}><rect width="60" height="30" /></clipPath>
         <clipPath id={`t${id}`}><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
@@ -347,26 +347,30 @@ function R360({ lang = 'es' }) {
         </div>
         <div id="r3-menu" className="r3-menu" hidden={!menu}>
           <div className="r3-wrap r3-menu-in">
-            <a href={APP_URL} className="r3-btn r3-btn-yellow r3-btn-block" onClick={cerrarMenu}>{t.nav.cta}</a>
             <a href={ENTRAR_URL} className="r3-menu-link" onClick={cerrarMenu}>{t.nav.entrar}</a>
             <a href="#preguntas" className="r3-menu-link" onClick={cerrarMenu}>{t.nav.preguntas}</a>
-            <div className="r3-menu-lang" role="group" aria-label={t.nav.idioma}>
-              {IDIOMAS.map(({ lang: l, code, nombre, Bandera }) => (
-                <a
-                  key={l}
-                  href={COPY[l].path}
-                  lang={l}
-                  hrefLang={l}
-                  aria-current={l === lang ? 'page' : undefined}
-                  aria-label={nombre}
-                  onClick={() => { if (l !== lang) recordarIdioma(l); cerrarMenu(); }}
-                >
-                  <Bandera />{code}
-                </a>
-              ))}
+            <div className="r3-menu-lang">
+              <span>{t.nav.idioma}</span>
+              <div className="r3-seg" role="group" aria-label={t.nav.idioma}>
+                {IDIOMAS.map(({ lang: l, code, nombre, Bandera }) => (
+                  <a
+                    key={l}
+                    href={COPY[l].path}
+                    lang={l}
+                    hrefLang={l}
+                    aria-current={l === lang ? 'page' : undefined}
+                    aria-label={nombre}
+                    onClick={() => { if (l !== lang) recordarIdioma(l); cerrarMenu(); }}
+                  >
+                    <Bandera />{code}
+                  </a>
+                ))}
+              </div>
             </div>
+            <a href={APP_URL} className="r3-btn r3-btn-yellow r3-btn-block" onClick={cerrarMenu}>{t.nav.cta}</a>
           </div>
         </div>
+        {menu && <div className="r3-menu-fondo" onClick={cerrarMenu} aria-hidden="true" />}
       </header>
 
       {/* ---------- HERO (el único bloque oscuro) ---------- */}
