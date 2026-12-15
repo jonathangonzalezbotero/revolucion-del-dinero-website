@@ -28,7 +28,7 @@ const IMG = '/360';
 
 // Textos de la página en español (/360) e inglés (/en/360), decisión de Jonathan del 14 dic 2026.
 // Mismo precio para todos: US$1 el primer mes, después US$8 al mes o US$80 al año.
-// Las capturas del teléfono siguen en español: cuando se saquen de la app en inglés, cada idioma tendrá las suyas.
+// Capturas de la app por idioma (15 dic 2026): /360 usa public/360/, /en/360 usa public/360/en/ (app en inglés, misma persona de ejemplo).
 export const COPY = {
   es: {
     path: '/360',
@@ -229,6 +229,7 @@ function Telefono({ src, alt, className = '' }) {
 
 function R360({ lang = 'es' }) {
   const t = COPY[lang];
+  const SHOTS = lang === 'en' ? `${IMG}/en` : IMG;
   const otro = lang === 'es' ? 'en' : 'es';
   const ref = refActual();
   const APP_URL = `${APP}/registro?lang=${lang}${ref ? `&ref=${ref}` : ''}`;
@@ -384,7 +385,7 @@ function R360({ lang = 'es' }) {
           </div>
         </div>
         <div className="r3-hero-stage">
-          <Telefono src={`${IMG}/m-inicio.webp`} alt={t.hero.alt} className="r3-hero-phone" />
+          <Telefono src={`${SHOTS}/m-inicio.webp`} alt={t.hero.alt} className="r3-hero-phone" />
         </div>
       </section>
 
@@ -403,7 +404,7 @@ function R360({ lang = 'es' }) {
                 <h2>{p.titulo}</h2>
                 <p>{p.texto}</p>
                 {/* En celular no hay teléfono fijo: cada paso lleva su pantalla. */}
-                <Telefono src={`${IMG}/m-${p.id}.webp`} alt={t.pantallaDe(p.eyebrow)} className="r3-step-phone" />
+                <Telefono src={`${SHOTS}/m-${p.id}.webp`} alt={t.pantallaDe(p.eyebrow)} className="r3-step-phone" />
               </article>
             ))}
           </div>
@@ -414,7 +415,7 @@ function R360({ lang = 'es' }) {
                   {t.pasos.map((p, i) => (
                     <img
                       key={p.id}
-                      src={`${IMG}/m-${p.id}.webp`}
+                      src={`${SHOTS}/m-${p.id}.webp`}
                       alt=""
                       className={i === activo ? 'on' : i < activo ? 'past' : ''}
                       loading={i < 2 ? 'eager' : 'lazy'}
@@ -441,7 +442,7 @@ function R360({ lang = 'es' }) {
           <div className="r3-laptop">
             <div className="r3-laptop-lid">
               <div className="r3-laptop-screen">
-                <img src={`${IMG}/d-inicio.webp`} alt={t.laptop.alt} loading="lazy" />
+                <img src={`${SHOTS}/d-inicio.webp`} alt={t.laptop.alt} loading="lazy" />
               </div>
             </div>
             <div className="r3-laptop-base" aria-hidden="true" />
