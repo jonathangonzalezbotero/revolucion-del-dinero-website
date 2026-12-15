@@ -12,7 +12,7 @@
  *
  * Imágenes en public/360/. Para cambiar una pantalla, reemplaza su .webp (390×844 a 2x).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { refActual } from '../referido';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -32,7 +32,7 @@ const IMG = '/360';
 export const COPY = {
   es: {
     path: '/360',
-    nav: { precio: 'Precio', entrar: 'Entrar', cta: 'Empezar por US$1' },
+    nav: { precio: 'Precio', preguntas: 'Preguntas frecuentes', entrar: 'Entrar', cta: 'Empezar por US$1', menu: 'Abrir menú', cerrar: 'Cerrar menú', idioma: 'Idioma' },
     hero: {
       // Jonathan (15 dic 2026): titular con la segunda parte en amarillo y cursiva.
       h1a: 'Haz tu planeación anual', h1b: 'con cierres mensuales',
@@ -87,12 +87,12 @@ export const COPY = {
         { q: '¿Es asesoría financiera?', a: 'No. La app te muestra tus números y referencias generales, pero no te recomienda inversiones.' },
       ],
     },
-    final: 'No hace falta ganar más para arrancar. Hace falta saber qué está pasando con lo que ya entra',
-    footer: { herramienta: 'Una herramienta de', terminos: 'Términos', ilustrativas: 'Las cifras de las pantallas son ilustrativas.' },
+    final: 'No hace falta ganar más para arrancar. Hace falta saber qué está pasando con tus ingresos',
+    footer: { herramienta: 'Una herramienta de', terminos: 'Términos', ilustrativas: 'Las cifras de las pantallas son ilustrativas.', paginas: 'Páginas' },
   },
   en: {
     path: '/en/360',
-    nav: { precio: 'Pricing', entrar: 'Sign in', cta: 'Start for US$1' },
+    nav: { precio: 'Pricing', preguntas: 'FAQ', entrar: 'Sign in', cta: 'Start for US$1', menu: 'Open menu', cerrar: 'Close menu', idioma: 'Language' },
     hero: {
       h1a: 'Plan your whole year', h1b: 'with monthly closes',
       texto: 'An app to manage your money for the whole year. You write it down yourself, without having to connect your bank.',
@@ -142,10 +142,61 @@ export const COPY = {
         { q: 'Is this financial advice?', a: "No. The app shows you your numbers and general benchmarks, but it doesn't recommend investments." },
       ],
     },
-    final: "You don't need to earn more to get started. You need to know what's happening with what already comes in",
-    footer: { herramienta: 'A tool by', terminos: 'Terms', ilustrativas: 'Figures on the screens are for illustration only.' },
+    final: "You don't need to earn more to get started. You need to know what's happening with your income",
+    footer: { herramienta: 'A tool by', terminos: 'Terms', ilustrativas: 'Figures on the screens are for illustration only.', paginas: 'Pages' },
   },
 };
+
+// Idiomas con su bandera (Jonathan, 15 dic 2026): español con Colombia, inglés con Australia.
+const IDIOMAS = [
+  { lang: 'es', code: 'ES', nombre: 'Español', Bandera: BanderaCol },
+  { lang: 'en', code: 'EN', nombre: 'English', Bandera: BanderaAu },
+];
+
+function BanderaCol() {
+  return (
+    <svg className="r3-flag" viewBox="0 0 30 20" aria-hidden="true">
+      <rect width="30" height="10" fill="#FCD116" />
+      <rect y="10" width="30" height="5" fill="#003893" />
+      <rect y="15" width="30" height="5" fill="#CE1126" />
+    </svg>
+  );
+}
+
+// Estrella de n puntas para la bandera de Australia.
+const estrella = (cx, cy, r, n = 7) =>
+  Array.from({ length: n * 2 }, (_, i) => {
+    const rad = i % 2 ? r * 0.45 : r;
+    const a = (Math.PI * i) / n - Math.PI / 2;
+    return `${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`;
+  }).join(' ');
+
+function BanderaAu() {
+  const id = useId().replace(/:/g, '');
+  return (
+    <svg className="r3-flag" viewBox="0 0 60 30" aria-hidden="true">
+      <defs>
+        <clipPath id={`s${id}`}><rect width="60" height="30" /></clipPath>
+        <clipPath id={`t${id}`}><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+      </defs>
+      <rect width="60" height="30" fill="#012169" />
+      <g transform="scale(.5)" clipPath={`url(#s${id})`}>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
+        <path d="M0,0 L60,30 M60,0 L0,30" clipPath={`url(#t${id})`} stroke="#C8102E" strokeWidth="4" />
+        <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10" />
+        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" strokeWidth="6" />
+      </g>
+      <g fill="#fff">
+        <polygon points={estrella(15, 22.5, 4.2)} />
+        <polygon points={estrella(45, 25, 2.4)} />
+        <polygon points={estrella(37.5, 14, 2.4)} />
+        <polygon points={estrella(45, 5.5, 2.4)} />
+        <polygon points={estrella(51.5, 12.5, 2.4)} />
+        <polygon points={estrella(47.5, 17, 1.4, 5)} />
+      </g>
+    </svg>
+  );
+}
 
 // Cambiar de idioma a mano: queda guardado y el sitio ya no redirige por el idioma del navegador (middleware.js).
 const recordarIdioma = (lang) => {
@@ -186,6 +237,24 @@ function R360({ lang = 'es' }) {
   const laptopRef = useRef(null);
   const pasoRefs = useRef([]);
   const [activo, setActivo] = useState(0);
+  const [menu, setMenu] = useState(false);
+  const menuBtnRef = useRef(null);
+  const Otra = IDIOMAS.find((x) => x.lang === otro);
+
+  // Menú del celular: se cierra con Escape (y el foco vuelve al botón) y no deja hacer scroll detrás.
+  useEffect(() => {
+    if (!menu) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') { setMenu(false); menuBtnRef.current?.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [menu]);
+  const cerrarMenu = () => setMenu(false);
 
   // Scroll: un solo listener, con requestAnimationFrame, que escribe variables CSS.
   useEffect(() => {
@@ -242,27 +311,61 @@ function R360({ lang = 'es' }) {
         />
       </Helmet>
 
-      {/* ---------- NAV ---------- */}
-      <header className="r3-nav">
+      {/* ---------- NAV: enlaces en computadora, menú de hamburguesa en celular ---------- */}
+      <header className={`r3-nav${menu ? ' r3-nav-open' : ''}`}>
         <div className="r3-wrap r3-nav-in">
           <Link to={t.path} className="r3-nav-logo" aria-label="Revolución 360">
             <img src={`${IMG}/logo-360-claro.png`} alt="Revolución 360" />
           </Link>
           <nav className="r3-nav-links">
             <a href="#precio">{t.nav.precio}</a>
+            <a href="#preguntas">{t.nav.preguntas}</a>
             <a href={ENTRAR_URL}>{t.nav.entrar}</a>
             <a
               href={COPY[otro].path}
               className="r3-lang"
               lang={otro}
               hrefLang={otro}
-              aria-label={otro === 'en' ? 'English' : 'Español'}
+              aria-label={Otra.nombre}
               onClick={() => recordarIdioma(otro)}
             >
-              {otro.toUpperCase()}
+              <Otra.Bandera />{Otra.code}
             </a>
             <a href={APP_URL} className="r3-btn r3-btn-sm">{t.nav.cta}</a>
           </nav>
+          <button
+            type="button"
+            ref={menuBtnRef}
+            className="r3-burger"
+            aria-expanded={menu}
+            aria-controls="r3-menu"
+            aria-label={menu ? t.nav.cerrar : t.nav.menu}
+            onClick={() => setMenu((m) => !m)}
+          >
+            <span aria-hidden="true" />
+          </button>
+        </div>
+        <div id="r3-menu" className="r3-menu" hidden={!menu}>
+          <div className="r3-wrap r3-menu-in">
+            <a href={APP_URL} className="r3-btn r3-btn-yellow r3-btn-block" onClick={cerrarMenu}>{t.nav.cta}</a>
+            <a href={ENTRAR_URL} className="r3-menu-link" onClick={cerrarMenu}>{t.nav.entrar}</a>
+            <a href="#preguntas" className="r3-menu-link" onClick={cerrarMenu}>{t.nav.preguntas}</a>
+            <div className="r3-menu-lang" role="group" aria-label={t.nav.idioma}>
+              {IDIOMAS.map(({ lang: l, code, nombre, Bandera }) => (
+                <a
+                  key={l}
+                  href={COPY[l].path}
+                  lang={l}
+                  hrefLang={l}
+                  aria-current={l === lang ? 'page' : undefined}
+                  aria-label={nombre}
+                  onClick={() => { if (l !== lang) recordarIdioma(l); cerrarMenu(); }}
+                >
+                  <Bandera />{code}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </header>
 
@@ -399,14 +502,25 @@ function R360({ lang = 'es' }) {
       </section>
 
       <footer className="r3-footer">
-        <div className="r3-wrap r3-footer-in">
-          <div className="r3-footer-brand">
-            <img src={`${IMG}/sello-negro.png`} alt="Revolución del Dinero" />
-            <span>{t.footer.herramienta} <Link to="/">Revolución del Dinero</Link></span>
+        <div className="r3-wrap">
+          <div className="r3-footer-top">
+            <div className="r3-footer-brand">
+              <img src={`${IMG}/sello-negro.png`} alt="" />
+              <p>
+                <b>Revolución 360</b>
+                <span>{t.footer.herramienta} <Link to="/">Revolución del Dinero</Link></span>
+              </p>
+            </div>
+            <nav className="r3-footer-links" aria-label={t.footer.paginas}>
+              <a href="#preguntas">{t.nav.preguntas}</a>
+              <a href={ENTRAR_URL}>{t.nav.entrar}</a>
+              <Link to="/terminos">{t.footer.terminos}</Link>
+              <a href={COPY[otro].path} lang={otro} hrefLang={otro} onClick={() => recordarIdioma(otro)}>
+                <Otra.Bandera />{Otra.nombre}
+              </a>
+            </nav>
           </div>
-          <div className="r3-footer-meta">
-            <a href={ENTRAR_URL}>{t.nav.entrar}</a>
-            <Link to="/terminos">{t.footer.terminos}</Link>
+          <div className="r3-footer-legal">
             <span>{t.footer.ilustrativas}</span>
             <span>© 2026 Revolución del Dinero</span>
           </div>
