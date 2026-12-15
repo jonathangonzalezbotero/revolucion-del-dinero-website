@@ -169,6 +169,15 @@
   width: 16%; height: 7px; background: #a9a69d; border-radius: 0 0 10px 10px;
 }
 
+/* ---------- Quién está detrás ---------- */
+.r3-quien-sec { padding-bottom: 0; }
+.r3-quien { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; max-width: 1020px; }
+.r3-quien img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% 50%; border-radius: 24px; }
+.r3-quien-text { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.r3-quien h2 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; }
+.r3-quien p { font-size: 19px; line-height: 29px; color: var(--tinta-suave); max-width: 34ch; }
+.r3-quien a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
 /* ---------- Precio ---------- */
 .r3-price-wrap { display: flex; flex-direction: column; align-items: center; }
 .r3-price {
@@ -216,6 +225,7 @@
   .r3-sec { padding: 80px 0; }
   .r3-laptop-sec { padding-top: 80px; }
   .r3-footer-in { flex-direction: column; align-items: flex-start; }
+  .r3-quien { grid-template-columns: 1fr; gap: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

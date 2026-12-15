@@ -58,6 +58,12 @@ export const COPY = {
       { id: 'academia', eyebrow: 'Academia y retos', titulo: 'Retos de 7 y de 30 días, y una racha semanal.',
         texto: 'Una guía para arrancar con la app y clases cortas que vamos sumando. Así, el presupuesto que empiezas en enero no se queda en febrero.' },
     ],
+    // Quién está detrás (15 dic 2026): foto de Jonathan en un evento. Borrador: él reescribe el texto.
+    quien: {
+      h2: 'Soy Jonathan González.',
+      texto: 'Enseño finanzas personales en español, en eventos presenciales y en la Ruta del Revolucionario. Revolución 360 es la app donde ese plan sigue durante el año.',
+      link: 'Conoce Revolución del Dinero', alt: 'Jonathan González en un evento de Revolución del Dinero',
+    },
     laptop: { h2: 'También en la computadora.', texto: 'La misma app, con todo tu año a la vista.', alt: 'Revolución 360 en la computadora' },
     precio: {
       titulo: 'Empiezas por un dólar.', label: 'El primer mes',
@@ -95,6 +101,11 @@ export const COPY = {
       { id: 'academia', eyebrow: 'Academy and challenges', titulo: '7- and 30-day challenges, and a weekly streak.',
         texto: 'A guide to get started with the app and short lessons we keep adding. So the budget you start in January is still going in February.' },
     ],
+    quien: {
+      h2: "I'm Jonathan González.",
+      texto: 'I teach personal finance in Spanish, at live events and in the Ruta del Revolucionario. Revolución 360 is the app where that plan keeps going through the year.',
+      link: 'About Revolución del Dinero', alt: 'Jonathan González at a Revolución del Dinero event',
+    },
     laptop: { h2: 'On your computer too.', texto: 'The same app, with your whole year in view.', alt: 'Revolución 360 on a computer' },
     precio: {
       titulo: 'Start for one dollar.', label: 'Your first month',
@@ -300,6 +311,18 @@ function R360({ lang = 'es' }) {
               </div>
             </div>
             <div className="r3-laptop-base" aria-hidden="true" />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- QUIÉN ESTÁ DETRÁS ---------- */}
+      <section className="r3-sec r3-quien-sec">
+        <div className="r3-wrap r3-quien">
+          <img src="/assets/jonathan-og.jpg" alt={t.quien.alt} loading="lazy" width="1200" height="630" />
+          <div className="r3-quien-text">
+            <h2>{t.quien.h2}</h2>
+            <p>{t.quien.texto}</p>
+            <Link to="/">{t.quien.link}</Link>
           </div>
         </div>
       </section>
