@@ -58,7 +58,7 @@ export const COPY = {
       { id: 'academia', eyebrow: 'Academia', titulo: 'Aprendes con clases cortas',
         texto: 'Empiezas por la bienvenida a la app y sigues con clases cortas que vamos sumando. Cada clase te da puntos para subir de nivel. Así, el presupuesto que empiezas en enero no se queda en febrero.' },
     ],
-    // Quién está detrás (15 dic 2026): foto de Jonathan en un evento. Borrador: él reescribe el texto.
+    // Quién está detrás (15 dic 2026): foto de Jonathan hablando en un evento (public/360/jonathan-evento.webp, recorte cuadrado de 09563.jpg). Borrador: él reescribe el texto.
     quien: {
       h2: 'Soy Jonathan González',
       texto: 'Enseño finanzas personales en español, en eventos presenciales y en la Ruta del Revolucionario. Revolución 360 es la app donde se pone en práctica la teoría.',
@@ -453,7 +453,7 @@ function R360({ lang = 'es' }) {
       {/* ---------- QUIÉN ESTÁ DETRÁS ---------- */}
       <section className="r3-sec r3-quien-sec">
         <div className="r3-wrap r3-quien">
-          <img src="/assets/jonathan-og.jpg" alt={t.quien.alt} loading="lazy" width="1200" height="630" />
+          <img src={`${IMG}/jonathan-evento.webp`} alt={t.quien.alt} loading="lazy" width="1000" height="1000" />
           <div className="r3-quien-text">
             <h2>{t.quien.h2}</h2>
             <p>{t.quien.texto}</p>

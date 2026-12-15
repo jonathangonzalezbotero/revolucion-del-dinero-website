@@ -216,11 +216,11 @@
 
 /* ---------- Quién está detrás ---------- */
 .r3-quien-sec { padding-bottom: 0; }
-.r3-quien { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; max-width: 1020px; }
-.r3-quien img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% 50%; border-radius: 24px; }
+.r3-quien { display: flex; align-items: center; gap: 64px; max-width: 1020px; }
+.r3-quien img { flex: none; width: 420px; height: 420px; border-radius: 24px; object-fit: cover; }
 .r3-quien-text { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .r3-quien h2 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; }
-.r3-quien p { font-size: 19px; line-height: 29px; color: var(--tinta-suave); max-width: 34ch; }
+.r3-quien p { font-size: 19px; line-height: 29px; color: var(--tinta-suave); max-width: 46ch; }
 .r3-quien a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* ---------- Precio ---------- */
@@ -285,6 +285,9 @@
 }
 
 /* ---------- Celular ---------- */
+@media (max-width: 1060px) and (min-width: 901px) {
+  .r3-quien img { width: 340px; height: 340px; }
+}
 @media (max-width: 900px) {
   .r3-nav-links { display: none; }
   .r3-burger { display: inline-flex; }
@@ -301,16 +304,15 @@
   .r3-sec { padding: 64px 0; }
   .r3-laptop-sec { padding: 40px 0 16px; }
   .r3-head { margin-bottom: 36px; }
-  .r3-quien { text-align: center; }
-  .r3-quien-text { align-items: center; }
-  .r3-quien p { margin: 0 auto; }
   .r3-faq-sec { padding-top: 24px; }
   .r3-final { padding: 24px 0 72px; }
   .r3-footer { padding-top: 40px; }
   .r3-footer-top { flex-direction: column; align-items: flex-start; gap: 24px; }
   .r3-footer-links { gap: 12px 24px; }
   .r3-footer-legal { flex-direction: column; margin-top: 28px; }
-  .r3-quien { grid-template-columns: 1fr; gap: 28px; }
+  .r3-quien { flex-direction: column; gap: 28px; text-align: center; }
+  .r3-quien img { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+  .r3-quien-text { align-items: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
