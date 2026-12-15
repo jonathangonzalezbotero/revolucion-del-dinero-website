@@ -1,74 +1,106 @@
 :root{
   /*
-    Typography follows the printed workbook handed out at the events: a
-    high-contrast display serif for headings, a warm grotesque for body.
-    Both are declared once here so the whole site can be re-typed from
-    a single place.
+    Sistema de diseño de Revolución del Dinero, el mismo de /360 (15 dic 2026):
+    papel, tinta y amarillo; Newsreader para títulos y cifras, Geist para la interfaz.
+    Los nombres viejos (--emerald, --gold, --cream…) se mantienen como alias para que
+    las páginas sigan funcionando; el código nuevo usa los nombres en español.
   */
-  --font-display:'Playfair Display',Georgia,serif;
-  --font-body:'Instrument Sans',system-ui,-apple-system,sans-serif;
+  --papel:#F6F5F0;
+  --superficie:#FFFFFF;
+  --superficie-suave:#F1F0EA;
+  --tinta:#141612;
+  --tinta-suave:#3A3D36;
+  --gris:#5F6359;
+  --linea:#E6E4DC;
+  --amarillo:#F2CD00;
+  --amarillo-suave:#FFF8D6;
+  --bloque:#141612;            /* el único bloque oscuro de cada página: el hero */
+  --texto-claro:#D9D6CC;       /* texto secundario sobre el bloque oscuro */
+  --verde:#1E7B4F;             /* solo para dinero que entra */
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 
-  --ivory:#f6f1e7;
-  --paper:#fbf8f1;
-  --sand:#ece2ce;
-  --ink:#1c1712;
-  --ink-soft:#5f564a;
-  --ink-faint:#8c8272;
-  --emerald:#0f6b4f;
-  --emerald-deep:#0a4d39;
-  --emerald-bright:#14875f;
-  --gold:#d99a2b;
-  --gold-deep:#b47c17;
-  --line:rgba(28,23,18,.13);
-  --line-strong:rgba(28,23,18,.22);
-  --cream:#f6f1e7;
-  --radius:18px;
-  --shadow:0 26px 60px -28px rgba(28,23,18,.35);
-  --shadow-soft:0 12px 40px -20px rgba(28,23,18,.28);
+  /* alias de los nombres viejos */
+  --font-display:var(--display);
+  --font-body:var(--sans);
+  --ivory:var(--papel);
+  --paper:var(--superficie-suave);
+  --sand:var(--superficie-suave);
+  --cream:var(--papel);
+  --ink:var(--tinta);
+  --ink-soft:var(--tinta-suave);
+  --ink-faint:var(--gris);
+  --emerald:var(--tinta);
+  --emerald-deep:var(--tinta);
+  --emerald-bright:var(--tinta-suave);
+  --gold:var(--amarillo);
+  --gold-deep:var(--tinta);
+  --line:var(--linea);
+  --line-strong:rgba(20,22,18,.22);
+  --radius:16px;
+  --shadow:0 30px 60px -30px rgba(20,22,18,.35);
+  --shadow-soft:0 12px 32px -20px rgba(20,22,18,.25);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--ivory);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.625;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.1;letter-spacing:-.01em}
-.accent{color:var(--emerald)}
-.gold{color:var(--gold-deep)}
-.ital{font-style:italic;font-weight:500}
-.eyebrow{font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--emerald);display:inline-flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:26px;height:2px;background:var(--gold);border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+/* Énfasis: en tinta. El amarillo solo como fondo, subrayado o en titulares grandes sobre el bloque oscuro. */
+.accent{color:var(--tinta)}
+.gold{color:var(--tinta)}
+.ital{font-style:italic;font-weight:inherit}
+/* Titular con el final en amarillo cursiva, solo sobre el bloque oscuro (como /360). */
+.on-dark .ital,.hl-yellow{color:var(--amarillo);font-style:italic}
+/* Etiqueta sobre un título: frase corta, punto amarillo, sin mayúsculas (como los pasos de /360). */
+.eyebrow{font-family:var(--sans);font-size:15px;line-height:22px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tinta);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--amarillo);border-radius:50%;flex:none}
 
 /*
   Per-page --maxw is set on the page's root wrapper (.page-home, .page-evento)
   so both pages can share this single .wrap rule at different widths.
 */
-.wrap{max-width:var(--maxw,1180px);margin:0 auto;padding:0 26px;position:relative}
+.wrap{max-width:var(--maxw,1180px);margin:0 auto;padding:0 24px;position:relative}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-body);font-weight:700;font-size:15px;padding:16px 28px;border-radius:60px;cursor:pointer;border:1.5px solid transparent;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,color .25s;white-space:nowrap}
-.btn-gold{background:var(--gold);color:#26190a;box-shadow:0 12px 26px -12px rgba(217,154,43,.7)}
-.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(217,154,43,.8);background:#e6a838}
-.btn-emerald{background:var(--emerald);color:var(--cream);box-shadow:0 12px 26px -12px rgba(15,107,79,.6)}
-.btn-emerald:hover{transform:translateY(-3px);background:var(--emerald-bright)}
-.btn-ink{background:var(--ink);color:var(--cream)}
-.btn-ink:hover{transform:translateY(-3px);background:#2e271e}
-.btn-outline{background:transparent;color:var(--ink);border-color:var(--line-strong)}
-.btn-outline:hover{border-color:var(--emerald);color:var(--emerald);transform:translateY(-3px)}
-.btn-lg{padding:18px 32px;font-size:16px}
+/* botones: los de /360. Uno principal por pantalla. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.2;padding:12px 24px;border-radius:12px;cursor:pointer;border:1.5px solid transparent;transition:transform .12s ease,background-color .15s ease,border-color .15s ease,color .15s ease;white-space:nowrap;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(242,205,0,.6)}
+.btn-gold,.btn-yellow{background:var(--amarillo);color:var(--tinta)}
+.btn-gold:hover,.btn-yellow:hover{background:#E5C200}
+.btn-emerald,.btn-ink{background:var(--tinta);color:#fff}
+.btn-emerald:hover,.btn-ink:hover{background:#2A2D27}
+.btn-outline{background:transparent;color:var(--tinta);border-color:var(--line-strong)}
+.btn-outline:hover{border-color:var(--tinta)}
+.btn-lg{min-height:52px;padding:14px 28px;font-size:16px}
 .btn-block{display:flex;width:100%}
-.btn .ar{transition:transform .25s}
-.btn:hover .ar{transform:translateX(4px)}
+.btn .ar{display:none}
+
+/* Preguntas frecuentes (como /360): <div class="faq-list"><details><summary>…</summary><p>…</p></details></div> */
+.faq-list{max-width:760px;margin:0 auto;border-top:1px solid var(--linea)}
+.faq-list details{border-bottom:1px solid var(--linea)}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font-size:18px;line-height:26px;font-weight:600;color:var(--tinta)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border-right:2px solid var(--tinta);border-bottom:2px solid var(--tinta);transform:rotate(45deg) translateY(-3px);transition:transform .2s var(--ease)}
+.faq-list details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.faq-list details > :not(summary){padding:0 4px 22px;font-size:16px;line-height:26px;color:var(--tinta-suave);max-width:62ch}
+
+/* El bloque oscuro (hero): una sola vez por página. */
+.on-dark{background:var(--bloque);color:var(--papel)}
+.on-dark p{color:var(--texto-claro)}
 
 /* section base (shared by any page using .sec/.sec-head) */
-.sec{padding:100px 0;position:relative}
+.sec{padding:120px 0;position:relative}
 .sec-head{max-width:700px;margin-bottom:56px}
 .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.4rem);margin:20px 0 18px}
+.sec-head h2{font-size:clamp(36px,4.6vw,56px);line-height:1.05;margin:14px 0 16px}
 .sec-head p{color:var(--ink-soft);font-size:1.12rem}
 @media(max-width:640px){
-  .sec{padding:70px 0}
+  .sec{padding:64px 0}
 }
 
-/* scroll-reveal utility, paired with the useRevealOnScroll hook */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
+/* Sin entradas al hacer scroll (como /360): .reveal queda visible siempre; el hook puede seguir agregando .in. */
+.reveal,.reveal.in{opacity:1;transform:none}
