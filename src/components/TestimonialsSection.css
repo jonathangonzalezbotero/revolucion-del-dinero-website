@@ -1,3 +1,11 @@
+.vt-sec {
+  background: var(--superficie-suave)
+}
+
+.vt-sec .sec-head.center .eyebrow {
+  justify-content: center
+}
+
 .vtcards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -20,7 +28,7 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  background: var(--ink)
+  background: var(--tinta)
 }
 
 .vtcard-poster img {
@@ -28,11 +36,7 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform .3s ease
-}
-
-.vtcard-poster:hover img {
-  transform: scale(1.04)
+  transition: none
 }
 
 .vt-play {
@@ -42,8 +46,8 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(20, 20, 20, .55);
-  color: #fff;
+  background: rgba(20, 22, 18, .7);
+  color: var(--papel);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,7 +59,7 @@
   width: 100%;
   aspect-ratio: 9/16;
   border-radius: var(--radius);
-  background: #000;
+  background: var(--tinta);
   display: block
 }
 
@@ -63,7 +67,7 @@
   text-align: center;
   font-size: .92rem;
   font-weight: 600;
-  color: var(--ink)
+  color: var(--tinta)
 }
 
 @media(max-width:980px) {

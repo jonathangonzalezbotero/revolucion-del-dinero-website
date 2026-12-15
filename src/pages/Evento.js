@@ -8,9 +8,10 @@ import AboutSection from '../components/AboutSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import Seo from '../components/Seo';
+import SiteNav from '../components/SiteNav';
+import SiteFooter from '../components/SiteFooter';
 import { EVENTO_TITLE, EVENTO_DESCRIPTION, EVENTO_JSON_LD } from '../seoData';
 
-const LOGO_URL = Logo;
 
 const EXIT_POPUP_SESSION_KEY = 'rdd_evento_exit_popup_shown';
 
@@ -290,14 +291,25 @@ function Evento() {
     <div className="page-evento">
       <Seo title={EVENTO_TITLE} description={EVENTO_DESCRIPTION} path="/evento" jsonLd={EVENTO_JSON_LD} />
 
+      <SiteNav
+        logo={{ src: Logo, alt: 'Revolución del Dinero', to: '/' }}
+        links={[
+          { label: 'Agenda', href: '#agenda' },
+          { label: 'Por qué $10', href: '#causa' },
+          { label: 'Entradas', href: '#entradas' },
+          { label: 'Preguntas', href: '#faq' },
+        ]}
+        cta={{ label: 'Apartar mi cupo', onClick: handleScrollToForm }}
+      />
+
       {paymentConfirmed ? (
-        <div className="ann" style={{ background: '#1f8a4c', color: '#fff' }}>✅ ¡Pago confirmado! Gracias por ayudar a Colombia. Revisa tu correo para los detalles del evento.</div>
+        <div className="ann ann-ok">✅ ¡Pago confirmado! Gracias por ayudar a Colombia. Revisa tu correo para los detalles del evento.</div>
       ) : (
         <div className="ann">Sábado 12 de septiembre · Robina, Gold Coast · <b>$10 AUD</b> y todo se va para Colombia · {cuentaRegresiva}</div>
       )}
 
       {/* HERO + FORM */}
-      <section className="evt-hero">
+      <section className="evt-hero on-dark">
         <div className="evt-hero-bg">
           <video src="/videos/hero-bg.mp4" poster="/videos/hero-bg-poster.webp" autoPlay muted loop playsInline />
         </div>
@@ -335,7 +347,7 @@ function Evento() {
                 <div className="field"><label htmlFor="amigoNombre">Nombre de tu pareja/amigo/familiar</label><input id="amigoNombre" name="amigoNombre" type="text" placeholder="Nombre y apellido (opcional)" ref={amigoNombreRef} /></div>
                 <div className="field"><label htmlFor="amigoTel">Teléfono de tu pareja/amigo/familiar</label><input id="amigoTel" name="amigoTel" type="tel" placeholder="+61 ... (opcional)" ref={amigoTelRef} /></div>
 
-                <button type="submit" className="btn btn-gold btn-block">Apartar mi cupo · $10 AUD →</button>
+                <button type="submit" className="btn btn-gold btn-block">Apartar mi cupo · $10 AUD</button>
                 <p className="fine">Te mandamos los detalles del evento por correo y SMS.</p>
                 <div className="trust-mini"><span>✓ Pago seguro</span><span>✓ Incluye a tu +1</span><span>✓ Todo va para Colombia</span></div>
               </form>
@@ -348,7 +360,7 @@ function Evento() {
       <section className="evt-sec" id="para-ti">
         <div className="wrap">
           <div className="evt-sec-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Hablemos claro</span>
+            <span className="eyebrow">Hablemos claro</span>
             <h2>Si algo de esto te suena, ven.</h2>
           </div>
           <div className="list2">
@@ -367,10 +379,10 @@ function Evento() {
       </section>
 
       {/* AGENDA */}
-      <section className="evt-sec" id="agenda" style={{ background: 'var(--paper)' }}>
+      <section className="evt-sec evt-alt" id="agenda">
         <div className="wrap">
           <div className="evt-sec-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>El sábado, hora por hora</span>
+            <span className="eyebrow">El sábado, hora por hora</span>
             <h2>Qué pasa entre las 3:00 y las 6:30.</h2>
             <p>No es una charla motivacional. Es un taller. Vas a escribir, vas a sacar cuentas con tus propios números, y te vas de ahí con eso ya hecho.</p>
           </div>
@@ -455,7 +467,7 @@ function Evento() {
             <h3>Son $10 y ya sabes exactamente qué vas a hacer con esas tres horas y media.</h3>
             <p>Incluye a tu acompañante. {cuentaRegresiva}.</p>
           </div>
-          <a href="#regWrap" className="btn btn-gold btn-lg" onClick={handleScrollToForm}>Apartar mi cupo · $10 AUD →</a>
+          <a href="#regWrap" className="btn btn-gold btn-lg" onClick={handleScrollToForm}>Apartar mi cupo · $10 AUD</a>
         </div>
       </section>
 
@@ -463,7 +475,7 @@ function Evento() {
       <section className="evt-sec" id="resultados">
         <div className="wrap">
           <div className="evt-sec-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Con qué te vas</span>
+            <span className="eyebrow">Con qué te vas</span>
             <h2>Cuatro cosas que el dia siguiente ya vas a tener.</h2>
           </div>
           <div className="results">
@@ -503,10 +515,10 @@ function Evento() {
       </section>
 
       {/* CAUSE / DONATION */}
-      <section className="evt-sec" id="causa" style={{ background: 'var(--paper)' }}>
+      <section className="evt-sec evt-alt" id="causa">
         <div className="wrap">
           <div className="evt-sec-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Por qué cobramos $10</span>
+            <span className="eyebrow">Por qué cobramos $10</span>
             <h2>Esos $10 <span className="accent ital">no son míos.</span></h2>
           </div>
           <div className="causa-copy">
@@ -543,7 +555,7 @@ function Evento() {
             <h3>El sábado 12 a las 3:00 de la tarde, en Robina.</h3>
             <p>$10, incluye a tu acompañante, y todo se va para Colombia.</p>
           </div>
-          <a href="#regWrap" className="btn btn-gold btn-lg" onClick={handleScrollToForm}>Apartar mi cupo · $10 AUD →</a>
+          <a href="#regWrap" className="btn btn-gold btn-lg" onClick={handleScrollToForm}>Apartar mi cupo · $10 AUD</a>
         </div>
       </section>
 
@@ -571,10 +583,10 @@ function Evento() {
       </section>
 
       {/* TICKETS */}
-      <section className="evt-sec" id="entradas" style={{ background: 'var(--sand)' }}>
+      <section className="evt-sec evt-alt" id="entradas">
         <div className="wrap">
           <div className="evt-sec-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Las dos entradas</span>
+            <span className="eyebrow">Las dos entradas</span>
             <h2>Cuál te sirve más.</h2>
             <p>Las dos admiten dos personas. Eliges cuál quieres justo después de dejar tus datos.</p>
           </div>
@@ -612,24 +624,24 @@ function Evento() {
       </section>
 
       {/* FAQ */}
-      <section className="evt-sec" id="faq" style={{ background: 'var(--paper)' }}>
+      <section className="evt-sec evt-alt" id="faq">
         <div className="wrap">
           <div className="evt-sec-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Lo que más me preguntan</span>
+            <span className="eyebrow">Lo que más me preguntan</span>
             <h2>Antes de que escribas para preguntar.</h2>
           </div>
-          <div className="evt-faq">
-            <details className="evt-qa"><summary>¿A qué hora es y cuánto dura? <span className="pl">+</span></summary><div className="ans">Las puertas abren a las <b>2:30 pm</b> para el registro y arrancamos <b>puntual a las 3:00</b>. Terminamos a las <b>6:30 pm</b>. Son tres horas y media con dos descansos de 10 a 15 minutos.</div></details>
-            <details className="evt-qa"><summary>¿Dónde queda exactamente? <span className="pl">+</span></summary><div className="ans">En el <b>Robina Events Centre</b>, que queda dentro del edificio del <b>TAFE de Robina</b>, en Gold Coast. Apenas te registras te llega al correo la dirección exacta y las instrucciones para llegar.</div></details>
-            <details className="evt-qa"><summary>¿Hay parqueadero? <span className="pl">+</span></summary><div className="ans">Sí. El lugar tiene parqueadero y va incluido, no tienes que pagar aparte.</div></details>
-            <details className="evt-qa"><summary>¿Qué incluye la entrada de $10? <span className="pl">+</span></summary><div className="ans">Tu entrada, la de <b>un acompañante</b> sin costo extra, y las tres horas y media completas del taller. Si quieres el <b>workbook impreso</b>, asiento en primera fila, sesión de preguntas al final y una planeación financiera personalizada después del evento, eso va en la entrada VIP de $20.</div></details>
-            <details className="evt-qa"><summary>¿A dónde va mi plata? <span className="pl">+</span></summary><div className="ans">Todo lo que se recaude en <b>entradas</b>, general y VIP, se va para las familias afectadas por el terremoto del 10 de agosto en Colombia, sin descontar gastos. La organización específica la definimos el día del evento con la gente que esté en la sala. Para que quede claro: lo que se dona son las entradas. Si ese día decides comprar alguno de los programas que presento al final, esa plata sí es del negocio y con ella financio los siguientes eventos.</div></details>
-            <details className="evt-qa"><summary>¿Me van a vender algo? <span className="pl">+</span></summary><div className="ans">Sí, y prefiero decírtelo acá y no que te enteres en la silla. Al final de la tarde te presento dos programas para quien quiera seguir trabajando esto conmigo con más profundidad. Son quince minutos al cierre. <b>Si no te interesa, te vas con el taller completo igual</b>: la tarde entera no depende de que compres nada, y los cuatro pilares se dan antes de que yo mencione una sola oferta.</div></details>
-            <details className="evt-qa"><summary>¿Hay comida o bebida? <span className="pl">+</span></summary><div className="ans">No hay comida incluida. Hay dos descansos, así que come algo antes de venir o trae tu snack.</div></details>
-            <details className="evt-qa"><summary>Compré y al final no puedo ir, ¿me devuelven? <span className="pl">+</span></summary><div className="ans">No devolvemos el dinero, porque esa plata ya está destinada a la donación. Lo que sí puedes hacer es mandar a alguien en tu lugar. Escríbeme y lo cambiamos sin problema.</div></details>
-            <details className="evt-qa"><summary>No soy bueno con los números, ¿me va a servir? <span className="pl">+</span></summary><div className="ans">Esa frase está literalmente escrita en el workbook, en la lista de creencias que vamos a revisar en el primer bloque. La mayoría de la gente que llega piensa lo mismo. No hay matemáticas complicadas: sumar, restar y sacar porcentajes.</div></details>
-            <details className="evt-qa"><summary>¿Es en español? <span className="pl">+</span></summary><div className="ans">Todo en español, de principio a fin.</div></details>
-            <details className="evt-qa"><summary>¿Qué me llevo del evento? <span className="pl">+</span></summary><div className="ans">Tu plan de gastos mensuales armado con tus propios números, tu número de libertad financiera calculado, y el siguiente paso concreto para esta semana. Todo escrito por ti durante la tarde.</div></details>
+          <div className="faq-list">
+            <details name="evt-faq"><summary>¿A qué hora es y cuánto dura?</summary><p>Las puertas abren a las <b>2:30 pm</b> para el registro y arrancamos <b>puntual a las 3:00</b>. Terminamos a las <b>6:30 pm</b>. Son tres horas y media con dos descansos de 10 a 15 minutos.</p></details>
+            <details name="evt-faq"><summary>¿Dónde queda exactamente?</summary><p>En el <b>Robina Events Centre</b>, que queda dentro del edificio del <b>TAFE de Robina</b>, en Gold Coast. Apenas te registras te llega al correo la dirección exacta y las instrucciones para llegar.</p></details>
+            <details name="evt-faq"><summary>¿Hay parqueadero?</summary><p>Sí. El lugar tiene parqueadero y va incluido, no tienes que pagar aparte.</p></details>
+            <details name="evt-faq"><summary>¿Qué incluye la entrada de $10?</summary><p>Tu entrada, la de <b>un acompañante</b> sin costo extra, y las tres horas y media completas del taller. Si quieres el <b>workbook impreso</b>, asiento en primera fila, sesión de preguntas al final y una planeación financiera personalizada después del evento, eso va en la entrada VIP de $20.</p></details>
+            <details name="evt-faq"><summary>¿A dónde va mi plata?</summary><p>Todo lo que se recaude en <b>entradas</b>, general y VIP, se va para las familias afectadas por el terremoto del 10 de agosto en Colombia, sin descontar gastos. La organización específica la definimos el día del evento con la gente que esté en la sala. Para que quede claro: lo que se dona son las entradas. Si ese día decides comprar alguno de los programas que presento al final, esa plata sí es del negocio y con ella financio los siguientes eventos.</p></details>
+            <details name="evt-faq"><summary>¿Me van a vender algo?</summary><p>Sí, y prefiero decírtelo acá y no que te enteres en la silla. Al final de la tarde te presento dos programas para quien quiera seguir trabajando esto conmigo con más profundidad. Son quince minutos al cierre. <b>Si no te interesa, te vas con el taller completo igual</b>: la tarde entera no depende de que compres nada, y los cuatro pilares se dan antes de que yo mencione una sola oferta.</p></details>
+            <details name="evt-faq"><summary>¿Hay comida o bebida?</summary><p>No hay comida incluida. Hay dos descansos, así que come algo antes de venir o trae tu snack.</p></details>
+            <details name="evt-faq"><summary>Compré y al final no puedo ir, ¿me devuelven?</summary><p>No devolvemos el dinero, porque esa plata ya está destinada a la donación. Lo que sí puedes hacer es mandar a alguien en tu lugar. Escríbeme y lo cambiamos sin problema.</p></details>
+            <details name="evt-faq"><summary>No soy bueno con los números, ¿me va a servir?</summary><p>Esa frase está literalmente escrita en el workbook, en la lista de creencias que vamos a revisar en el primer bloque. La mayoría de la gente que llega piensa lo mismo. No hay matemáticas complicadas: sumar, restar y sacar porcentajes.</p></details>
+            <details name="evt-faq"><summary>¿Es en español?</summary><p>Todo en español, de principio a fin.</p></details>
+            <details name="evt-faq"><summary>¿Qué me llevo del evento?</summary><p>Tu plan de gastos mensuales armado con tus propios números, tu número de libertad financiera calculado, y el siguiente paso concreto para esta semana. Todo escrito por ti durante la tarde.</p></details>
           </div>
         </div>
       </section>
@@ -646,19 +658,23 @@ function Evento() {
       {/* FINAL CTA */}
       <section className="final">
         <div className="wrap inner">
-          <span className="eyebrow" style={{ justifyContent: 'center', color: '#f4c56a' }}>Sábado 12 de septiembre</span>
-          <h2 style={{ marginTop: 16 }}>Nos vemos en Robina <span style={{ color: '#f4c56a', fontStyle: 'italic' }}>a las 3 de la tarde.</span></h2>
+          <span className="eyebrow">Sábado 12 de septiembre</span>
+          <h2>Nos vemos en Robina <span className="ital">a las 3 de la tarde.</span></h2>
           <p>Diez dólares, tu acompañante incluido, y todo lo que se recaude en entradas se va para Colombia. {cuentaRegresiva}.</p>
-          <a href="#regWrap" className="btn btn-gold btn-lg" onClick={handleScrollToForm}>Apartar mi cupo · $10 AUD →</a>
+          <a href="#regWrap" className="btn btn-gold btn-lg" onClick={handleScrollToForm}>Apartar mi cupo · $10 AUD</a>
         </div>
       </section>
 
-      <footer className="evt-footer">
-        <div className="wrap">
-          <img src={LOGO_URL} alt="Revolución del Dinero" />
-          <div className="cr">© 2026 Revolución del Dinero · Jonathan González Botero · Evento presencial en Gold Coast, Australia</div>
-        </div>
-      </footer>
+      <SiteFooter
+        links={[
+          { label: 'Inicio', to: '/' },
+          { label: 'Términos', to: '/terminos' },
+        ]}
+        legal={[
+          'Jonathan González Botero · Evento presencial en Gold Coast, Australia',
+          '© 2026 Revolución del Dinero',
+        ]}
+      />
 
       {/* VIP UPSELL */}
       <div className={`vip-overlay${showVip ? ' show' : ''}`}>
@@ -678,13 +694,13 @@ function Evento() {
               <li><span className="ic">🎁</span><div><b>Tu plan financiero personalizado</b><small>Después del evento nos sentamos con tus números.</small></div></li>
             </ul>
             <div className="vip-price">
-              <div className="amt"><sup>$</sup>20 <span style={{ fontSize: '1.1rem', color: 'var(--ink-soft)', fontWeight: 500 }}>AUD</span></div>
+              <div className="amt"><sup>$</sup>20 <span className="amt-cur">AUD</span></div>
               <small>Pago único · también se va completo para Colombia</small>
             </div>
-            {checkoutError && <p className="fine" style={{ color: '#e5484d' }}>{checkoutError}</p>}
+            {checkoutError && <p className="fine fine-err" role="alert">{checkoutError}</p>}
             <div className="vip-actions">
               <button type="button" className="btn btn-emerald btn-block" onClick={handleVipCheckoutClick} disabled={checkoutLoading !== null}>
-                {checkoutLoading === 'vip' ? 'Redirigiendo a pago…' : 'Sí, quiero ser VIP por $20 AUD →'}
+                {checkoutLoading === 'vip' ? 'Redirigiendo a pago…' : 'Sí, quiero ser VIP por $20 AUD'}
               </button>
               <button type="button" className="vip-skip" onClick={handleGeneralCheckoutClick} disabled={checkoutLoading !== null}>
                 {checkoutLoading === 'general' ? 'Redirigiendo a pago…' : 'No gracias, asistiré con mi entrada estándar ($10 AUD)'}
@@ -706,7 +722,7 @@ function Evento() {
             <div className="field"><label htmlFor="exitNombre">Nombre completo</label><input id="exitNombre" name="exitNombre" type="text" placeholder="Tu nombre y apellido" ref={exitNombreRef} required /></div>
             <div className="field"><label htmlFor="exitEmail">Correo electrónico</label><input id="exitEmail" name="exitEmail" type="email" placeholder="tucorreo@ejemplo.com" ref={exitEmailRef} required /></div>
             <div className="field"><label htmlFor="exitTel">Teléfono</label><input id="exitTel" name="exitTel" type="tel" placeholder="+61 ..." ref={exitTelRef} required /></div>
-            <button type="submit" className="btn btn-gold btn-block">Apartar mi cupo · $10 AUD →</button>
+            <button type="submit" className="btn btn-gold btn-block">Apartar mi cupo · $10 AUD</button>
           </form>
           <button type="button" className="exit-later" onClick={() => setShowExitPopup(false)}>No gracias, seguiré navegando</button>
         </div>

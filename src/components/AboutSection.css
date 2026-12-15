@@ -1,3 +1,7 @@
+.about-sec {
+  background: var(--papel)
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: .92fr 1.08fr;
@@ -11,37 +15,34 @@
 
 .about-photo img {
   width: 100%;
-  border-radius: 22px;
-  box-shadow: var(--shadow);
+  border-radius: 16px;
   aspect-ratio: 1/1;
   object-fit: cover;
-  border: 6px solid #fff
+  border: 1px solid var(--linea)
 }
 
 .about-photo .tag {
   position: absolute;
   left: -16px;
   bottom: 26px;
-  background: var(--emerald);
-  color: var(--cream);
-  border-radius: 14px;
-  padding: 12px 20px;
-  font-size: 13.5px;
-  font-weight: 700;
-  box-shadow: var(--shadow-soft)
+  background: var(--amarillo);
+  color: var(--tinta);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600
 }
 
 .about-photo .tag b {
-  color: #f4c56a
+  color: var(--tinta)
 }
 
 .about-carousel {
   position: relative;
-  border-radius: 22px;
-  box-shadow: var(--shadow);
+  border-radius: 16px;
   aspect-ratio: 1/1;
   overflow: hidden;
-  border: 6px solid #fff
+  border: 1px solid var(--linea)
 }
 
 .about-carousel img {
@@ -64,12 +65,12 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
-  background: rgba(20, 20, 20, .45);
-  color: #fff;
+  background: rgba(20, 22, 18, .55);
+  color: var(--papel);
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
@@ -80,7 +81,7 @@
 }
 
 .car-arrow:hover {
-  background: rgba(20, 20, 20, .7)
+  background: rgba(20, 22, 18, .8)
 }
 
 .car-arrow.prev {
@@ -101,18 +102,18 @@
 }
 
 .car-dots button {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, .55);
+  background: rgba(246, 245, 240, .6);
   padding: 0;
   cursor: pointer;
   transition: background .2s ease, transform .2s ease
 }
 
 .car-dots button.active {
-  background: #fff;
+  background: var(--amarillo);
   transform: scale(1.25)
 }
 
@@ -122,22 +123,22 @@
 }
 
 .about-body p {
-  color: var(--ink-soft);
+  color: var(--tinta-suave);
   margin-bottom: 18px;
   font-size: 1.05rem
 }
 
 .about-body p .hi {
-  color: var(--ink);
-  font-weight: 700;
-  background: linear-gradient(transparent 62%, rgba(217, 154, 43, .32) 0)
+  color: var(--tinta);
+  font-weight: 600;
+  box-shadow: inset 0 -.38em 0 var(--amarillo)
 }
 
 .about-body .sig {
-  font-family: var(--font-display);
+  font-family: var(--display);
   font-style: italic;
   font-size: 1.5rem;
-  color: var(--emerald);
+  color: var(--tinta);
   margin-top: 6px
 }
 

@@ -14,10 +14,9 @@
  * Confirma que coincide con lo que anuncias desde el escenario y ajústala si no.
  */
 
-import './Bootcamp.css';
-import './Circulo.css';
-import Logo from '../assets/images/logo.webp';
+import './Programa.css';
 import Seo from '../components/Seo';
+import SiteFooter from '../components/SiteFooter';
 import { TERMINOS_TITLE, TERMINOS_DESCRIPTION } from '../seoData';
 import { FECHA_LARGA, HORARIO, LUGAR, PRECIO_INDIVIDUAL, PRECIO_PAREJA, COBRO_INDIVIDUAL, COBRO_PAREJA, CURSO_NOMBRE } from '../config/bootcamp';
 import { PROGRAMAS, ESCALERA, NUMERO_CUOTAS, RECARGO_CUOTAS_PCT } from '../config/programas';
@@ -32,19 +31,24 @@ const CONTACTO = 'admin@revoluciondeldinero.com';
 
 function Terminos() {
   return (
-    <div className="page-bootcamp">
+    <div className="page-programa pg-legal">
       <Seo title={TERMINOS_TITLE} description={TERMINOS_DESCRIPTION} path="/terminos" />
 
-      <div className="bc-ann">
-        Revolución del Dinero · <b>Términos y política de reembolso</b>
-      </div>
+      <header className="pg-head">
+        <a href="/" className="pg-head-logo">
+          <img src="/360/sello-negro.png" alt="Revolución del Dinero" />
+        </a>
+        <span className="pg-ann">
+          Revolución del Dinero · <b>Términos y política de reembolso</b>
+        </span>
+      </header>
 
-      <section className="bc-legal">
+      <section className="pg-legal-sec">
         <div className="wrap">
-          <div className="bc-legal-inner">
-          <span className="bc-eyebrow">Lo legal, en lenguaje llano</span>
-          <h1 style={{ marginTop: 16 }}>Términos y política de reembolso</h1>
-          <p className="bc-updated">Última actualización: noviembre de 2026</p>
+          <div className="pg-legal-inner">
+          <span className="eyebrow">Lo legal, en lenguaje llano</span>
+          <h1>Términos y política de reembolso</h1>
+          <p className="pg-updated">Última actualización: noviembre de 2026</p>
 
           <p>
             Esta página está escrita en lenguaje llano a propósito: son las condiciones de
@@ -265,8 +269,8 @@ function Terminos() {
           <h2>Cómo pedir tu dinero de vuelta: programas de un año</h2>
           <p>
             Pasados los 30 días no devolvemos el año en curso, porque a esa altura ya hay
-            trabajo hecho contigo. Pero si tu situación cambia de verdad — te vas del país,
-            te cambia la visa, se te complica la vida — escríbenos y lo hablamos caso por
+            trabajo hecho contigo. Pero si tu situación cambia de verdad: te vas del país,
+            te cambia la visa, se te complica la vida. Escríbenos y lo hablamos caso por
             caso. Preferimos resolverlo hablando que escondernos detrás de una cláusula.
           </p>
           <p>
@@ -316,7 +320,7 @@ function Terminos() {
             </li>
             <li>
               <strong>Sobre el contenido de la Ruta del Revolucionario:</strong> se publica
-              a un ritmo comprometido — {RITMO_CONTENIDO.hastaNoviembre} hasta el Bootcamp
+              a un ritmo comprometido: {RITMO_CONTENIDO.hastaNoviembre} hasta el Bootcamp
               de noviembre de 2026, y {RITMO_CONTENIDO.desdeDiciembre} a partir de
               diciembre. Lo que se compromete es esa cadencia de publicación. No se promete
               una cantidad determinada de material ya disponible ni una fecha de
@@ -345,8 +349,8 @@ function Terminos() {
           <p>
             Pasados los 14 días no devolvemos el año en curso, porque a esa altura ya hay
             fechas presenciales reservadas y trabajo hecho contigo. Pero si tu situación
-            cambia de verdad — te vas del país, te cambia la visa, se te complica la vida —
-            escríbenos y lo hablamos caso por caso. Podemos congelar tu acceso, pasarlo a otra
+            cambia de verdad: te vas del país, te cambia la visa, se te complica la vida.
+            Escríbenos y lo hablamos caso por caso. Podemos congelar tu acceso, pasarlo a otra
             edición o traspasarlo a otra persona. Preferimos resolverlo hablando que
             escondernos detrás de una cláusula.
           </p>
@@ -399,17 +403,10 @@ function Terminos() {
         </div>
       </section>
 
-      <footer className="bc-footer">
-        <div className="wrap">
-          <img src={Logo} alt="Revolución del Dinero" />
-          <div>
-            <a href="/bootcamp">Volver al Bootcamp</a>
-          </div>
-          <div className="bc-cr">
-            © 2026 Revolución del Dinero · Jonathan González Botero · {LUGAR}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter
+        links={[{ label: 'Volver al Bootcamp', href: '/bootcamp' }]}
+        legal={[`© 2026 Revolución del Dinero · Jonathan González Botero · ${LUGAR}`]}
+      />
     </div>
   );
 }

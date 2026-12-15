@@ -4,7 +4,7 @@
  * en amarillo al final, donde cae el pulgar). /360 tiene su propio menú en R360.js.
  *
  * Props:
- *   logo   { src, alt, to = '/' }
+ *   logo   { to = '/' }   (se pinta siempre el sello sin fondo y el nombre)
  *   links  [{ label, href } | { label, to }]   enlaces de texto (anclas o rutas)
  *   cta    { label, href } | { label, to } | { label, onClick }   botón principal
  *   menuLabel / closeLabel   textos del botón de hamburguesa (accesibilidad)
@@ -27,6 +27,7 @@ function SiteNav({ logo, links = [], cta, menuLabel = 'Abrir menú', closeLabel 
   const [menu, setMenu] = useState(false);
   const btnRef = useRef(null);
   const cerrar = () => setMenu(false);
+  const conMenu = links.length > 0 || !!cta; // sin enlaces ni botón (p. ej. una página de gracias) no hay hamburguesa
 
   // Escape cierra y devuelve el foco; con el panel abierto no se hace scroll detrás.
   useEffect(() => {
@@ -40,14 +41,16 @@ function SiteNav({ logo, links = [], cta, menuLabel = 'Abrir menú', closeLabel 
   return (
     <header className={`site-nav${menu ? ' site-nav-open' : ''}`}>
       <div className="site-nav-in">
-        <Link to={logo?.to || '/'} className="site-nav-logo">
-          <img src={logo?.src} alt={logo?.alt || 'Revolución del Dinero'} />
+        {/* El sello sin fondo (el de logo.webp trae mucho margen blanco) y el nombre escrito al lado, como el logo de 360. */}
+        <Link to={logo?.to || '/'} className="site-nav-logo" aria-label="Revolución del Dinero">
+          <img src="/360/sello-negro.png" alt="" width="36" height="36" />
+          <span>Revolución del Dinero</span>
         </Link>
         <nav className="site-nav-links">
           {links.map((l) => <Enlace key={l.label} item={l} />)}
           {cta && <Enlace item={cta} className="btn btn-ink site-nav-cta" />}
         </nav>
-        <button
+        {conMenu && <button
           type="button"
           ref={btnRef}
           className="site-burger"
@@ -57,14 +60,14 @@ function SiteNav({ logo, links = [], cta, menuLabel = 'Abrir menú', closeLabel 
           onClick={() => setMenu((m) => !m)}
         >
           <span aria-hidden="true" />
-        </button>
+        </button>}
       </div>
-      <div id="site-menu" className="site-menu" hidden={!menu}>
+      {conMenu && <div id="site-menu" className="site-menu" hidden={!menu}>
         <div className="site-menu-in">
           {links.map((l) => <Enlace key={l.label} item={l} className="site-menu-link" onClick={cerrar} />)}
           {cta && <Enlace item={cta} className="btn btn-yellow btn-block site-menu-cta" onClick={cerrar} />}
         </div>
-      </div>
+      </div>}
       {menu && <div className="site-menu-fondo" onClick={cerrar} aria-hidden="true" />}
     </header>
   );

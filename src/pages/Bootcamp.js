@@ -65,6 +65,8 @@
 import { useEffect, useRef, useState } from 'react';
 import './Bootcamp.css';
 import Logo from '../assets/images/logo.webp';
+import SiteNav from '../components/SiteNav';
+import SiteFooter from '../components/SiteFooter';
 import FotoSala from '../assets/images/_MG_0156.webp';
 import FotoDeclaraciones from '../assets/images/_MG_0234.webp';
 import FotoCierre from '../assets/images/IMG_0305.webp';
@@ -256,6 +258,17 @@ function Bootcamp() {
   return (
     <div className="page-bootcamp">
       <Seo title={BOOTCAMP_TITLE} description={BOOTCAMP_DESCRIPTION} path="/bootcamp" jsonLd={BOOTCAMP_JSON_LD} />
+
+      <SiteNav
+        logo={{ src: Logo, alt: 'Revolución del Dinero', to: '/' }}
+        links={[
+          { label: 'Qué te llevas', href: '#que-te-llevas' },
+          { label: 'Cómo es el día', href: '#el-dia' },
+          { label: 'Lo práctico', href: '#practico' },
+          { label: 'Qué cuesta', href: '#entradas' },
+        ]}
+        cta={{ label: 'Sí, reservar mi entrada', onClick: irAComprar }}
+      />
 
       <div className="bc-ann">
         {FECHA_CORTA} · {LUGAR} <b>de {HORARIO}</b>
@@ -752,82 +765,82 @@ function Bootcamp() {
       </section>
 
       {/* ---------- PREGUNTAS FRECUENTES ---------- */}
-      <section className="bc-sec" id="faq" style={{ background: 'var(--sand)' }}>
+      <section className="bc-sec" id="faq">
         <div className="wrap">
           <div className="bc-sec-head reveal">
             <span className="bc-eyebrow">Lo que más me preguntan</span>
             <h2>Antes de que me escribas a preguntar.</h2>
           </div>
 
-          <div className="bc-faq">
-            <details className="bc-qa">
-              <summary>¿Tengo que saber de finanzas? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+          <div className="faq-list">
+            <details>
+              <summary>¿Tengo que saber de finanzas?</summary>
+              <p>
                 No. <b>Si supieras, no te haría falta el día.</b> No hay matemáticas raras:
                 sumar, restar y sacar porcentajes. Lo único que sí necesitas es venir
                 dispuesto a mirar tus números. Y si creciste oyendo que no eres bueno con los
                 números, esa frase es de las que vamos a desarmar ese mismo día.
-              </div>
+              </p>
             </details>
 
-            <details className="bc-qa">
-              <summary>¿Para qué son los ${EFECTIVO_DIA} en efectivo? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+            <details>
+              <summary>¿Para qué son los ${EFECTIVO_DIA} en efectivo?</summary>
+              <p>
                 Para un <b>ejercicio práctico</b> que hacemos ese día con plata real en la
                 mano: con billetes se aprende distinto que con números en una hoja. Tienen
                 que ser efectivo, no tarjeta ni transferencia, y cada persona trae los suyos.
                 Si vienes con alguien, ${EFECTIVO_DIA} cada uno.
-              </div>
+              </p>
             </details>
 
-            <details className="bc-qa">
-              <summary>¿Puedo llevar a alguien? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+            <details>
+              <summary>¿Puedo llevar a alguien?</summary>
+              <p>
                 Sí. Con la entrada de <b>${PRECIO_PAREJA} entran dos</b>, y es para que traigas
                 a quien tú quieras: tu pareja, tu hermano, tu mamá, un amigo. Al elegirla te
                 pido su nombre y su teléfono para que su puesto quede a su nombre.
-              </div>
+              </p>
             </details>
 
-            <details className="bc-qa">
-              <summary>¿Qué es el curso «{CURSO_NOMBRE}»? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+            <details>
+              <summary>¿Qué es el curso «{CURSO_NOMBRE}»?</summary>
+              <p>
                 Es el curso completo para aprender a proyectar tu año financiero tú solo:
                 ingresos, gastos, deudas y metas de los doce meses. <b>Va incluido con
                 cualquier entrada</b>, y los detalles para acceder te llegan al correo después
                 de comprar.
-              </div>
+              </p>
             </details>
 
-            <details className="bc-qa">
-              <summary>¿Y si nunca he hecho un presupuesto? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+            <details>
+              <summary>¿Y si nunca he hecho un presupuesto?</summary>
+              <p>
                 Mejor. Vienes sin malos hábitos que corregir. El sábado lo armamos juntos
                 desde cero, y con el curso aprendes a repetirlo cada año sin ayuda.
-              </div>
+              </p>
             </details>
 
-            <details className="bc-qa">
-              <summary>¿Y si al final no puedo ir? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+            <details>
+              <summary>¿Y si al final no puedo ir?</summary>
+              <p>
                 Escríbeme y lo resolvemos. Puedes mandar a alguien en tu lugar o pasar tu
                 puesto a la siguiente edición. Las condiciones están en los{' '}
                 <a href="/terminos">términos y la política de reembolso</a>.
-              </div>
+              </p>
             </details>
 
-            <details className="bc-qa">
-              <summary>¿Es en español? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">Todo, de principio a fin.</div>
+            <details>
+              <summary>¿Es en español?</summary>
+              <p>Todo, de principio a fin.</p>
             </details>
 
-            <details className="bc-qa">
-              <summary>¿Por qué en el pago sale ${COBRO_INDIVIDUAL} y no ${PRECIO_INDIVIDUAL}? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+            <details>
+              <summary>¿Por qué en el pago sale ${COBRO_INDIVIDUAL} y no ${PRECIO_INDIVIDUAL}?</summary>
+              <p>
                 Porque esos ${COBRO_INDIVIDUAL - PRECIO_INDIVIDUAL} son la comisión de la
                 pasarela y no se quedan acá. Prefiero decírtelo yo que dejar que te enteres
                 solo en la pantalla de pago.
-              </div>
+              </p>
             </details>
           </div>
         </div>
@@ -870,17 +883,10 @@ function Bootcamp() {
       </section>
 
       {/* ---------- PIE ---------- */}
-      <footer className="bc-footer">
-        <div className="wrap">
-          <img src={Logo} alt="Revolución del Dinero" />
-          <div>
-            <a href="/terminos">Términos y política de reembolso</a>
-          </div>
-          <div className="bc-cr">
-            © 2026 Revolución del Dinero · Jonathan González Botero · Bootcamp presencial en {LUGAR}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter
+        links={[{ label: 'Términos y política de reembolso', to: '/terminos' }]}
+        legal={[`© 2026 Revolución del Dinero · Jonathan González Botero · Bootcamp presencial en ${LUGAR}`]}
+      />
     </div>
   );
 }

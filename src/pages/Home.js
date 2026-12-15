@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import './Home.css';
 import HeroPhoto from '../assets/images/Jonathan_06.webp';
 import Logo from '../assets/images/logo.webp';
+import SiteNav from '../components/SiteNav';
+import SiteFooter from '../components/SiteFooter';
 import AboutSection from '../components/AboutSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
@@ -24,16 +26,6 @@ const RUTA_BULLETS = [
 const LOGO_URL = Logo;
 
 function Home() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   useRevealOnScroll();
 
   const [mentorOpen, setMentorOpen] = useState(false);
@@ -104,32 +96,22 @@ function Home() {
     <div className="page-home">
       <Seo title={HOME_TITLE} description={HOME_DESCRIPTION} path="/" jsonLd={HOME_JSON_LD} />
 
-      <header id="hdr" className={scrolled ? 'scrolled' : ''}>
-        <div className="wrap nav">
-          <a href="#top">
-            <img className="logo" src={LOGO_URL} alt="Revolución del Dinero" />
-          </a>
-          <nav className={`nav-links${menuOpen ? ' open' : ''}`}>
-            <a href="#sobre-mi" onClick={() => setMenuOpen(false)}>Sobre mí</a>
-            <a href="#metodo" onClick={() => setMenuOpen(false)}>El método</a>
-            <a href="#comunidad" onClick={() => setMenuOpen(false)}>Comunidad</a>
-            <a href="#testimonios" onClick={() => setMenuOpen(false)}>Historias</a>
-            <Link to="/bootcamp">Bootcamp</Link>
-          </nav>
-          <div className="nav-cta">
-            <Link to="/bootcamp" className="btn btn-outline">Bootcamp Financiero</Link>
-            <a href="#comunidad" className="btn btn-emerald">Unirme a la comunidad</a>
-          </div>
-          <div className="burger" onClick={() => setMenuOpen((o) => !o)}>
-            <span></span><span></span><span></span>
-          </div>
-        </div>
-      </header>
+      <SiteNav
+        logo={{ src: LOGO_URL, alt: 'Revolución del Dinero', to: '/' }}
+        links={[
+          { label: 'Sobre mí', href: '#sobre-mi' },
+          { label: 'El método', href: '#metodo' },
+          { label: 'Comunidad', href: '#comunidad' },
+          { label: 'Historias', href: '#testimonios' },
+          { label: 'Bootcamp', to: '/bootcamp' },
+        ]}
+        cta={{ label: 'Unirme a la comunidad', href: '#comunidad' }}
+      />
 
       <div id="top"></div>
 
       {/* HERO */}
-      <section className="hero">
+      <section className="hero on-dark">
         <div className="hero-bg">
           <img src={HeroPhoto} alt="Jonathan González hablando en un evento presencial de Revolución del Dinero" />
         </div>
@@ -138,7 +120,7 @@ function Home() {
             <h1>Ganas más que allá. <span className="ital">¿Y tienes más</span> <span className="u">guardado?</span></h1>
             {/* <p className="lead">Soy Jonathan González. Te ayudo a reprogramar tu mente, administrar lo que ganas e invertir con confianza — para que dejes de trabajar 50–60 horas y aun así sentir que el dinero no alcanza.</p> */}
             <div className="hero-cta">
-              <Link to="/bootcamp" className="btn btn-outline btn-lg">Ir al Bootcamp Financiero</Link>
+              <Link to="/bootcamp" className="btn btn-yellow btn-lg">Ir al Bootcamp Financiero</Link>
             </div>
           </div>
           <div className="hero-visual reveal">
@@ -177,7 +159,7 @@ function Home() {
       {/* MISSION */}
       <section className="sec mission">
         <div className="wrap mission-inner reveal">
-          <span className="eyebrow" style={{ justifyContent: 'center', marginBottom: 26 }}>Por qué existe esto</span>
+          <span className="eyebrow">Por qué existe esto</span>
           <p className="big">A casi ninguno de nosotros le enseñaron esto en la casa. Lo aprendimos mirando: cómo hablaban tus papás de la plata, qué se decía en la mesa el mes que no alcanzaba, qué te dijeron cuando te fuiste. Todo eso se queda, y termina decidiendo por ti mucho más que <em>cuánto ganas</em>. <em>Revolución del Dinero</em> existe para que puedas mirarlo de frente y decidir tú.</p>
           <div className="sig">Esa es mi misión de vida.</div>
         </div>
@@ -188,7 +170,7 @@ function Home() {
         <div className="wrap">
           <div className="sec-head reveal">
             <span className="eyebrow">El método</span>
-            <h2>Tres pasos, y <span className="accent ital">en este orden.</span></h2>
+            <h2>Tres pasos, y <span className="ital">en este orden.</span></h2>
             <p>No hace falta ganar más para arrancar. Hace falta saber qué está pasando con lo que ya entra.</p>
           </div>
           <div className="pillars">
@@ -205,8 +187,8 @@ function Home() {
       <section className="sec" id="comunidad">
         <div className="wrap">
           <div className="sec-head center reveal">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Cómo trabajamos juntos</span>
-            <h2>Por dónde puedes <span className="accent ital">empezar.</span></h2>
+            <span className="eyebrow">Cómo trabajamos juntos</span>
+            <h2>Por dónde puedes <span className="ital">empezar.</span></h2>
             <p>Dos formas de entrar: a tu ritmo, desde cualquier país, o un sábado entero conmigo, acá en Australia.</p>
           </div>
           {/*
@@ -216,7 +198,7 @@ function Home() {
           <div className="offers offers-2">
             <div className="offer feat reveal">
               <div className="top">
-                <span className="kicker k-em">🌎 Desde cualquier país</span>
+                <span className="kicker">🌎 Desde cualquier país</span>
                 <h3>{PROGRAMAS.ruta.nombre}</h3>
               </div>
               <p className="desc">{PROGRAMAS.ruta.resumen} {PROGRAMAS.ruta.paraQuien}</p>
@@ -226,12 +208,12 @@ function Home() {
               <div className="foot">
                 <div className="price"><span className="free">${PROGRAMAS.ruta.precios.individual.unico.anunciado} AUD</span></div>
                 <div className="price-note">O {NUMERO_CUOTAS} cuotas de ${PROGRAMAS.ruta.precios.individual.cuotas.mensual} · un año completo</div>
-                <Link to={PROGRAMAS.ruta.path} className="btn btn-emerald">Ver la Ruta →</Link>
+                <Link to={PROGRAMAS.ruta.path} className="btn btn-ink">Ver la Ruta</Link>
               </div>
             </div>
             <div className="offer reveal">
               <div className="top">
-                <span className="kicker k-go">📍 En Australia</span>
+                <span className="kicker">📍 En Australia</span>
                 <h3>Bootcamp Financiero</h3>
               </div>
               <p className="desc">Un sábado entero, presencial en Gold Coast, sentados con tus números de frente. Llegas con la plata revuelta y te vas con un plan para el año.</p>
@@ -244,7 +226,7 @@ function Home() {
               <div className="foot">
                 <div className="price"><span className="free">${PRECIO_INDIVIDUAL} AUD</span></div>
                 <div className="price-note">O ${PRECIO_PAREJA} para dos · {FECHA_CORTA}</div>
-                <Link to="/bootcamp" className="btn btn-ink">Sí, reservar mi entrada →</Link>
+                <Link to="/bootcamp" className="btn btn-ink">Sí, reservar mi entrada</Link>
                 {/* Único punto de entrada al modal de solicitud (/api/mentor-request). Se
                     conserva para quien prefiere hablar antes de decidir. */}
                 <button type="button" className="ask-call" onClick={openMentorModal}>
@@ -258,7 +240,7 @@ function Home() {
 
       <TestimonialsSection
         eyebrow="Del taller de finanzas"
-        heading={<>Esto es lo que dijo la gente <span className="accent ital">al salir del primer evento.</span></>}
+        heading={<>Esto es lo que dijo la gente <span className="ital">al salir del primer evento.</span></>}
       />
 
       {/* EVENT */}
@@ -277,8 +259,8 @@ function Home() {
             <p className="event-note">✨ Incluye el curso completo «{CURSO_NOMBRE}», para que lo que armes ese sábado lo repitas cada año por tu cuenta.</p>
           </div>
           <div className="event-actions reveal">
-            <Link to="/bootcamp" className="btn btn-gold btn-lg">Sí, reservar mi entrada →</Link>
-            <Link to="/bootcamp" className="btn btn-outline btn-lg" style={{ borderColor: 'rgba(246,241,231,.4)', color: 'var(--cream)' }}>Ver detalles</Link>
+            <Link to="/bootcamp" className="btn btn-yellow btn-lg">Sí, reservar mi entrada</Link>
+            <Link to="/bootcamp" className="btn btn-outline btn-lg">Ver detalles</Link>
           </div>
         </div>
       </section>
@@ -287,14 +269,14 @@ function Home() {
       <section className="sec">
         <div className="wrap">
           <div className="sec-head center reveal">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Preguntas frecuentes</span>
-            <h2>Lo que más me <span className="accent ital">preguntan.</span></h2>
+            <span className="eyebrow">Preguntas frecuentes</span>
+            <h2>Lo que más me <span className="ital">preguntan.</span></h2>
           </div>
-          <div className="faq">
-            <details className="qa reveal"><summary>¿Necesito estar en Australia? <span className="pl">+</span></summary><div className="ans">Para la Ruta del Revolucionario, no: es online, <b>100% en español</b>, y puedes entrar desde cualquier país. El Bootcamp Financiero sí es presencial, acá en Australia.</div></details>
-            <details className="qa reveal"><summary>No soy bueno con los números, ¿esto es para mí? <span className="pl">+</span></summary><div className="ans">Esa frase es de las primeras que revisamos, porque casi siempre viene de la casa y no de la realidad. No hay matemáticas complicadas acá: sumar, restar y sacar porcentajes.</div></details>
-            <details className="qa reveal"><summary>¿Cuánto cuesta unirme? <span className="pl">+</span></summary><div className="ans">La Ruta del Revolucionario cuesta <b>$700 AUD el año</b>, o $1.000 si entras con alguien, y se puede pagar en {NUMERO_CUOTAS} cuotas. El Bootcamp Financiero cuesta ${PRECIO_INDIVIDUAL} AUD, o ${PRECIO_PAREJA} para dos.</div></details>
-            <details className="qa reveal"><summary>¿Qué voy a aprender exactamente? <span className="pl">+</span></summary><div className="ans">Las creencias sobre el dinero que traes de tu casa, qué es libertad financiera y cuál es tu número, cómo repartir lo que ganas cada mes, y cómo construir tu fondo de emergencia desde cero.</div></details>
+          <div className="faq-list">
+            <details><summary>¿Necesito estar en Australia?</summary><p>Para la Ruta del Revolucionario, no: es online, <b>100% en español</b>, y puedes entrar desde cualquier país. El Bootcamp Financiero sí es presencial, acá en Australia.</p></details>
+            <details><summary>No soy bueno con los números, ¿esto es para mí?</summary><p>Esa frase es de las primeras que revisamos, porque casi siempre viene de la casa y no de la realidad. No hay matemáticas complicadas acá: sumar, restar y sacar porcentajes.</p></details>
+            <details><summary>¿Cuánto cuesta unirme?</summary><p>La Ruta del Revolucionario cuesta <b>$700 AUD el año</b>, o $1.000 si entras con alguien, y se puede pagar en {NUMERO_CUOTAS} cuotas. El Bootcamp Financiero cuesta ${PRECIO_INDIVIDUAL} AUD, o ${PRECIO_PAREJA} para dos.</p></details>
+            <details><summary>¿Qué voy a aprender exactamente?</summary><p>Las creencias sobre el dinero que traes de tu casa, qué es libertad financiera y cuál es tu número, cómo repartir lo que ganas cada mes, y cómo construir tu fondo de emergencia desde cero.</p></details>
           </div>
         </div>
       </section>
@@ -304,12 +286,12 @@ function Home() {
         <div className="wrap">
           <div className="join-card reveal">
             <div className="inner">
-              <span className="eyebrow" style={{ justifyContent: 'center', color: '#f4c56a', marginBottom: 20 }}>Tu revolución empieza hoy</span>
+              <span className="eyebrow">Tu revolución empieza hoy</span>
               <h2>Únete a los que decidieron <span className="ital">tomar el control.</span></h2>
               <p>Adentro vas a encontrar el contenido, los encuentros en vivo y gente que está haciendo exactamente lo mismo que tú. Eso último es lo que más cuesta encontrar solo.</p>
               <div className="join-cta">
-                <a href="#comunidad" className="btn btn-gold btn-lg">Unirme a la comunidad →</a>
-                <Link to="/bootcamp" className="btn btn-outline btn-lg" style={{ borderColor: 'rgba(246,241,231,.4)', color: 'var(--cream)' }}>Ir al Bootcamp Financiero</Link>
+                <a href="#comunidad" className="btn btn-ink btn-lg">Unirme a la comunidad</a>
+                <Link to="/bootcamp" className="btn btn-outline btn-lg">Ir al Bootcamp Financiero</Link>
               </div>
             </div>
           </div>
@@ -317,29 +299,18 @@ function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer>
-        <div className="wrap foot">
-          <div className="col">
-            <img className="logo" src={LOGO_URL} alt="Revolución del Dinero" />
-            <p>Educación financiera en español. Reprograma tu mente, administra tu dinero e invierte con confianza.</p>
-          </div>
-          <div className="links">
-            <div className="grp">
-              <b>Explora</b>
-              <a href="#sobre-mi">Sobre mí</a>
-              <a href="#metodo">El método</a>
-              <a href="#comunidad">Comunidad</a>
-              <a href="#testimonios">Historias</a>
-            </div>
-            <div className="grp">
-              <b>Empieza</b>
-              <Link to="/ruta">Ruta del Revolucionario</Link>
-              <Link to="/bootcamp">Bootcamp Financiero</Link>
-            </div>
-          </div>
-          <div className="cr">© 2026 Revolución del Dinero · Jonathan González Botero · Educación financiera en español para latinos en todo el mundo.</div>
-        </div>
-      </footer>
+      <SiteFooter
+        tagline="Educación financiera en español. Reprograma tu mente, administra tu dinero e invierte con confianza."
+        links={[
+          { label: 'Sobre mí', href: '#sobre-mi' },
+          { label: 'El método', href: '#metodo' },
+          { label: 'Comunidad', href: '#comunidad' },
+          { label: 'Historias', href: '#testimonios' },
+          { label: 'Ruta del Revolucionario', to: '/ruta' },
+          { label: 'Bootcamp Financiero', to: '/bootcamp' },
+        ]}
+        legal={['© 2026 Revolución del Dinero · Jonathan González Botero · Educación financiera en español para latinos en todo el mundo.']}
+      />
 
       {/* MENTORSHIP REQUEST-A-CALL MODAL */}
       <div className={`mentor-overlay${mentorOpen ? ' show' : ''}`}>
@@ -367,8 +338,8 @@ function Home() {
                   <input id="mentor-empresa" type="text" tabIndex={-1} autoComplete="off" ref={mentorHoneypotRef} />
                 </div>
                 {mentorError && <p className="mentor-error">{mentorError}</p>}
-                <button type="submit" className="btn btn-emerald" disabled={mentorSending}>
-                  {mentorSending ? 'Enviando…' : 'Enviar solicitud →'}
+                <button type="submit" className="btn btn-ink" disabled={mentorSending}>
+                  {mentorSending ? 'Enviando…' : 'Enviar solicitud'}
                 </button>
               </form>
             </>

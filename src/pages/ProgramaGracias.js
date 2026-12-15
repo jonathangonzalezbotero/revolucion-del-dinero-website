@@ -17,11 +17,10 @@
  */
 
 import { useEffect, useState } from 'react';
-import './Bootcamp.css';
 import './Circulo.css';
 import './Programa.css';
-import Logo from '../assets/images/logo.webp';
 import Seo from '../components/Seo';
+import SiteFooter from '../components/SiteFooter';
 import { LINK_AGENDA } from '../config/agenda';
 import { PROGRAMAS, NUMERO_CUOTAS } from '../config/programas';
 
@@ -60,26 +59,31 @@ function ProgramaGracias({ programaId }) {
   const esPareja = compra.tier === 'pareja';
 
   return (
-    <div className="page-bootcamp page-circulo page-programa">
+    <div className="page-programa pg-gracias">
       <Seo
         title={`Ya estás en ${programa.nombre} | Revolución del Dinero`}
         description={`Confirmación de tu entrada a ${programa.nombre} de Revolución del Dinero, con tu plan de pago y tus siguientes pasos.`}
         path={`${programa.path}/gracias`}
       />
 
-      <div className="bc-ann">
-        {programa.nombre} · <b>Ya estás adentro</b>
-      </div>
+      <header className="pg-head">
+        <a href="/" className="pg-head-logo">
+          <img src="/360/sello-negro.png" alt="Revolución del Dinero" />
+        </a>
+        <span className="pg-ann">
+          {programa.nombre} · <b>Ya estás adentro</b>
+        </span>
+      </header>
 
-      <section className="bc-thanks">
+      <section className="pg-thanks">
         <div className="wrap">
-          <div className="bc-thanks-inner">
-            <div className="bc-tick">✓</div>
+          <div className="pg-thanks-inner">
+            <div className="pg-tick" aria-hidden="true">✓</div>
             <h1>
               {nombre ? `Bienvenido, ${nombre}. ` : 'Bienvenido. '}
               <span className="accent ital">Ya estás adentro.</span>
             </h1>
-            <p className="bc-sub">
+            <p className="pg-sub">
               Entró tu pago y tu acceso está confirmado por <b>un año entero desde hoy</b>. En
               unos minutos te llega el correo de bienvenida con el link para entrar a Skool
               {esPareja ? ', y a quien entra contigo le llega el suyo a su propio correo' : ''}:
@@ -87,23 +91,21 @@ function ProgramaGracias({ programaId }) {
             </p>
 
             {/* La duda número uno: "¿me van a seguir cobrando?" */}
-            <div className="bc-practical" style={{ marginBottom: 28 }}>
-              <div className="bc-prow">
-                <span className="bc-ic">🎟️</span>
+            <div className="pg-practical">
+              <div className="pg-prow">
                 <div>
                   <small>Lo que compraste</small>
                   <b>{programa.nombre} · {esPareja ? 'Para dos' : 'Individual'}</b>
-                  <span className="bc-psub">Un año entero, desde hoy.</span>
+                  <span className="pg-psub">Un año entero, desde hoy.</span>
                 </div>
               </div>
-              <div className="bc-prow bc-prow-warn">
-                <span className="bc-ic">{esCuotas ? '🔁' : '💳'}</span>
+              <div className="pg-prow pg-prow-warn">
                 <div>
                   <small>Tu pago</small>
                   {esCuotas ? (
                     <>
                       <b>{NUMERO_CUOTAS} pagos de ${pesos(p.cuotas.mensual)} al mes</b>
-                      <span className="bc-psub">
+                      <span className="pg-psub">
                         El primero ya entró. Quedan {NUMERO_CUOTAS - 1}, y después del sexto{' '}
                         <b>ahí termina</b>: no tienes que cancelar nada. En total,
                         ${pesos(p.cuotas.total)}.
@@ -112,7 +114,7 @@ function ProgramaGracias({ programaId }) {
                   ) : (
                     <>
                       <b>Un pago de ${pesos(p.unico.cobro)}</b>
-                      <span className="bc-psub">
+                      <span className="pg-psub">
                         Listo, no hay más cobros. Y no hay renovación automática.
                       </span>
                     </>
@@ -122,63 +124,54 @@ function ProgramaGracias({ programaId }) {
             </div>
 
             {programa.agendaEnGracias && (
-              <div className="bc-agenda-card">
-                <span className="bc-badge">Tu primer paso</span>
+              <div className="pg-agenda">
+                <span className="eyebrow">Tu primer paso</span>
                 <h2>Agenda tu primera sesión conmigo.</h2>
                 <p>
                   Empezamos por acá: para ver dónde estás y por dónde arrancamos tu año.
                   Eliges tú el día y la hora.
                 </p>
-                <div className="bc-scope">
+                <div className="pg-scope">
                   <b>Tu presupuesto, tus deudas, tus hábitos y cómo tienes repartidas tus
                   cuentas.</b> Con nombres y con números, no en general.
                 </div>
                 <a
-                  className="btn btn-gold btn-block btn-lg"
+                  className="btn btn-yellow btn-block btn-lg"
                   href={LINK_AGENDA}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   Agendar mi primera sesión
                 </a>
-                <p className="bc-notis">
+                <p className="pg-notis">
                   Mientras más pronto la agendes, más pronto arranca tu año con un punto de
                   partida claro.
                 </p>
               </div>
             )}
 
-            <div className="bc-sec-head" style={{ marginBottom: 20 }}>
-              <span className="bc-eyebrow">Lo que recibes</span>
-              <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>
-                Esto es lo que incluye tu año.
-              </h2>
+            <div className="pg-sec-head pg-sec-head-sm">
+              <span className="eyebrow">Lo que recibes</span>
+              <h2>Esto es lo que incluye tu año.</h2>
             </div>
 
-            <ul className="pg-check" style={{ textAlign: 'left', marginTop: 0, marginBottom: 28 }}>
+            <ul className="pg-check pg-check-list">
               {programa.incluye.map((item) => (
                 <li key={item.titulo} className={item.estrella ? 'pg-star' : ''}>{item.titulo}</li>
               ))}
             </ul>
 
-            <p className="bc-close">
+            <p className="pg-close">
               Nos vemos adentro. Y esta vez no lo estás haciendo solo.
             </p>
           </div>
         </div>
       </section>
 
-      <footer className="bc-footer">
-        <div className="wrap">
-          <img src={Logo} alt="Revolución del Dinero" />
-          <div>
-            <a href="/terminos">Términos y política de reembolso</a>
-          </div>
-          <div className="bc-cr">
-            © 2026 Revolución del Dinero · Jonathan González Botero · Gold Coast, Australia
-          </div>
-        </div>
-      </footer>
+      <SiteFooter
+        links={[{ label: 'Términos y política de reembolso', href: '/terminos' }]}
+        legal={['© 2026 Revolución del Dinero · Jonathan González Botero · Gold Coast, Australia']}
+      />
     </div>
   );
 }

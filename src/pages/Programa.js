@@ -17,8 +17,8 @@
  * repo como referencia, igual que Evento.js).
  *
  * DISEÑO
- * Reutiliza Bootcamp.css (.bc-*) y Circulo.css (.cir-*). Lo propio va en Programa.css
- * con prefijo .pg-.
+ * Sistema visual de /360 (shared.css). Lo del formulario y los precios vive en Circulo.css
+ * (.cir-*) y lo propio de la página en Programa.css (.pg-*).
  *
  * FLUJO DE COMPRA (el orden no es negociable)
  *   1. POST /api/programa-lead   → contacto en systeme.io con el tag `<programa>-no-pago`.
@@ -44,12 +44,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import './Bootcamp.css';
 import './Circulo.css';
 import './Programa.css';
 import Logo from '../assets/images/logo.webp';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import Seo from '../components/Seo';
+import SiteNav from '../components/SiteNav';
+import SiteFooter from '../components/SiteFooter';
 import { PROGRAMAS_SEO } from '../seoData';
 import { PROGRAMAS, ESCALERA, NUMERO_CUOTAS, RECARGO_CUOTAS_PCT } from '../config/programas';
 
@@ -215,22 +216,22 @@ function Programa({ programaId, soloPago = false }) {
 
   // La tarjeta de compra (única en la página). La usan la página de ventas y /<programa>/pagar.
   const tarjetaCompra = (
-          <div className="bc-formcard-sticky" id="entrar" ref={compraRef}>
-            <div className="bc-formcard">
+          <div className="pg-formcard-sticky" id="entrar" ref={compraRef}>
+            <div className="pg-formcard">
               <h3>{programa.nombre}</h3>
-              <p className="bc-fsub">
+              <p className="pg-fsub">
                 Vas a elegir si entras solo o con alguien, y si lo pagas de una vez o en {NUMERO_CUOTAS} cuotas.
               </p>
 
-              <div className="bc-choice">
+              <div className="pg-choice">
                 <button
                   type="button"
-                  className={`bc-opt${tier === INDIVIDUAL ? ' bc-on' : ''}`}
+                  className={`pg-opt${tier === INDIVIDUAL ? ' pg-on' : ''}`}
                   onClick={() => { setTier(INDIVIDUAL); setError(''); }}
                   aria-pressed={tier === INDIVIDUAL}
                 >
-                  <span className="bc-radio"></span>
-                  <span className="bc-opt-body">
+                  <span className="pg-radio"></span>
+                  <span className="pg-opt-body">
                     <b>Entro yo</b>
                     <small>Un acceso · ${pesos(individual.unico.anunciado)}</small>
                   </span>
@@ -238,12 +239,12 @@ function Programa({ programaId, soloPago = false }) {
 
                 <button
                   type="button"
-                  className={`bc-opt${tier === PAREJA ? ' bc-on' : ''}`}
+                  className={`pg-opt${tier === PAREJA ? ' pg-on' : ''}`}
                   onClick={() => { setTier(PAREJA); setError(''); }}
                   aria-pressed={tier === PAREJA}
                 >
-                  <span className="bc-radio"></span>
-                  <span className="bc-opt-body">
+                  <span className="pg-radio"></span>
+                  <span className="pg-opt-body">
                     <b>Entro con alguien</b>
                     <small>Dos accesos · ${pesos(pareja.unico.anunciado)}</small>
                   </span>
@@ -291,59 +292,59 @@ function Programa({ programaId, soloPago = false }) {
                 )}
               </div>
 
-              {error && <div className="bc-error">{error}</div>}
+              {error && <div className="pg-error" role="alert">{error}</div>}
               {faltaConfiguracion && !error && (
-                <div className="bc-error">
+                <div className="pg-error" role="alert">
                   Esa forma de pago no está abierta en este momento. Escríbeme y lo
                   resolvemos.
                 </div>
               )}
 
               <form ref={formRef} onSubmit={comprar} noValidate>
-                <div className="bc-field">
+                <div className="pg-field">
                   <label htmlFor="pgNombre">Nombre completo</label>
                   <input id="pgNombre" name="nombre" type="text" autoComplete="name" placeholder="Tu nombre y apellido" ref={nombreRef} required />
                 </div>
-                <div className="bc-field">
+                <div className="pg-field">
                   <label htmlFor="pgEmail">Correo electrónico</label>
                   <input id="pgEmail" name="email" type="email" autoComplete="email" placeholder="tucorreo@ejemplo.com" ref={emailRef} required />
                 </div>
-                <div className="bc-field">
+                <div className="pg-field">
                   <label htmlFor="pgTel">Teléfono</label>
                   <input id="pgTel" name="tel" type="tel" autoComplete="tel" placeholder="+61 ..." ref={telRef} required />
                 </div>
 
                 {/* Honeypot: invisible para una persona, irresistible para un bot. */}
-                <div className="bc-hp" aria-hidden="true">
+                <div className="pg-hp" aria-hidden="true">
                   <label htmlFor="pgEmpresa">Empresa</label>
                   <input id="pgEmpresa" name="empresa" type="text" tabIndex={-1} autoComplete="off" ref={empresaRef} />
                 </div>
 
                 {tier === PAREJA && (
                   <>
-                    <div className="bc-divider">
+                    <div className="pg-divider">
                       Los datos de quien entra contigo <span>Para mandarle su propio acceso</span>
                     </div>
-                    <div className="bc-field">
+                    <div className="pg-field">
                       <label htmlFor="pgAmigoNombre">Su nombre completo</label>
                       <input id="pgAmigoNombre" name="amigoNombre" type="text" placeholder="Nombre y apellido" ref={amigoNombreRef} required />
                     </div>
-                    <div className="bc-field">
+                    <div className="pg-field">
                       <label htmlFor="pgAmigoEmail">Su correo electrónico</label>
                       <input id="pgAmigoEmail" name="amigoEmail" type="email" placeholder="sucorreo@ejemplo.com" ref={amigoEmailRef} required />
                     </div>
-                    <div className="bc-field">
+                    <div className="pg-field">
                       <label htmlFor="pgAmigoTel">Su teléfono</label>
                       <input id="pgAmigoTel" name="amigoTel" type="tel" placeholder="+61 ..." ref={amigoTelRef} required />
                     </div>
                   </>
                 )}
 
-                <button type="submit" className="btn btn-gold btn-block btn-lg" disabled={cargando || faltaConfiguracion}>
+                <button type="submit" className="btn btn-yellow btn-block btn-lg" disabled={cargando || faltaConfiguracion}>
                   {cargando ? 'Abriendo el pago…' : programa.cta}
                 </button>
 
-                <p className="bc-fee">
+                <p className="pg-fee">
                   {esCuotas ? (
                     <>
                       En {NUMERO_CUOTAS} cuotas de ${pesos(precio.cuotas.mensual)} vas a pagar ${pesos(precio.cuotas.total)} en
@@ -358,84 +359,97 @@ function Programa({ programaId, soloPago = false }) {
                   )}
                 </p>
 
-                <div className="bc-trust-mini">
-                  <span>✓ Pago seguro con Stripe</span>
-                  <span>✓ Todo en español</span>
+                <div className="pg-trust">
+                  <span>Pago seguro con Stripe</span>
+                  <span>Todo en español</span>
                 </div>
               </form>
             </div>
           </div>
   );
 
+  const pie = (
+    <SiteFooter
+      links={[{ label: 'Términos y política de reembolso', href: '/terminos' }]}
+      legal={['© 2026 Revolución del Dinero · Jonathan González Botero · Gold Coast, Australia']}
+    />
+  );
+
   // /ruta/pagar y /base/pagar: pago directo de los enlaces de referido. Mismo formulario y
   // misma lógica de arriba; solo se quita lo que vende.
   if (soloPago) {
     return (
-      <div className="page-bootcamp page-circulo page-programa pg-solo">
+      <div className="page-programa pg-solo">
         <Seo
           title={`Pagar ${programa.nombre} | Revolución del Dinero`}
           description={`Paga ${programa.nombre}: un año completo, solo o con alguien, de una vez o en ${NUMERO_CUOTAS} cuotas.`}
           path={`${programa.path}/pagar`}
           noindex
         />
-        <section className="bc-hero">
-          <div className="bc-hero-bg" />
+        <header className="pg-head">
+          <a href="/" className="pg-head-logo">
+            <img className="pg-solo-logo" src="/360/sello-negro.png" alt="Revolución del Dinero" />
+          </a>
+        </header>
+        <section className="pg-solo-sec">
           <div className="wrap pg-solo-wrap">
-            <img className="pg-solo-logo" src={Logo} alt="Revolución del Dinero" />
             {tarjetaCompra}
           </div>
         </section>
-        <footer className="bc-footer">
-          <div className="wrap">
-            <div>
-              <a href="/terminos">Términos y política de reembolso</a>
-            </div>
-            <div className="bc-cr">
-              © 2026 Revolución del Dinero · Jonathan González Botero · Gold Coast, Australia
-            </div>
-          </div>
-        </footer>
+        {pie}
       </div>
     );
   }
 
+  const enlaces = [
+    { label: 'Qué incluye', href: '#que-incluye' },
+    ...(!programa.publico ? [{ label: 'Los tres caminos', href: '#caminos' }] : []),
+    { label: 'Qué cuesta', href: '#precio' },
+    { label: 'Preguntas', href: '#faq' },
+  ];
+
   return (
-    <div className="page-bootcamp page-circulo page-programa">
+    <div className="page-programa">
       <Seo title={seo.title} description={seo.description} path={programa.path} jsonLd={seo.jsonLd} noindex={!programa.publico} />
 
-      <div className="bc-ann">
+      <SiteNav
+        logo={{ src: Logo, alt: 'Revolución del Dinero', to: '/' }}
+        links={enlaces}
+        cta={{ label: programa.cta, onClick: irAComprar }}
+      />
+
+      <p className="pg-ann">
         {programa.nombre} · <b>Un año completo desde el día que entras</b>
-      </div>
+      </p>
 
       {/* ---------- HERO + TARJETA DE COMPRA ---------- */}
-      <section className="bc-hero">
-        <div className="bc-hero-bg">
+      <section className="pg-hero on-dark">
+        <div className="pg-hero-bg" aria-hidden="true">
           <video src="/videos/hero-bg.mp4" poster="/videos/hero-bg-poster.webp" autoPlay muted loop playsInline />
         </div>
-
-        <div className="wrap bc-hero-grid">
-          <div className="bc-hero-copy">
-            <span className="bc-badge">{programa.badge}</span>
+        <div className="wrap pg-hero-grid">
+          <div className="pg-hero-copy">
+            <span className="eyebrow">{programa.badge}</span>
             <h1>{programa.titular}</h1>
-            <p className="bc-lead">{programa.lead}</p>
+            <p className="pg-lead">{programa.lead}</p>
 
-            <div className="bc-hero-cta">
-              <button type="button" className="btn btn-gold btn-block btn-lg" onClick={irAComprar}>
+            <div className="pg-hero-cta">
+              <button type="button" className="btn btn-yellow btn-lg" onClick={irAComprar}>
                 {programa.cta}
               </button>
             </div>
 
-            <div className="bc-meta-row">
-              <div className="bc-chip">
-                <div className="bc-chip-head"><small>Dónde</small></div>
+            <div className="pg-meta-row">
+              <div className="pg-chip">
+                <small>Dónde</small>
                 <b>Online, en Skool</b>
               </div>
-              <div className="bc-chip">
-                <div className="bc-chip-head"><small>Cuánto dura</small></div>
+              <div className="pg-chip">
+                <small>Cuánto dura</small>
                 <b>Un año</b>
               </div>
-              <div className="bc-chip bc-chip-price">
-                <div className="bc-chip-head"><small>Qué cuesta</small></div>
+              <div className="pg-chip">
+                <small>Qué cuesta</small>
                 <b>
                   ${pesos(individual.unico.anunciado)} · o {NUMERO_CUOTAS} cuotas de ${pesos(individual.cuotas.mensual)}
                 </b>
@@ -456,17 +470,17 @@ function Programa({ programaId, soloPago = false }) {
       </section>
 
       {/* ---------- QUÉ INCLUYE ---------- */}
-      <section className="bc-sec" id="que-incluye">
+      <section className="pg-sec" id="que-incluye">
         <div className="wrap">
-          <div className="bc-sec-head reveal">
-            <span className="bc-eyebrow">Qué incluye</span>
+          <div className="pg-sec-head">
+            <span className="eyebrow">Qué incluye</span>
             <h2>Esto es lo que recibes en {programa.nombreCorto}.</h2>
             <p>Un año completo, contado desde el día que entras.</p>
           </div>
 
           <div className="cir-includes">
             {programa.incluye.map((item, i) => (
-              <div className="cir-inc reveal" key={item.titulo}>
+              <div className="cir-inc" key={item.titulo}>
                 <div className="cir-ic">{String(i + 1).padStart(2, '0')}</div>
                 <div>
                   <h3>
@@ -485,10 +499,10 @@ function Programa({ programaId, soloPago = false }) {
           Solo en /base y /circulo, que se abren desde el QR del Bootcamp. /ruta es pública
           (webinar) y no enlaza a Base ni al Círculo, que se venden solo en el Bootcamp. */}
       {!programa.publico && (
-      <section className="bc-sec" id="caminos" style={{ background: 'var(--paper)' }}>
+      <section className="pg-sec pg-sec-soft" id="caminos">
         <div className="wrap">
-          <div className="bc-sec-head reveal">
-            <span className="bc-eyebrow">Los tres caminos</span>
+          <div className="pg-sec-head">
+            <span className="eyebrow">Los tres caminos</span>
             <h2>Tres formas de hacer el mismo año.</h2>
             <p>Elige la que de verdad vas a usar.</p>
           </div>
@@ -498,7 +512,7 @@ function Programa({ programaId, soloPago = false }) {
               const p = PROGRAMAS[id];
               const actual = id === programa.id;
               return (
-                <div className={`pg-step reveal${actual ? ' pg-step-on' : ''}`} key={id}>
+                <div className={`pg-step${actual ? ' pg-step-on' : ''}`} key={id}>
                   {actual && <span className="pg-step-flag">Estás viendo este</span>}
                   <h3>{p.nombre}</h3>
                   <div className="pg-step-price">
@@ -511,11 +525,11 @@ function Programa({ programaId, soloPago = false }) {
                   <p className="pg-step-res"><b>{p.resumen}</b> {p.paraQuien}</p>
                   <p className="pg-step-seg">{p.seguimiento}</p>
                   {actual ? (
-                    <button type="button" className="btn btn-gold btn-block" onClick={irAComprar}>
+                    <button type="button" className="btn btn-yellow btn-block" onClick={irAComprar}>
                       {p.cta}
                     </button>
                   ) : (
-                    <Link to={p.path} className="btn btn-outline btn-block">Ver {p.nombre} →</Link>
+                    <Link to={p.path} className="btn btn-outline btn-block">Ver {p.nombre}</Link>
                   )}
                 </div>
               );
@@ -526,10 +540,10 @@ function Programa({ programaId, soloPago = false }) {
       )}
 
       {/* ---------- PRECIO ---------- */}
-      <section className="bc-sec" id="precio">
+      <section className="pg-sec" id="precio">
         <div className="wrap">
-          <div className="bc-sec-head reveal">
-            <span className="bc-eyebrow">Qué cuesta</span>
+          <div className="pg-sec-head">
+            <span className="eyebrow">Qué cuesta</span>
             <h2>${pesos(individual.unico.anunciado)} el año si entras solo. ${pesos(pareja.unico.anunciado)} si entras con alguien.</h2>
             <p>
               La de dos es para que entres con quien tú quieras: tu pareja, tu hermano, tu
@@ -543,7 +557,7 @@ function Programa({ programaId, soloPago = false }) {
               <div className="cir-card-price">
                 <sup>$</sup>{pesos(individual.unico.anunciado)} <em>AUD</em>
               </div>
-              <p style={{ color: 'var(--ink-soft)', fontSize: '.95rem' }}>
+              <p className="cir-card-note">
                 El año entero, un acceso.
               </p>
               <div className="cir-alt">
@@ -551,13 +565,12 @@ function Programa({ programaId, soloPago = false }) {
                   {pesos(individual.cuotas.mensual)} al mes.</b> El total queda en $
                 {pesos(individual.cuotas.total)}, y ahí termina: no tienes que cancelar nada.
               </div>
-              <button type="button" className="btn btn-emerald btn-block" onClick={elegir(INDIVIDUAL, 'unico')}>
+              <button type="button" className="btn btn-ink btn-block" onClick={elegir(INDIVIDUAL, 'unico')}>
                 Pagar de una vez
               </button>
               <button
                 type="button"
-                className="btn btn-outline btn-block"
-                style={{ marginTop: 10 }}
+                className="btn btn-outline btn-block cir-btn-second"
                 onClick={elegir(INDIVIDUAL, 'cuotas')}
               >
                 Prefiero las {NUMERO_CUOTAS} cuotas de ${pesos(individual.cuotas.mensual)}
@@ -569,13 +582,13 @@ function Programa({ programaId, soloPago = false }) {
               </p>
             </div>
 
-            <div className="cir-card cir-card-dark">
+            <div className="cir-card cir-card-on">
               <span className="cir-card-flag">Trae a quien tú quieras</span>
               <span className="cir-card-name">Entro con alguien</span>
               <div className="cir-card-price">
                 <sup>$</sup>{pesos(pareja.unico.anunciado)} <em>AUD</em>
               </div>
-              <p style={{ color: 'rgba(246,241,231,.78)', fontSize: '.95rem' }}>
+              <p className="cir-card-note">
                 El año entero, dos accesos. Sale a $
                 {pesos(pareja.unico.anunciado / 2)} cada uno.
               </p>
@@ -584,13 +597,12 @@ function Programa({ programaId, soloPago = false }) {
                   {pesos(pareja.cuotas.mensual)} al mes.</b> El total queda en $
                 {pesos(pareja.cuotas.total)}, y ahí termina: no tienes que cancelar nada.
               </div>
-              <button type="button" className="btn btn-gold btn-block" onClick={elegir(PAREJA, 'unico')}>
+              <button type="button" className="btn btn-yellow btn-block" onClick={elegir(PAREJA, 'unico')}>
                 Pagar de una vez
               </button>
               <button
                 type="button"
-                className="btn btn-outline btn-block"
-                style={{ marginTop: 10, borderColor: 'rgba(246,241,231,.4)', color: 'var(--cream)' }}
+                className="btn btn-outline btn-block cir-btn-second"
                 onClick={elegir(PAREJA, 'cuotas')}
               >
                 Preferimos las {NUMERO_CUOTAS} cuotas de ${pesos(pareja.cuotas.mensual)}
@@ -606,81 +618,70 @@ function Programa({ programaId, soloPago = false }) {
       </section>
 
       {/* ---------- PREGUNTAS FRECUENTES ---------- */}
-      <section className="bc-sec" id="faq" style={{ background: 'var(--paper)' }}>
+      <section className="pg-sec pg-sec-soft" id="faq">
         <div className="wrap">
-          <div className="bc-sec-head reveal">
-            <span className="bc-eyebrow">Lo que más me preguntan</span>
+          <div className="pg-sec-head">
+            <span className="eyebrow">Lo que más me preguntan</span>
             <h2>Lo que más me preguntan.</h2>
           </div>
 
-          <div className="bc-faq">
-            <details className="bc-qa">
-              <summary>¿Qué pasa apenas pago? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+          <div className="faq-list">
+            <details>
+              <summary>¿Qué pasa apenas pago?</summary>
+              <p>
                 En unos minutos te llega un correo con el <b>acceso a Skool</b>, que es donde
                 vive todo el contenido. Si entras con alguien, a esa persona le llega el
                 suyo a su propio correo. Si no lo ves, mira en la carpeta de spam.
-              </div>
+              </p>
             </details>
 
-            <details className="bc-qa">
-              <summary>Si pago en cuotas, ¿me siguen cobrando después? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+            <details>
+              <summary>Si pago en cuotas, ¿me siguen cobrando después?</summary>
+              <p>
                 No. Son <b>{NUMERO_CUOTAS} cobros, uno al mes, y ahí termina</b>: no tienes que
                 cancelar nada. Y ojo: tu acceso es el año completo, no seis meses.
-              </div>
+              </p>
             </details>
 
-            <details className="bc-qa">
-              <summary>¿Cuánto dura el acceso? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+            <details>
+              <summary>¿Cuánto dura el acceso?</summary>
+              <p>
                 <b>Un año entero desde el día que entras.</b> No hay renovación automática:
                 al terminar el año no se te cobra nada más. {programa.renovacion}
-              </div>
+              </p>
             </details>
 
-            <details className="bc-qa">
-              <summary>¿Tengo que saber de finanzas? <span className="bc-pl">+</span></summary>
-              <div className="bc-ans">
+            <details>
+              <summary>¿Tengo que saber de finanzas?</summary>
+              <p>
                 No. Aquí no hay matemáticas raras: sumar, restar y sacar porcentajes. Lo único
                 que vas a necesitar es ganas de mirar tus números de frente.
-              </div>
+              </p>
             </details>
           </div>
         </div>
       </section>
 
       {/* ---------- CIERRE ---------- */}
-      <section className="bc-final">
-        <div className="wrap bc-inner">
-          <span className="bc-eyebrow">{programa.nombre}</span>
-          <h2>Lo que cambia tu plata no es un día. <span className="bc-ital">Es el año que sigue.</span></h2>
+      <section className="pg-final">
+        <div className="wrap pg-final-inner">
+          <span className="eyebrow">{programa.nombre}</span>
+          <h2>Lo que cambia tu plata no es un día. <span className="ital">Es el año que sigue.</span></h2>
           <p>
             Saber qué hacer no es lo difícil. Lo difícil es hacerlo doce meses seguidos. Y
             para eso no vas a estar solo.
           </p>
-          <button type="button" className="btn btn-gold btn-lg" onClick={irAComprar}>
+          <button type="button" className="btn btn-yellow btn-lg" onClick={irAComprar}>
             {programa.cta}
           </button>
-          <p className="bc-final-fee">
+          <p className="pg-final-fee">
             ${pesos(individual.unico.anunciado)} el año, o {NUMERO_CUOTAS} cuotas de $
             {pesos(individual.cuotas.mensual)}. Un año entero desde el día que entras.
           </p>
         </div>
       </section>
 
-      {/* ---------- PIE ---------- */}
-      <footer className="bc-footer">
-        <div className="wrap">
-          <img src={Logo} alt="Revolución del Dinero" />
-          <div>
-            <a href="/terminos">Términos y política de reembolso</a>
-          </div>
-          <div className="bc-cr">
-            © 2026 Revolución del Dinero · Jonathan González Botero · Gold Coast, Australia
-          </div>
-        </div>
-      </footer>
+      {pie}
     </div>
   );
 }

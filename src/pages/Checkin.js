@@ -22,7 +22,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import './Checkin.css';
-import Logo from '../assets/images/logo.webp';
 
 const FECHA_EVENTO = '2026-09-12';
 const ZONA = 'Australia/Brisbane';
@@ -195,7 +194,7 @@ function Checkin() {
 
       <main className="checkin-wrap">
         <header className="checkin-head">
-          <img src={Logo} alt="Revolución del Dinero" className="checkin-logo" width="56" height="56" />
+          <img src="/360/sello-negro.png" alt="Revolución del Dinero" className="checkin-logo" width="56" height="56" />
           <span className="eyebrow">Taller de Finanzas Personales</span>
         </header>
 

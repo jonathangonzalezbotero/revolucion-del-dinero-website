@@ -13,13 +13,15 @@
  * api/stripe-webhook.js lo reconfirma cuando Stripe avisa que el pago entró. Acá solo se
  * confirma la compra a la persona y se dispara el evento Purchase del píxel.
  *
- * Usa el mismo lenguaje visual que /bootcamp (Bootcamp.css): tarjeta oscura con
- * resplandor para la acción principal y datos prácticos en las mismas fichas.
+ * Usa el mismo lenguaje visual que /bootcamp (Bootcamp.css): tarjeta clara con borde de tinta
+ * y sombra amarilla para la acción principal y datos prácticos en las mismas fichas.
  */
 
 import { useEffect, useState } from 'react';
 import './Bootcamp.css';
 import Logo from '../assets/images/logo.webp';
+import SiteNav from '../components/SiteNav';
+import SiteFooter from '../components/SiteFooter';
 import Seo from '../components/Seo';
 import { BOOTCAMP_GRACIAS_TITLE, BOOTCAMP_GRACIAS_DESCRIPTION } from '../seoData';
 import {
@@ -62,6 +64,8 @@ function BootcampGracias() {
         description={BOOTCAMP_GRACIAS_DESCRIPTION}
         path="/bootcamp/gracias"
       />
+
+      <SiteNav logo={{ src: Logo, alt: 'Revolución del Dinero', to: '/' }} />
 
       <div className="bc-ann">
         {FECHA_CORTA} · {LUGAR} · <b>Tu puesto está confirmado</b>
@@ -154,17 +158,10 @@ function BootcampGracias() {
         </div>
       </section>
 
-      <footer className="bc-footer">
-        <div className="wrap">
-          <img src={Logo} alt="Revolución del Dinero" />
-          <div>
-            <a href="/terminos">Términos y política de reembolso</a>
-          </div>
-          <div className="bc-cr">
-            © 2026 Revolución del Dinero · Jonathan González Botero · Bootcamp presencial en {LUGAR}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter
+        links={[{ label: 'Términos y política de reembolso', to: '/terminos' }]}
+        legal={[`© 2026 Revolución del Dinero · Jonathan González Botero · Bootcamp presencial en ${LUGAR}`]}
+      />
     </div>
   );
 }

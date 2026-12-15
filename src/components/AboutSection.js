@@ -60,7 +60,7 @@ function AboutSection({
   ),
 }) {
   return (
-    <section className="sec" id={id} style={{ background: 'var(--paper)' }}>
+    <section className="sec about-sec" id={id}>
       <div className="wrap about-grid">
         <div className="about-photo reveal">
           <AboutCarousel photos={ABOUT_PHOTOS} alt="Jonathan González en un evento de Revolución del Dinero" />

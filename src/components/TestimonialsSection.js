@@ -35,13 +35,13 @@ function VideoTestimonial({ src, poster, name }) {
 function TestimonialsSection({
   id = 'testimonios',
   eyebrow = 'Del primer evento',
-  heading = <>Les pregunté al salir <span className="accent ital">qué se llevaban.</span></>,
+  heading = <>Les pregunté al salir <span className="ital">qué se llevaban.</span></>,
 }) {
   return (
-    <section className="sec" id={id} style={{ background: 'var(--sand)' }}>
+    <section className="sec vt-sec" id={id}>
       <div className="wrap">
         <div className="sec-head center reveal">
-          <span className="eyebrow" style={{ justifyContent: 'center' }}>{eyebrow}</span>
+          <span className="eyebrow">{eyebrow}</span>
           <h2>{heading}</h2>
         </div>
         <div className="vtcards">

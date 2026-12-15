@@ -1,64 +1,45 @@
 /*
-  Bootcamp Financiero — 28 de noviembre de 2026.
+  Bootcamp Financiero, 28 de noviembre de 2026. Estilo de /360 (15 dic 2026).
 
-  Calca el lenguaje visual de src/pages/Evento.css: hero de dos columnas con video de
-  fondo y tarjeta de compra oscura pegada, meta-chips, banda dorada, foto con marco
-  blanco, bandas CTA a sangre, "qué te llevas" con numerales dorados, entradas en
-  claro/oscuro, trustband y cierre esmeralda con resplandor.
+  Este archivo también lo importan Programa, ProgramaGracias, Circulo, CirculoGracias y
+  Terminos: las clases bc-* son compartidas, así que acá solo cambia la apariencia, nunca
+  los nombres. Reglas del sistema: papel y superficie suave, un solo bloque oscuro (el
+  hero), tarjetas con borde de tinta de 1.5px y radio 24px, sombra dura amarilla solo en la
+  destacada, cifras en Newsreader, sin degradados ni resplandores ni animaciones.
 
-  Por qué no se importa Evento.css directamente: declara clases globales sin prefijo
-  (.ann, .field, .formcard, .tk, .final…) y CRA importa el CSS de forma global, así que
-  compartir un nombre podría filtrar estilos a /evento, que está en producción con ventas
-  reales. Acá todo va con prefijo bc- y bajo .page-bootcamp. Los tokens y los .btn de
-  src/styles/shared.css sí se reutilizan tal cual.
-
-  Móvil primero en el orden de lectura y en el peso de las decisiones: la mayoría abre
-  esta página desde el teléfono, sentada en la sala, con un QR y menos de dos minutos.
+  Móvil primero: la mayoría abre la página desde el teléfono, con un QR.
 */
 
 .page-bootcamp {
   --maxw: 1080px;
 }
 
-/* ---------- barra superior ---------- */
+/* ---------- barra de datos bajo el menú ---------- */
 .bc-ann {
-  background: var(--emerald);
-  color: var(--cream);
+  background: var(--superficie-suave);
+  border-bottom: 1px solid var(--linea);
+  color: var(--tinta-suave);
   text-align: center;
-  font-size: 13.5px;
-  font-weight: 700;
-  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  padding: 10px 16px;
 }
-.bc-ann b { color: #f4c56a; }
+.bc-ann b { color: var(--tinta); font-weight: 600; }
 
-/* ---------- hero ---------- */
+/* ---------- hero: el único bloque oscuro ---------- */
 .bc-hero {
-  padding: 60px 0 60px;
+  padding: 64px 0;
   position: relative;
   overflow: hidden;
-  isolation: isolate;
+  background: var(--bloque);
+  color: var(--papel);
 }
-.bc-hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: var(--ivory);
-  overflow: hidden;
-}
-.bc-hero-bg video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.bc-hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, rgba(246, 241, 231, .92) 0%, rgba(246, 241, 231, .78) 32%, rgba(246, 241, 231, .35) 60%, rgba(246, 241, 231, .2) 100%);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bc-hero-bg video { display: none; }
-}
+/* Video real del evento detrás, con una capa plana de tinta para leer el texto (como /evento). */
+.bc-hero-bg { position: absolute; inset: 0; z-index: 0; }
+.bc-hero-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bc-hero-bg::after { content: ""; position: absolute; inset: 0; background: rgba(20,22,18,.86); }
+@media (prefers-reduced-motion: reduce) { .bc-hero-bg video { display: none; } }
 
 .bc-hero-grid {
   position: relative;
@@ -73,35 +54,39 @@
 .bc-badge {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   max-width: 100%;
-  background: rgba(251, 248, 241, .9);
-  border: 1px solid rgba(15, 107, 79, .3);
-  color: var(--emerald);
-  font-size: 13px;
-  font-weight: 800;
-  padding: 8px 16px;
-  border-radius: 40px;
-  letter-spacing: .04em;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--papel);
+}
+.bc-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  flex: none;
 }
 
 .bc-hero h1 {
   font-size: clamp(2.5rem, 5vw, 4rem);
-  margin: 22px 0 20px;
-  text-shadow: 0 2px 24px rgba(246, 241, 231, .9), 0 1px 2px rgba(246, 241, 231, .9);
+  margin: 20px 0 20px;
+  color: var(--papel);
 }
 .bc-hero h1 .bc-ital {
   font-style: italic;
-  font-weight: 500;
-  color: var(--emerald);
+  font-weight: inherit;
+  color: var(--amarillo);
 }
 .bc-hero .bc-lead {
-  color: var(--ink);
+  color: var(--texto-claro);
   font-size: 1.14rem;
-  font-weight: 600;
+  line-height: 1.6;
   max-width: 520px;
   margin-bottom: 26px;
-  text-shadow: 0 2px 18px rgba(246, 241, 231, 1), 0 1px 3px rgba(246, 241, 231, 1), 0 0 2px rgba(246, 241, 231, 1);
 }
 
 /* Botón principal del hero. En escritorio la tarjeta de compra está justo al lado, así
@@ -112,79 +97,78 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-bottom: 26px;
+  margin-bottom: 22px;
 }
 .bc-chip {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid rgba(246, 245, 240, .22);
+  border-radius: 16px;
   padding: 12px 18px;
 }
 .bc-chip-head { display: flex; align-items: center; gap: 7px; }
-.bc-chip .bc-ic { font-size: .85rem; }
 .bc-chip small {
-  font-size: 10.5px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texto-claro);
 }
 .bc-chip b {
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 600;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--papel);
 }
 .bc-chip-wide { grid-column: 1 / -1; }
 .bc-chip-price {
   grid-column: 1 / -1;
-  align-items: center;
-  background: rgba(15, 107, 79, .85);
-  border-color: rgba(15, 107, 79, .3);
+  background: var(--papel);
+  border-color: var(--papel);
   padding: 14px 18px;
 }
-.bc-chip-price .bc-ic { font-size: 1rem; }
-.bc-chip-price small { color: rgba(246, 241, 231, .8); }
-.bc-chip-price b { font-size: 1.2rem; color: var(--cream); }
+.bc-chip-price small { color: var(--gris); }
+.bc-chip-price b { font-size: 1.25rem; color: var(--tinta); }
 
-/* Banda dorada: acá va el bono, no una promesa vacía. */
+/* Banda del bono: acá va el curso incluido, no una promesa vacía. */
 .bc-band {
   display: flex;
   align-items: center;
   gap: 9px;
-  background: rgba(217, 154, 43, .85);
-  border: 1px solid rgba(217, 154, 43, .3);
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 600;
-  padding: 11px 16px;
+  background: var(--amarillo-suave);
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  padding: 12px 16px;
   border-radius: 12px;
   margin-bottom: 22px;
 }
-.bc-band .bc-ic { font-size: 1.05rem; flex: none; }
-.bc-band b { color: var(--ink); }
+.bc-band b { color: var(--tinta); font-weight: 600; }
 
 .bc-hero-img {
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: var(--shadow);
   position: relative;
   margin-bottom: 18px;
-  border: 5px solid #fff;
+  border: 1.5px solid var(--papel);
 }
 .bc-hero-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 .bc-hero-img .bc-ov {
   position: absolute;
   left: 14px;
   bottom: 14px;
-  font-size: 12.5px;
-  background: var(--emerald);
-  color: var(--cream);
+  font-size: 13px;
+  background: var(--papel);
+  color: var(--tinta);
   padding: 8px 14px;
   border-radius: 10px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* La única urgencia de la página: es un solo sábado al año. Nunca un número de cupos, y
@@ -193,153 +177,138 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 14px;
-  color: var(--ink);
-  font-weight: 700;
+  font-size: 15px;
+  color: var(--papel);
+  font-weight: 500;
   line-height: 1.5;
 }
 .bc-urgency .bc-dot {
   flex: none;
-  width: 9px;
-  height: 9px;
-  margin-top: 6px;
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(217, 154, 43, .22);
-  animation: bcPulse 1.8s infinite;
-}
-@keyframes bcPulse {
-  50% { box-shadow: 0 0 0 9px rgba(217, 154, 43, 0); }
+  background: var(--amarillo);
 }
 
-/* ---------- tarjeta de compra ----------
-   Sticky y overflow:hidden van en elementos distintos a propósito: juntos en el mismo
-   elemento algunos navegadores no recortan el resplandor absoluto y se desborda la
-   página en horizontal. Mismo motivo que en Evento.css. */
-.bc-formcard-sticky { position: sticky; top: 24px; }
+/* ---------- tarjeta de compra (clara, dentro del hero oscuro) ----------
+   Sticky y overflow:hidden van en elementos distintos a propósito. */
+.bc-formcard-sticky { position: sticky; top: 88px; }
 
 .bc-formcard {
-  background: var(--ink);
-  color: var(--cream);
-  border-radius: 22px;
+  background: var(--superficie);
+  color: var(--tinta);
+  border: 1.5px solid var(--tinta);
+  border-radius: 24px;
   padding: 32px;
-  box-shadow: var(--shadow);
+  box-shadow: 6px 6px 0 var(--amarillo);
   position: relative;
-  overflow: hidden;
 }
-.bc-formcard::before {
-  content: "";
-  position: absolute;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(15, 107, 79, .5), transparent 70%);
-  top: -120px;
-  right: -80px;
-}
-.bc-formcard > * { position: relative; z-index: 1; }
-.bc-formcard h3 { font-size: 1.55rem; margin-bottom: 6px; color: var(--cream); }
+.bc-formcard h3 { font-size: 1.7rem; margin-bottom: 6px; color: var(--tinta); }
 .bc-formcard .bc-fsub {
-  color: rgba(246, 241, 231, .72);
-  font-size: 14.5px;
+  color: var(--gris);
+  font-size: 15px;
   margin-bottom: 22px;
 }
 
-/* Selector de entrada dentro de la tarjeta oscura. */
+/* Selector de entrada. */
 .bc-choice { display: grid; gap: 10px; margin-bottom: 20px; }
 .bc-opt {
   display: flex;
   gap: 12px;
   align-items: center;
   width: 100%;
+  min-height: 56px;
   text-align: left;
-  font-family: var(--font-body);
-  background: rgba(246, 241, 231, .06);
-  border: 1.5px solid rgba(246, 241, 231, .16);
+  font-family: var(--sans);
+  background: var(--superficie);
+  border: 1.5px solid var(--linea);
   border-radius: 14px;
   padding: 14px 16px;
-  color: var(--cream);
+  color: var(--tinta);
   cursor: pointer;
-  transition: border-color .2s, background .2s;
+  transition: border-color .15s ease, background-color .15s ease;
 }
-.bc-opt:hover { border-color: rgba(244, 197, 106, .5); }
+.bc-opt:hover { border-color: var(--tinta); }
 .bc-opt.bc-on {
-  border-color: var(--gold);
-  background: rgba(217, 154, 43, .14);
+  border-color: var(--tinta);
+  background: var(--amarillo-suave);
 }
 .bc-opt .bc-radio {
   flex: none;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 2px solid rgba(246, 241, 231, .35);
+  border: 2px solid var(--gris);
   display: grid;
   place-items: center;
 }
-.bc-opt.bc-on .bc-radio { border-color: var(--gold); }
+.bc-opt.bc-on .bc-radio { border-color: var(--tinta); }
 .bc-opt.bc-on .bc-radio::after {
   content: "";
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--tinta);
 }
 .bc-opt-body { flex: 1; min-width: 0; }
-.bc-opt b { display: block; font-size: 1rem; color: var(--cream); }
-.bc-opt small { display: block; color: rgba(246, 241, 231, .62); font-size: .86rem; margin-top: 2px; }
+.bc-opt b { display: block; font-size: 1rem; font-weight: 600; color: var(--tinta); }
+.bc-opt small { display: block; color: var(--gris); font-size: .88rem; margin-top: 2px; }
 .bc-opt .bc-opt-price {
   flex: none;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 500;
   line-height: 1;
-  color: #f4c56a;
+  color: var(--tinta);
 }
 
 .bc-field { margin-bottom: 14px; }
 .bc-field label {
   display: block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .05em;
-  color: rgba(246, 241, 231, .7);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta);
   margin-bottom: 7px;
-  text-transform: uppercase;
 }
 .bc-field input {
   width: 100%;
-  background: rgba(246, 241, 231, .07);
-  border: 1.5px solid rgba(246, 241, 231, .16);
+  min-height: 48px;
+  background: var(--superficie);
+  border: 1.5px solid var(--linea);
   border-radius: 12px;
-  padding: 14px 16px;
-  color: var(--cream);
-  font-family: var(--font-body);
+  padding: 12px 16px;
+  color: var(--tinta);
+  font-family: var(--sans);
   font-size: 16px; /* 16px evita el zoom automático de iOS al enfocar */
-  transition: border-color .2s, background .2s;
+  transition: border-color .15s ease;
 }
+.bc-field input:hover { border-color: var(--gris); }
 .bc-field input:focus {
   outline: none;
-  border-color: var(--gold);
-  background: rgba(246, 241, 231, .12);
+  border-color: var(--tinta);
+  box-shadow: 0 0 0 3px rgba(242, 205, 0, .6);
 }
-.bc-field input::placeholder { color: rgba(246, 241, 231, .4); }
+.bc-field input::placeholder { color: var(--gris); opacity: .8; }
 
 .bc-divider {
   display: flex;
   align-items: baseline;
   gap: 6px;
   flex-wrap: wrap;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .04em;
-  color: var(--gold);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tinta);
   margin: 18px 0 14px;
   padding-top: 16px;
-  border-top: 1px solid rgba(246, 241, 231, .14);
+  border-top: 1px solid var(--linea);
 }
 .bc-divider span {
-  font-weight: 600;
-  color: rgba(246, 241, 231, .55);
+  font-weight: 400;
+  color: var(--gris);
   letter-spacing: 0;
 }
 
@@ -352,11 +321,10 @@
   overflow: hidden;
 }
 
-/* La nota del fee de Stripe. Neutra, pequeña, y siempre debajo del botón: una sorpresa
-   de $5 en la pantalla de pago cuesta ventas; nombrarla antes las salva. */
+/* La nota del fee de Stripe: neutra, pequeña y siempre debajo del botón. */
 .bc-fee {
-  font-size: 12px;
-  color: rgba(246, 241, 231, .55);
+  font-size: 13px;
+  color: var(--gris);
   text-align: center;
   margin-top: 14px;
   line-height: 1.5;
@@ -367,25 +335,26 @@
   gap: 16px;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(246, 241, 231, .14);
-  color: rgba(246, 241, 231, .8);
-  font-size: 12.5px;
-  font-weight: 700;
+  border-top: 1px solid var(--linea);
+  color: var(--tinta-suave);
+  font-size: 13px;
+  font-weight: 600;
   flex-wrap: wrap;
 }
 .bc-error {
-  background: rgba(229, 72, 77, .14);
-  border: 1px solid rgba(229, 72, 77, .45);
-  color: #ffb4b6;
+  background: var(--amarillo-suave);
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
   border-radius: 12px;
   padding: 12px 14px;
-  font-size: 13.5px;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.5;
   margin-bottom: 16px;
 }
 
 /* ---------- secciones ---------- */
-.bc-sec { padding: 80px 0; }
+.bc-sec { padding: 96px 0; }
 .bc-sec-head {
   max-width: 680px;
   margin: 0 auto 46px;
@@ -393,28 +362,30 @@
 }
 .bc-sec-head h2 {
   font-size: clamp(1.9rem, 3.8vw, 2.9rem);
-  margin: 16px 0;
+  margin: 14px 0 16px;
 }
-.bc-sec-head p { color: var(--ink-soft); font-size: 1.06rem; }
+.bc-sec-head p { color: var(--tinta-suave); font-size: 1.06rem; }
 .bc-sec-head .bc-eyebrow { justify-content: center; }
 
+/* Etiqueta: la misma de .eyebrow en shared.css (frase corta, punto amarillo). */
 .bc-eyebrow {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  color: var(--emerald);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .bc-eyebrow::before {
   content: "";
-  width: 26px;
-  height: 2px;
-  background: var(--gold);
-  border-radius: 2px;
+  width: 8px;
+  height: 8px;
+  background: var(--amarillo);
+  border-radius: 50%;
   flex: none;
 }
 
@@ -431,7 +402,7 @@
   gap: 15px;
   align-items: flex-start;
   padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--linea);
 }
 .bc-li .bc-ck {
   flex: 0 0 auto;
@@ -440,19 +411,19 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(15, 107, 79, .1);
-  border: 1px solid rgba(15, 107, 79, .24);
-  color: var(--emerald);
-  font-weight: 800;
+  background: var(--amarillo);
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+  font-weight: 700;
   font-size: 13px;
 }
-.bc-li p { color: var(--ink-soft); }
-.bc-li p b { color: var(--ink); }
+.bc-li p { color: var(--tinta-suave); }
+.bc-li p b { color: var(--tinta); font-weight: 600; }
 
 .bc-li-no .bc-ck {
-  background: rgba(28, 23, 18, .05);
-  border-color: var(--line-strong);
-  color: var(--ink-faint);
+  background: var(--superficie-suave);
+  border-color: var(--linea);
+  color: var(--gris);
 }
 
 .bc-subhead {
@@ -462,27 +433,29 @@
 }
 .bc-subhead h3 {
   font-size: clamp(1.3rem, 2.6vw, 1.7rem);
-  color: var(--ink);
+  color: var(--tinta);
 }
 
 .bc-close {
   max-width: 640px;
   margin: 40px auto 0;
   text-align: center;
-  font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-family: var(--display);
+  font-size: 1.4rem;
   font-style: italic;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--tinta);
 }
 
-/* ---------- bandas CTA a media página ---------- */
+/* ---------- bandas CTA a media página (claras) ---------- */
 .bc-ctaband {
-  background: var(--ink);
-  color: var(--cream);
-  padding: 42px 0;
+  background: var(--superficie-suave);
+  color: var(--tinta);
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  padding: 44px 0;
 }
-.bc-ctaband-alt { background: var(--emerald); }
+.bc-ctaband-alt { background: var(--amarillo-suave); }
 .bc-ctaband-inner {
   display: flex;
   align-items: center;
@@ -490,13 +463,13 @@
   gap: 32px;
 }
 .bc-ctaband h3 {
-  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
-  color: var(--cream);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  color: var(--tinta);
   max-width: 620px;
 }
 .bc-ctaband p {
-  color: rgba(246, 241, 231, .72);
-  font-size: .95rem;
+  color: var(--tinta-suave);
+  font-size: 1rem;
   margin-top: 8px;
 }
 .bc-ctaband .btn { flex: 0 0 auto; }
@@ -516,23 +489,23 @@
 }
 .bc-res-num {
   flex: 0 0 auto;
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  font-weight: 700;
+  font-family: var(--display);
+  font-size: 2.2rem;
+  font-weight: 500;
   line-height: 1;
-  color: var(--gold);
+  color: var(--tinta);
+  font-variant-numeric: lining-nums;
   padding-top: 2px;
 }
-.bc-res h3 { font-size: 1.2rem; margin-bottom: 9px; }
-.bc-res p { color: var(--ink-soft); font-size: .99rem; }
+.bc-res h3 { font-size: 1.3rem; margin-bottom: 9px; }
+.bc-res p { color: var(--tinta-suave); font-size: 1rem; }
 
 .bc-wide-photo {
   margin: 54px auto 0;
   max-width: 940px;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  border: 6px solid #fff;
-  box-shadow: var(--shadow);
+  border: 1.5px solid var(--tinta);
 }
 .bc-wide-photo img { width: 100%; aspect-ratio: 21/9; object-fit: cover; }
 
@@ -547,63 +520,62 @@
 
 .bc-move {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 120px 1fr;
   gap: 22px;
   padding: 24px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--linea);
 }
 .bc-move:last-child { border-bottom: 0; }
 .bc-pill {
   display: inline-block;
-  background: rgba(217, 154, 43, .18);
-  border: 1px solid rgba(217, 154, 43, .4);
-  color: var(--gold-deep);
-  border-radius: 30px;
+  background: var(--superficie-suave);
+  border: 1px solid var(--linea);
+  color: var(--tinta);
+  border-radius: 8px;
   padding: 4px 11px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
-.bc-move-body h3 { font-size: 1.22rem; margin-bottom: 7px; }
-.bc-move-body p { color: var(--ink-soft); font-size: .99rem; }
+.bc-move-body h3 { font-size: 1.3rem; margin-bottom: 7px; }
+.bc-move-body p { color: var(--tinta-suave); font-size: 1rem; }
 
 .bc-moves-side {
   position: sticky;
-  top: 24px;
+  top: 88px;
   display: grid;
   gap: 18px;
 }
 .bc-side-photo {
-  border-radius: 18px;
+  border-radius: 24px;
   overflow: hidden;
-  border: 5px solid #fff;
-  box-shadow: var(--shadow-soft);
+  border: 1.5px solid var(--tinta);
+  background: var(--superficie);
 }
 .bc-side-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
 .bc-side-photo figcaption {
-  background: #fff;
-  padding: 12px 14px;
-  font-size: 12.5px;
-  color: var(--ink-soft);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--tinta-suave);
   line-height: 1.45;
 }
 .bc-note {
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--gold);
-  border-radius: 12px;
+  background: var(--superficie);
+  border: 1.5px solid var(--tinta);
+  border-radius: 16px;
   padding: 16px 18px;
 }
 .bc-note b {
   display: block;
-  font-size: 13px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta);
   margin-bottom: 6px;
 }
-.bc-note p { font-size: .93rem; color: var(--ink-soft); }
+.bc-note p { font-size: .95rem; color: var(--tinta-suave); }
 
 /* ---------- el curso incluido ---------- */
 .bc-bonus-grid {
@@ -614,65 +586,59 @@
 }
 .bc-bonus-grid > * { min-width: 0; }
 .bc-bonus-photo {
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  border: 6px solid #fff;
-  box-shadow: var(--shadow);
+  border: 1.5px solid var(--tinta);
 }
 .bc-bonus-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 .bc-bonus-body h2 {
   font-size: clamp(1.8rem, 3.4vw, 2.5rem);
-  margin: 18px 0;
+  margin: 16px 0;
 }
-.bc-bonus-body p { color: var(--ink-soft); margin-bottom: 15px; }
+.bc-bonus-body p { color: var(--tinta-suave); margin-bottom: 15px; }
 
 /* Lo que se aprende con el curso, en una caja. */
 .bc-scope {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--emerald);
-  border-radius: 0 12px 12px 0;
+  background: var(--superficie);
+  border: 1.5px solid var(--tinta);
+  border-radius: 16px;
   padding: 15px 18px;
-  color: var(--ink);
+  color: var(--tinta);
   font-size: 1rem;
   margin-bottom: 15px;
 }
+.bc-scope b { font-weight: 600; }
 /* Nota al pie de la tarjeta del curso en /bootcamp/gracias. */
 .bc-notis {
-  font-size: .9rem;
-  color: var(--ink-faint);
-  border-top: 1px solid var(--line);
+  font-size: .92rem;
+  color: var(--gris);
+  border-top: 1px solid var(--linea);
   padding-top: 15px;
 }
 
 /* ---------- lo práctico ---------- */
-/* Cuatro fichas: cuándo, dónde, y las dos cosas que trae cada persona. Cuatro columnas
-   en escritorio, dos en tablet, una en teléfono. */
 .bc-cards3 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 .bc-lcard {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--superficie);
+  border: 1.5px solid var(--linea);
+  border-radius: 24px;
   padding: 26px 22px;
   display: flex;
   flex-direction: column;
-  transition: transform .35s, box-shadow .35s;
 }
 .bc-lcard-label {
   display: block;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--emerald);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gris);
   margin-bottom: 6px;
 }
-.bc-lcard-warn .bc-lcard-label { color: var(--gold-deep); }
-.bc-lcard:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft); }
 .bc-lcard .bc-ic {
   font-size: 1.4rem;
   width: 52px;
@@ -680,57 +646,54 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: rgba(15, 107, 79, .09);
-  border: 1px solid rgba(15, 107, 79, .16);
+  background: var(--superficie-suave);
   margin-bottom: 18px;
 }
-.bc-lcard h3 { font-size: 1.18rem; margin-bottom: 8px; }
-.bc-lcard p { color: var(--ink-soft); font-size: .94rem; line-height: 1.55; }
+.bc-lcard h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.bc-lcard p { color: var(--tinta-suave); font-size: .95rem; line-height: 1.55; }
 
 /* La tarjeta de los $50 en efectivo se destaca a propósito: quien llegue sin ellos se
    queda por fuera de una parte del día. */
 .bc-lcard-warn {
-  background: #fffaf0;
-  border-color: rgba(217, 154, 43, .55);
+  background: var(--amarillo-suave);
+  border-color: var(--tinta);
 }
-.bc-lcard-warn .bc-ic {
-  background: rgba(217, 154, 43, .16);
-  border-color: rgba(217, 154, 43, .4);
-}
+.bc-lcard-warn .bc-ic { background: var(--superficie); }
 
 /* ---------- entradas ---------- */
 .bc-tickets {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+  gap: 28px;
   max-width: 840px;
   margin: 0 auto;
   align-items: start;
 }
 .bc-tk {
   position: relative;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--superficie);
+  border: 1.5px solid var(--tinta);
+  border-radius: 24px;
   padding: 30px 28px;
 }
+/* La destacada: la única con sombra dura amarilla. */
 .bc-tk-dark {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--cream);
+  box-shadow: 6px 6px 0 var(--amarillo);
 }
 .bc-tk-flag {
   position: absolute;
-  top: -12px;
+  top: -14px;
   left: 28px;
-  background: var(--gold);
-  color: #26190a;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  padding: 6px 13px;
-  border-radius: 30px;
+  background: var(--amarillo);
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 4px 12px;
+  border-radius: 8px;
 }
 .bc-tk-head {
   display: flex;
@@ -739,32 +702,33 @@
   gap: 14px;
   padding-bottom: 18px;
   margin-bottom: 18px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--linea);
 }
-.bc-tk-dark .bc-tk-head { border-bottom-color: rgba(246, 241, 231, .18); }
 .bc-tk-name {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta);
 }
-.bc-tk-dark .bc-tk-name { color: var(--gold); }
 .bc-tk-price {
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  font-weight: 700;
+  font-family: var(--display);
+  font-size: 3rem;
+  font-weight: 500;
   line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: lining-nums;
 }
-.bc-tk-price sup { font-size: 1.1rem; top: -.9rem; }
+.bc-tk-price sup { font-size: 1.3rem; top: -1rem; }
 .bc-tk-price em {
+  font-family: var(--sans);
   font-style: normal;
   font-size: .95rem;
   font-weight: 500;
-  color: var(--ink-faint);
+  letter-spacing: 0;
+  color: var(--gris);
 }
-.bc-tk-dark .bc-tk-price em { color: rgba(246, 241, 231, .6); }
 .bc-tk-list {
   list-style: none;
   display: grid;
@@ -773,74 +737,73 @@
 }
 .bc-tk-list li {
   position: relative;
-  padding-left: 24px;
-  font-size: .97rem;
-  color: var(--ink-soft);
+  padding-left: 26px;
+  font-size: 1rem;
+  color: var(--tinta-suave);
 }
-.bc-tk-dark .bc-tk-list li { color: rgba(246, 241, 231, .82); }
 .bc-tk-list li::before {
   content: "✓";
   position: absolute;
   left: 0;
   top: 0;
-  color: var(--emerald);
-  font-weight: 800;
-  font-size: .85rem;
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: .9rem;
 }
-.bc-tk-dark .bc-tk-list li::before { color: var(--gold); }
-.bc-tk-list li b { color: var(--ink); }
-.bc-tk-dark .bc-tk-list li b { color: var(--cream); }
+.bc-tk-list li b { color: var(--tinta); font-weight: 600; }
 
-/* La misma nota del fee, en contexto claro. */
 .bc-tk-fee {
   text-align: center;
   margin-top: 13px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
-  color: var(--ink-faint);
+  color: var(--gris);
 }
-.bc-tk-dark .bc-tk-fee { color: rgba(246, 241, 231, .6); }
 
-/* ---------- preguntas frecuentes ---------- */
-.bc-faq { max-width: 780px; margin: 0 auto; }
-.bc-qa { border-bottom: 1px solid var(--line); }
+/* ---------- preguntas frecuentes: igual que .faq-list de shared.css ---------- */
+.bc-faq { max-width: 760px; margin: 0 auto; border-top: 1px solid var(--linea); }
+.bc-qa { border-bottom: 1px solid var(--linea); }
 .bc-qa summary {
   list-style: none;
   cursor: pointer;
-  padding: 22px 0;
   display: flex;
   justify-content: space-between;
-  gap: 18px;
   align-items: center;
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-weight: 500;
-  color: var(--ink);
+  gap: 20px;
+  padding: 22px 4px;
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  color: var(--tinta);
 }
 .bc-qa summary::-webkit-details-marker { display: none; }
-.bc-qa summary .bc-pl {
-  flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1.5px solid var(--line-strong);
-  display: grid;
-  place-items: center;
-  color: var(--emerald);
-  transition: transform .3s;
-  font-size: 17px;
+.bc-qa summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-right: 2px solid var(--tinta);
+  border-bottom: 2px solid var(--tinta);
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform .2s var(--ease);
 }
-.bc-qa[open] summary .bc-pl { transform: rotate(45deg); }
+.bc-qa[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+.bc-qa summary .bc-pl { display: none; }
 .bc-qa .bc-ans {
-  color: var(--ink-soft);
-  padding: 0 0 24px;
-  font-size: 1rem;
+  color: var(--tinta-suave);
+  padding: 0 4px 22px;
+  font-size: 16px;
+  line-height: 26px;
+  max-width: 62ch;
 }
-.bc-qa .bc-ans b { color: var(--ink); }
-.bc-qa .bc-ans a { color: var(--emerald); text-decoration: underline; }
+.bc-qa .bc-ans b { color: var(--tinta); font-weight: 600; }
+.bc-qa .bc-ans a,
+.faq-list a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* ---------- trustband ---------- */
-.bc-trustband { background: var(--sand); padding: 30px 0; }
+.bc-trustband { background: var(--superficie-suave); padding: 32px 0; border-top: 1px solid var(--linea); }
 .bc-trustband-inner {
   display: flex;
   justify-content: center;
@@ -849,69 +812,68 @@
 }
 .bc-tb-item { display: flex; align-items: center; gap: 12px; }
 .bc-tb-ic { font-size: 1.15rem; }
-.bc-tb-item b { display: block; font-size: .95rem; color: var(--ink); }
-.bc-tb-item small { color: var(--ink-soft); font-size: .84rem; }
+.bc-tb-item b { display: block; font-size: 1rem; font-weight: 600; color: var(--tinta); }
+.bc-tb-item small { color: var(--tinta-suave); font-size: .9rem; }
 
-/* ---------- cierre ---------- */
+/* ---------- cierre (claro) ---------- */
 .bc-final {
-  background: var(--emerald);
-  color: var(--cream);
+  background: var(--papel);
+  color: var(--tinta);
   text-align: center;
-  padding: 90px 0;
-  position: relative;
-  overflow: hidden;
+  padding: 96px 0;
+  border-top: 1px solid var(--linea);
 }
-.bc-final::before {
-  content: "";
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(217, 154, 43, .24), transparent 70%);
-  top: -160px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.bc-final .bc-inner { position: relative; z-index: 1; }
-.bc-final .bc-eyebrow { justify-content: center; color: #f4c56a; }
+.bc-final .bc-inner { position: relative; }
+.bc-final .bc-eyebrow { justify-content: center; color: var(--tinta); }
 .bc-final h2 {
   font-size: clamp(2rem, 4.5vw, 3.2rem);
   margin: 16px 0 18px;
-  color: var(--cream);
+  color: var(--tinta);
 }
-.bc-final h2 .bc-ital { font-style: italic; font-weight: 500; color: #f4c56a; }
+.bc-final h2 .bc-ital { font-style: italic; font-weight: inherit; color: var(--tinta); }
 .bc-final p {
-  color: rgba(246, 241, 231, .82);
+  color: var(--tinta-suave);
   max-width: 560px;
   margin: 0 auto 30px;
   font-size: 1.1rem;
 }
 .bc-final .bc-final-fee {
-  font-size: 12.5px;
-  color: rgba(246, 241, 231, .6);
+  font-size: 13px;
+  color: var(--gris);
   margin: 16px auto 0;
   max-width: 460px;
 }
 
-/* ---------- pie ---------- */
+/* ---------- pie: igual que SiteFooter (lo siguen usando otras páginas) ---------- */
 .bc-footer {
-  background: var(--paper);
-  border-top: 1px solid var(--line);
-  padding: 40px 0;
-  text-align: center;
+  background: var(--papel);
+  border-top: 1px solid var(--linea);
+  padding: 48px 0 32px;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--gris);
 }
-.bc-footer img { height: 46px; margin: 0 auto 16px; }
+.bc-footer img { height: 44px; margin: 0 0 16px; }
 .bc-footer a {
-  color: var(--emerald);
-  font-size: 13.5px;
-  font-weight: 700;
+  color: var(--tinta);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+}
+.bc-footer a:hover {
   text-decoration: underline;
+  text-decoration-color: var(--amarillo);
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 .bc-footer .bc-cr {
-  color: var(--ink-faint);
-  font-size: 13px;
-  margin-top: 12px;
+  color: var(--gris);
+  font-size: 12px;
+  line-height: 18px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linea);
 }
 
 /* ---------- /bootcamp/gracias ---------- */
@@ -924,12 +886,13 @@
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: var(--emerald);
-  color: var(--cream);
+  background: var(--amarillo);
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
   display: grid;
   place-items: center;
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 700;
   margin: 0 auto 22px;
 }
 .bc-thanks h1 {
@@ -937,49 +900,29 @@
   margin-bottom: 16px;
 }
 .bc-thanks .bc-sub {
-  color: var(--ink-soft);
+  color: var(--tinta-suave);
   font-size: 1.08rem;
   line-height: 1.62;
   margin-bottom: 34px;
 }
 
-/* Tarjeta oscura de /bootcamp/gracias: anuncia el curso incluido. */
+/* Tarjeta de /bootcamp/gracias: anuncia el curso incluido. */
 .bc-agenda-card {
-  background: var(--ink);
-  color: var(--cream);
-  border-radius: 22px;
+  background: var(--superficie);
+  color: var(--tinta);
+  border: 1.5px solid var(--tinta);
+  border-radius: 24px;
   padding: 34px 32px;
-  box-shadow: var(--shadow);
+  box-shadow: 6px 6px 0 var(--amarillo);
   position: relative;
-  overflow: hidden;
   text-align: left;
   margin-bottom: 34px;
 }
-.bc-agenda-card::before {
-  content: "";
-  position: absolute;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(217, 154, 43, .35), transparent 70%);
-  top: -130px;
-  right: -90px;
-}
-.bc-agenda-card > * { position: relative; z-index: 1; }
-.bc-agenda-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 12px; color: var(--cream); }
-.bc-agenda-card p { color: rgba(246, 241, 231, .78); margin-bottom: 16px; }
-.bc-agenda-card .bc-scope {
-  background: rgba(246, 241, 231, .07);
-  border-color: rgba(246, 241, 231, .16);
-  border-left-color: var(--gold);
-  border-radius: 0 12px 12px 0;
-  color: var(--cream);
-}
-.bc-agenda-card .bc-notis {
-  color: rgba(246, 241, 231, .6);
-  border-top-color: rgba(246, 241, 231, .16);
-  margin-top: 18px;
-}
+.bc-agenda-card .bc-badge { color: var(--tinta); margin-bottom: 4px; }
+.bc-agenda-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 10px 0 12px; color: var(--tinta); }
+.bc-agenda-card p { color: var(--tinta-suave); margin-bottom: 16px; }
+.bc-agenda-card .bc-scope { background: var(--superficie-suave); border-color: var(--linea); }
+.bc-agenda-card .bc-notis { margin-top: 18px; margin-bottom: 0; }
 
 /* Datos prácticos, reutilizados en la página de gracias. */
 .bc-practical {
@@ -993,45 +936,51 @@
   grid-template-columns: 30px 1fr;
   gap: 12px;
   align-items: start;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  background: var(--superficie);
+  border: 1.5px solid var(--linea);
+  border-radius: 16px;
   padding: 15px 17px;
 }
 .bc-prow .bc-ic { font-size: 19px; line-height: 1.2; }
 .bc-prow small {
   display: block;
-  font-size: 10.5px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gris);
   margin-bottom: 4px;
 }
-.bc-prow b { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+.bc-prow b { font-family: var(--display); font-size: 1.15rem; font-weight: 500; }
 .bc-prow .bc-psub {
   display: block;
-  color: var(--ink-soft);
-  font-size: .92rem;
+  color: var(--tinta-suave);
+  font-size: .94rem;
   margin-top: 4px;
   line-height: 1.5;
 }
-.bc-prow-warn { background: #fffaf0; border-color: rgba(217, 154, 43, .55); }
+.bc-prow-warn { background: var(--amarillo-suave); border-color: var(--tinta); }
 
 /* ---------- /terminos ---------- */
 .bc-legal { padding: 60px 0 80px; }
 .bc-legal-inner { max-width: 760px; margin: 0 auto; }
 .bc-legal h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 8px; }
-.bc-legal .bc-updated { color: var(--ink-faint); font-size: 13px; margin-bottom: 34px; }
+.bc-legal .bc-updated { color: var(--gris); font-size: 14px; margin-bottom: 34px; }
 .bc-legal h2 {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   margin: 38px 0 14px;
   padding-top: 10px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--linea);
 }
-.bc-legal p, .bc-legal li { color: var(--ink-soft); line-height: 1.68; margin-bottom: 12px; }
+.bc-legal p, .bc-legal li { color: var(--tinta-suave); line-height: 1.68; margin-bottom: 12px; }
 .bc-legal ul { padding-left: 22px; }
-.bc-legal a { color: var(--emerald); text-decoration: underline; }
-.bc-legal strong { color: var(--ink); }
+.bc-legal a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.bc-legal strong { color: var(--tinta); font-weight: 600; }
+
+/* ---------- componentes compartidos dentro de /bootcamp ---------- */
+.page-bootcamp .about-photo .tag b { color: var(--amarillo); }
+.page-bootcamp .about-body p .hi { background: var(--amarillo-suave); }
+.page-bootcamp .about-photo img,
+.page-bootcamp .about-carousel { border: 1.5px solid var(--tinta); box-shadow: none; }
 
 /* ---------- tablet: se colapsa a una columna ---------- */
 @media (max-width: 920px) {
