@@ -61,7 +61,7 @@ export const COPY = {
     // Quién está detrás (15 dic 2026): foto de Jonathan en un evento. Borrador: él reescribe el texto.
     quien: {
       h2: 'Soy Jonathan González',
-      texto: 'Enseño finanzas personales en español, en eventos presenciales y en la Ruta del Revolucionario. Revolución 360 es la app donde ese plan sigue durante el año.',
+      texto: 'Enseño finanzas personales en español, en eventos presenciales y en la Ruta del Revolucionario. Revolución 360 es la app donde se pone en práctica la teoría.',
       link: 'Conoce Revolución del Dinero', alt: 'Jonathan González en un evento de Revolución del Dinero',
     },
     laptop: { h2: 'También en tu computador', texto: 'La misma app, con todo tu año a la vista.', alt: 'Revolución 360 en el computador' },
@@ -117,7 +117,7 @@ export const COPY = {
     ],
     quien: {
       h2: "I'm Jonathan González",
-      texto: 'I teach personal finance in Spanish, at live events and in the Ruta del Revolucionario. Revolución 360 is the app where that plan keeps going through the year.',
+      texto: 'I teach personal finance in Spanish, at live events and in the Ruta del Revolucionario. Revolución 360 is the app where you put the theory into practice.',
       link: 'About Revolución del Dinero', alt: 'Jonathan González at a Revolución del Dinero event',
     },
     laptop: { h2: 'On your computer too', texto: 'The same app, with your whole year in view.', alt: 'Revolución 360 on a computer' },
