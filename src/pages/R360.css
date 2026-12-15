@@ -27,6 +27,7 @@
 .r3 h1, .r3 h2, .r3 h3, .r3 p { margin: 0; }
 .r3 h1, .r3 h2 { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
 .r3 p { text-wrap: pretty; }
+.r3-ital { font-style: italic; }
 .r3-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .r3 a { color: inherit; }
 
@@ -90,14 +91,13 @@
 }
 .r3-hero-text { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .r3-hero h1 {
-  font-size: clamp(44px, 7.4vw, 96px); line-height: 1.02; max-width: 14ch;
+  font-size: clamp(44px, 7.4vw, 96px); line-height: 1.02; max-width: 15ch;
 }
+.r3-hero h1 .r3-ital { color: var(--amarillo); }
 .r3-hero p { max-width: 560px; font-size: 19px; line-height: 29px; color: #D9D6CC; }
 .r3-hero-cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
 .r3-link-light { color: var(--papel) !important; text-decoration: none; font-weight: 600; }
 .r3-link-light:hover { text-decoration: underline; text-decoration-color: var(--amarillo); text-underline-offset: 4px; }
-.r3-hero p.r3-hero-cuenta { font-size: 14px; line-height: 20px; color: #B9B6AC; margin-top: -6px; }
-.r3-hero-cuenta a { color: var(--papel); font-weight: 600; text-decoration: underline; text-decoration-color: var(--amarillo); text-underline-offset: 3px; }
 .r3-hero-stage {
   position: relative; margin-top: 64px; height: 780px;
   display: flex; justify-content: center; align-items: flex-start; /* sin estirar el marco del teléfono */
@@ -119,7 +119,11 @@
 .r3-step.on { opacity: 1; }
 .r3-step h2 { font-size: clamp(34px, 3.6vw, 48px); line-height: 1.06; }
 .r3-step p { font-size: 18px; line-height: 28px; color: var(--tinta-suave); }
-.r3-step-label { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--gris); }
+.r3-step-label { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--tinta); }
+.r3-step-label::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--amarillo); margin-right: 8px; vertical-align: 1px;
+}
 .r3-step-phone { display: none; }
 .r3-tour-sticky {
   position: sticky; top: calc(50vh - 340px);
@@ -189,6 +193,7 @@
 .r3-label { font-size: 13px; color: var(--gris); }
 .r3-price-big { font-family: var(--display); font-weight: 500; font-size: 80px; line-height: 80px; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
 .r3-price-after { color: var(--tinta-suave); }
+.r3 .r3-price-renueva { font-size: 14px; line-height: 21px; color: var(--gris); }
 .r3-price ul { list-style: none; padding: 16px 0; margin: 6px 0 10px; border-top: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
 .r3-price li { padding-left: 26px; position: relative; font-size: 15px; line-height: 22px; }
 .r3-price li::before {
@@ -197,6 +202,26 @@
 }
 .r3-note { font-size: 12px; line-height: 18px; color: var(--gris); text-align: center; }
 .r3 .r3-aviso { margin-top: 40px; max-width: 440px; font-size: 14px; line-height: 21px; color: var(--gris); text-align: center; }
+
+/* ---------- Preguntas frecuentes ---------- */
+.r3-faq-sec { padding-top: 40px; }
+.r3-faq-wrap { max-width: 760px; }
+.r3-faq-wrap h2 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; text-align: center; margin-bottom: 40px; }
+.r3-faq { border-top: 1px solid var(--linea); }
+.r3-faq details { border-bottom: 1px solid var(--linea); }
+.r3-faq summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 22px 4px; font-size: 18px; line-height: 26px; font-weight: 600;
+}
+.r3-faq summary::-webkit-details-marker { display: none; }
+.r3-faq summary::after {
+  content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px;
+  border-right: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta);
+  transform: rotate(45deg) translateY(-3px); transition: transform .2s var(--ease);
+}
+.r3-faq details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+.r3-faq summary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(242,205,0,.6); border-radius: 8px; }
+.r3 .r3-faq p { padding: 0 4px 22px; font-size: 16px; line-height: 26px; color: var(--tinta-suave); max-width: 62ch; }
 
 /* ---------- Cierre y pie ---------- */
 .r3-final { padding: 60px 0 140px; text-align: center; }

@@ -34,87 +34,115 @@ export const COPY = {
     path: '/360',
     nav: { precio: 'Precio', entrar: 'Entrar', cta: 'Empezar por US$1' },
     hero: {
-      h1: 'Haz tu plan del año y cierra cada mes.',
-      texto: 'Una app para llevar tu dinero del año, mes a mes. Lo anotas tú, sin conectar tu banco. El primer mes cuesta US$1.',
+      // Jonathan (15 dic 2026): titular con la segunda parte en amarillo y cursiva.
+      h1a: 'Haz tu planeación anual', h1b: 'con cierres mensuales',
+      texto: 'Una app para administrar tu dinero de todo el año. Lo anotas tú sin tener que conectar tu banco.',
       ver: 'Ver cómo funciona', alt: 'Pantalla de inicio de Revolución 360',
-      cuenta: '¿Ya tienes cuenta?',
     },
     pantallaDe: (x) => `Pantalla de ${x}`,
     // Orden (15 dic 2026): primero lo que hace distinta a la app, el plan del año y el cierre de mes.
     // Inicio ya se ve en el hero; Inversiones quedó como una frase en Metas (en la app está en Patrimonio).
     pasos: [
-      { id: 'plan', eyebrow: 'Plan anual', titulo: 'Desde enero sabes cuánto te va a sobrar en el año.',
+      { id: 'plan', eyebrow: 'Plan anual', titulo: 'Desde enero sabes cuánto te va a sobrar en el año',
         texto: 'Anotas lo que entra y lo que sale cada mes. Te pagan semanal, quincenal o mensual, en tu moneda: el plan se arma con eso.' },
-      { id: 'cierre', eyebrow: 'Cierre de mes', titulo: 'Cierras el mes en cinco minutos.',
+      { id: 'cierre', eyebrow: 'Cierre de mes', titulo: 'Cierras el mes en cinco minutos',
         texto: 'Una vez al mes la app te pregunta qué quedó pendiente, revisas tus saldos contra el banco y ajustas el mes que viene.' },
       { id: 'hoy', eyebrow: 'Por pagar', titulo: 'Cuando pagas algo, lo marcas',
         texto: 'Ves lo que te toca pagar. Marcas el alquiler como pagado y la app hace el resto: sale el dinero de tu cuenta, baja la deuda si era una cuota y sube tu meta si era un ahorro. No tienes que anotar cada café.' },
-      { id: 'metas', eyebrow: 'Metas', titulo: 'Ahorra sabiendo para qué.',
+      { id: 'metas', eyebrow: 'Metas', titulo: 'Ahorra sabiendo para qué',
         texto: 'El viaje que llevas años aplazando o el fondo de emergencia: cada meta con lo que llevas y cuándo llegas a este ritmo. Y en Patrimonio, tus inversiones, con lo que pusiste y lo que valen hoy.' },
-      { id: 'deudas', eyebrow: 'Deudas e impuestos', titulo: 'Sabes cuándo terminas de pagar cada deuda.',
+      { id: 'deudas', eyebrow: 'Deudas e impuestos', titulo: 'Sabes cuándo terminas de pagar cada deuda',
         texto: 'Con cada cuota ves cuánto se fue en intereses y cuánto bajó de verdad la deuda. Y si trabajas por tu cuenta, te ayuda a apartar lo de los impuestos.' },
-      { id: 'diagnostico', eyebrow: 'Tu diagnóstico', titulo: '«Te falta un colchón para los imprevistos.»',
+      { id: 'diagnostico', eyebrow: 'Tu diagnóstico', titulo: 'Te falta un colchón para los imprevistos',
         texto: 'La app mira tus números y te dice cómo vas, en palabras y con tu siguiente paso. Por ejemplo, cuántos meses aguantas sin sueldo.' },
-      { id: 'academia', eyebrow: 'Academia y retos', titulo: 'Retos de 7 y de 30 días, y una racha semanal.',
-        texto: 'Una guía para arrancar con la app y clases cortas que vamos sumando. Así, el presupuesto que empiezas en enero no se queda en febrero.' },
+      { id: 'academia', eyebrow: 'Academia', titulo: 'Aprendes con clases cortas',
+        texto: 'Empiezas por la bienvenida a la app y sigues con clases cortas que vamos sumando. Cada clase te da puntos para subir de nivel. Así, el presupuesto que empiezas en enero no se queda en febrero.' },
     ],
     // Quién está detrás (15 dic 2026): foto de Jonathan en un evento. Borrador: él reescribe el texto.
     quien: {
-      h2: 'Soy Jonathan González.',
+      h2: 'Soy Jonathan González',
       texto: 'Enseño finanzas personales en español, en eventos presenciales y en la Ruta del Revolucionario. Revolución 360 es la app donde ese plan sigue durante el año.',
       link: 'Conoce Revolución del Dinero', alt: 'Jonathan González en un evento de Revolución del Dinero',
     },
-    laptop: { h2: 'También en la computadora.', texto: 'La misma app, con todo tu año a la vista.', alt: 'Revolución 360 en la computadora' },
+    laptop: { h2: 'También en tu computador', texto: 'La misma app, con todo tu año a la vista.', alt: 'Revolución 360 en el computador' },
     precio: {
-      titulo: 'Empiezas por un dólar.', label: 'El primer mes',
+      titulo: 'Empiezas por un dólar', label: 'El primer mes',
       despues: <>Después, <b>US$8 al mes</b> o <b>US$80 al año</b>. Con el año te ahorras US$16.</>,
+      renueva: 'Se renueva sola. La pausas o la cancelas cuando quieras desde tu perfil.',
       incluye: ['Plan anual, metas, deudas, inversiones y cuentas', 'Cierre de mes guiado y tu diagnóstico', 'Academia, retos y racha'],
       nota: 'Se cobra en dólares estadounidenses. Necesitas una tarjeta para registrarte.',
-      aviso: '¿Eres de Revolución Base o del Círculo Privado? Revolución 360 va incluida en tu año, sin costo.',
+      aviso: '¿Eres de Revolución Base o del Círculo Privado? Revolución 360 va incluida en tu año: te llega un correo mío con un código de acceso para que no pagues nada.',
     },
-    final: 'No hace falta ganar más para arrancar. Hace falta saber qué está pasando con lo que ya entra.',
+    // Preguntas frecuentes (15 dic 2026): solo lo confirmado por Jonathan o lo que ya dice la app.
+    faq: {
+      titulo: 'Preguntas frecuentes',
+      items: [
+        { q: '¿Qué pasa después del primer mes?', a: 'Se renueva sola por US$8 al mes, o US$80 si eliges el año. La pausas o la cancelas cuando quieras desde tu perfil.' },
+        { q: 'Si cancelo, ¿pierdo lo que anoté?', a: 'No. Sigues con todo hasta el final del periodo que pagaste. Después tu cuenta queda en solo lectura: ves tus datos y los puedes exportar, pero no editar. Nada se borra.' },
+        { q: '¿Tengo que conectar mi banco?', a: 'No. Lo anotas tú. Nadie entra a tus cuentas ni te pedimos las claves de tu banco.' },
+        { q: '¿Quién ve mis números?', a: 'Solo tú. Nuestro equipo no ve tus montos, tus cuentas ni tus deudas.' },
+        { q: '¿Funciona en mi país y en mi moneda?', a: 'Sí. Eliges tu moneda y armas el plan según cómo te pagan: semanal, quincenal o mensual. La suscripción se cobra en dólares estadounidenses.' },
+        { q: '¿Hay que descargar algo?', a: 'No. Entras desde el navegador del teléfono o del computador, con tu correo.' },
+        { q: '¿Tengo que saber de finanzas?', a: 'No. La Academia empieza por una bienvenida a la app y sigue con clases cortas.' },
+        { q: '¿Es asesoría financiera?', a: 'No. La app te muestra tus números y referencias generales, pero no te recomienda inversiones.' },
+      ],
+    },
+    final: 'No hace falta ganar más para arrancar. Hace falta saber qué está pasando con lo que ya entra',
     footer: { herramienta: 'Una herramienta de', terminos: 'Términos', ilustrativas: 'Las cifras de las pantallas son ilustrativas.' },
   },
   en: {
     path: '/en/360',
     nav: { precio: 'Pricing', entrar: 'Sign in', cta: 'Start for US$1' },
     hero: {
-      h1: 'Plan your year and close every month.',
-      texto: 'An app to run your money for the year, month by month. You write it down yourself, without connecting your bank. The first month costs US$1.',
+      h1a: 'Plan your whole year', h1b: 'with monthly closes',
+      texto: 'An app to manage your money for the whole year. You write it down yourself, without having to connect your bank.',
       ver: 'See how it works', alt: 'Revolución 360 home screen',
-      cuenta: 'Already have an account?',
     },
     pantallaDe: (x) => `${x} screen`,
     pasos: [
-      { id: 'plan', eyebrow: 'Yearly plan', titulo: "From January you know how much you'll have left over for the year.",
+      { id: 'plan', eyebrow: 'Yearly plan', titulo: "From January you know how much you'll have left over for the year",
         texto: 'Write down what comes in and goes out each month. Paid weekly, every two weeks or monthly, in your currency: the plan is built around that.' },
-      { id: 'cierre', eyebrow: 'Month close', titulo: 'Close the month in five minutes.',
+      { id: 'cierre', eyebrow: 'Month close', titulo: 'Close the month in five minutes',
         texto: "Once a month the app asks what's still pending, you check your balances against the bank and adjust the month ahead." },
       { id: 'hoy', eyebrow: 'To pay', titulo: 'When you pay something, you tick it off',
         texto: "You see what's due. Mark the rent as paid and the app does the rest: the money leaves your account, the debt goes down if it was a repayment and your goal goes up if it was savings. You don't log every coffee." },
-      { id: 'metas', eyebrow: 'Goals', titulo: 'Save knowing what for.',
+      { id: 'metas', eyebrow: 'Goals', titulo: 'Save knowing what for',
         texto: "The trip you've been putting off for years or your emergency fund: every goal with how far along you are and when you'll get there at this pace. And under Net worth, your investments, with what you put in and what they're worth today." },
-      { id: 'deudas', eyebrow: 'Debts and taxes', titulo: "You know when you'll finish paying each debt.",
+      { id: 'deudas', eyebrow: 'Debts and taxes', titulo: "You know when you'll finish paying each debt",
         texto: 'With every repayment you see how much went to interest and how much the debt really dropped. And if you work for yourself, it helps you set aside money for taxes.' },
-      { id: 'diagnostico', eyebrow: 'Your check-up', titulo: '“You need a cushion for the unexpected.”',
+      { id: 'diagnostico', eyebrow: 'Your check-up', titulo: 'You need a cushion for the unexpected',
         texto: "The app looks at your numbers and tells you how you're doing, in plain words and with your next step. For example, how many months you could last without a paycheck." },
-      { id: 'academia', eyebrow: 'Academy and challenges', titulo: '7- and 30-day challenges, and a weekly streak.',
-        texto: 'A guide to get started with the app and short lessons we keep adding. So the budget you start in January is still going in February.' },
+      { id: 'academia', eyebrow: 'Academy', titulo: 'Learn with short lessons',
+        texto: 'You start with the welcome to the app and keep going with short lessons we keep adding. Every lesson gives you points to level up. So the budget you start in January is still going in February.' },
     ],
     quien: {
-      h2: "I'm Jonathan González.",
+      h2: "I'm Jonathan González",
       texto: 'I teach personal finance in Spanish, at live events and in the Ruta del Revolucionario. Revolución 360 is the app where that plan keeps going through the year.',
       link: 'About Revolución del Dinero', alt: 'Jonathan González at a Revolución del Dinero event',
     },
-    laptop: { h2: 'On your computer too.', texto: 'The same app, with your whole year in view.', alt: 'Revolución 360 on a computer' },
+    laptop: { h2: 'On your computer too', texto: 'The same app, with your whole year in view.', alt: 'Revolución 360 on a computer' },
     precio: {
-      titulo: 'Start for one dollar.', label: 'Your first month',
+      titulo: 'Start for one dollar', label: 'Your first month',
       despues: <>Then <b>US$8 a month</b> or <b>US$80 a year</b>. The yearly plan saves you US$16.</>,
+      renueva: 'It renews automatically. Pause or cancel it anytime from your profile.',
       incluye: ['Yearly plan, goals, debts, investments and accounts', 'Guided month close and your check-up', 'Academy, challenges and streak'],
       nota: 'Charged in US dollars. You need a card to sign up.',
-      aviso: 'In Revolución Base or the Círculo Privado? Revolución 360 is included in your year at no cost.',
+      aviso: "In Revolución Base or the Círculo Privado? Revolución 360 is included in your year: I'll send you a personal email with an access code so you don't pay anything.",
     },
-    final: "You don't need to earn more to get started. You need to know what's happening with what already comes in.",
+    faq: {
+      titulo: 'Questions',
+      items: [
+        { q: 'What happens after the first month?', a: 'It renews automatically at US$8 a month, or US$80 if you choose the year. Pause or cancel it anytime from your profile.' },
+        { q: 'If I cancel, do I lose what I wrote down?', a: "No. You keep everything until the end of the period you paid for. After that your account is read-only: you can see and export your data, but not edit it. Nothing is deleted." },
+        { q: 'Do I have to connect my bank?', a: 'No. You write it down yourself. No one gets into your accounts and we never ask for your bank passwords.' },
+        { q: 'Who sees my numbers?', a: 'Only you. Our team does not see your amounts, accounts or debts.' },
+        { q: 'Does it work in my country and currency?', a: 'Yes. You choose your currency and build the plan around how you get paid: weekly, every two weeks or monthly. The subscription is charged in US dollars.' },
+        { q: 'Do I need to download anything?', a: 'No. You sign in from the browser on your phone or computer, with your email.' },
+        { q: 'Do I need to know about finance?', a: 'No. The Academy starts with a welcome to the app and keeps going with short lessons.' },
+        { q: 'Is this financial advice?', a: "No. The app shows you your numbers and general benchmarks, but it doesn't recommend investments." },
+      ],
+    },
+    final: "You don't need to earn more to get started. You need to know what's happening with what already comes in",
     footer: { herramienta: 'A tool by', terminos: 'Terms', ilustrativas: 'Figures on the screens are for illustration only.' },
   },
 };
@@ -241,13 +269,12 @@ function R360({ lang = 'es' }) {
       {/* ---------- HERO (el único bloque oscuro) ---------- */}
       <section className="r3-hero" ref={heroRef}>
         <div className="r3-wrap r3-hero-text">
-          <h1>{t.hero.h1}</h1>
+          <h1>{t.hero.h1a} <span className="r3-ital">{t.hero.h1b}</span></h1>
           <p>{t.hero.texto}</p>
           <div className="r3-hero-cta">
             <a href={APP_URL} className="r3-btn r3-btn-yellow">{t.nav.cta}</a>
             <a href="#funciones" className="r3-link-light">{t.hero.ver}</a>
           </div>
-          <p className="r3-hero-cuenta">{t.hero.cuenta} <a href={ENTRAR_URL}>{t.nav.entrar}</a></p>
         </div>
         <div className="r3-hero-stage">
           <Telefono src={`${IMG}/m-inicio.webp`} alt={t.hero.alt} className="r3-hero-phone" />
@@ -337,6 +364,7 @@ function R360({ lang = 'es' }) {
             <span className="r3-label">{t.precio.label}</span>
             <div className="r3-price-big">US$1</div>
             <p className="r3-price-after">{t.precio.despues}</p>
+            <p className="r3-price-renueva">{t.precio.renueva}</p>
             <ul>
               {t.precio.incluye.map((x) => <li key={x}>{x}</li>)}
             </ul>
@@ -344,6 +372,21 @@ function R360({ lang = 'es' }) {
             <p className="r3-note">{t.precio.nota}</p>
           </div>
           <p className="r3-aviso">{t.precio.aviso}</p>
+        </div>
+      </section>
+
+      {/* ---------- PREGUNTAS FRECUENTES ---------- */}
+      <section className="r3-sec r3-faq-sec" id="preguntas">
+        <div className="r3-wrap r3-faq-wrap">
+          <h2>{t.faq.titulo}</h2>
+          <div className="r3-faq">
+            {t.faq.items.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
