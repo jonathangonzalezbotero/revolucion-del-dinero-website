@@ -249,12 +249,12 @@ const PROGRAMAS_SEO = {
 };
 
 // /360 — Revolución 360, la app.
-const R360_TITLE = 'Revolución 360 — Tu dinero, por fin, en un solo lugar | Revolución del Dinero';
+const R360_TITLE = 'Revolución 360 — Haz tu plan del año y cierra cada mes | Revolución del Dinero';
 // Imagen para compartir: escena hecha en Higgsfield + captura de Inicio + logo (1200x630).
 const R360_OG_IMAGE = `${SITE_URL}/360/og-360.jpg`;
 const R360_DESCRIPTION = 'Tu plan del año, tus metas, tus deudas y tus inversiones en una sola app, en español y sin conectar tu banco. US$1 el primer mes; después US$8 al mes o US$80 al año.';
 // /en/360 — la misma página en inglés (14 dic 2026). Mismo precio. hreflang une las dos versiones para Google.
-const R360_EN_TITLE = 'Revolución 360 — All your money, finally in one place | Revolución del Dinero';
+const R360_EN_TITLE = 'Revolución 360 — Plan your year and close every month | Revolución del Dinero';
 const R360_EN_DESCRIPTION = 'Your yearly plan, goals, debts and investments in one app, in English or Spanish, without connecting your bank. US$1 for the first month, then US$8 a month or US$80 a year.';
 const R360_ALTERNATES = [
   { lang: 'es', path: '/360' },
