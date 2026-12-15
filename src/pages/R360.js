@@ -94,7 +94,7 @@ export const COPY = {
     path: '/en/360',
     nav: { precio: 'Pricing', preguntas: 'FAQ', entrar: 'Sign in', cta: 'Start for US$1', menu: 'Open menu', cerrar: 'Close menu', idioma: 'Language' },
     hero: {
-      h1a: 'Plan your financial year', h1b: 'with monthly closes',
+      h1a: 'Plan your money for the year', h1b: 'with monthly reviews',
       texto: 'An app to manage your money for the whole year. You write it down yourself, without having to connect your bank.',
       ver: 'See how it works', alt: 'Revolución 360 home screen',
     },
