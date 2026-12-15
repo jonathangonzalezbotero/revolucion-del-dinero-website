@@ -17,7 +17,7 @@ import { refActual } from '../referido';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../components/Seo';
-import { R360_SEO, R360_OG_IMAGE } from '../seoData';
+import { R360_SEO } from '../seoData';
 import './R360.css';
 
 // La app ya está abierta (Jonathan, 8 dic 2026): los botones llevan al registro.
@@ -299,7 +299,7 @@ function R360({ lang = 'es' }) {
         title={R360_SEO[lang].title}
         description={R360_SEO[lang].description}
         path={t.path}
-        image={R360_OG_IMAGE}
+        image={R360_SEO[lang].image}
         locale={R360_SEO[lang].ogLocale}
         alternates={[{ lang: 'es', path: COPY.es.path }, { lang: 'en', path: COPY.en.path }, { lang: 'x-default', path: COPY.es.path }]}
       />
