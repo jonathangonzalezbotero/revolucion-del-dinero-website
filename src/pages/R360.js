@@ -35,7 +35,7 @@ export const COPY = {
     nav: { precio: 'Precio', preguntas: 'Preguntas frecuentes', entrar: 'Entrar', cta: 'Empezar por US$1', menu: 'Abrir menú', cerrar: 'Cerrar menú', idioma: 'Idioma' },
     hero: {
       // Jonathan (15 dic 2026): titular con la segunda parte en amarillo y cursiva.
-      h1a: 'Haz tu planeación anual', h1b: 'con cierres mensuales',
+      h1a: 'Planea tu año financiero', h1b: 'con cierres mensuales',
       texto: 'Una app para administrar tu dinero de todo el año. Lo anotas tú sin tener que conectar tu banco.',
       ver: 'Ver cómo funciona', alt: 'Pantalla de inicio de Revolución 360',
     },
@@ -94,7 +94,7 @@ export const COPY = {
     path: '/en/360',
     nav: { precio: 'Pricing', preguntas: 'FAQ', entrar: 'Sign in', cta: 'Start for US$1', menu: 'Open menu', cerrar: 'Close menu', idioma: 'Language' },
     hero: {
-      h1a: 'Plan your whole year', h1b: 'with monthly closes',
+      h1a: 'Plan your financial year', h1b: 'with monthly closes',
       texto: 'An app to manage your money for the whole year. You write it down yourself, without having to connect your bank.',
       ver: 'See how it works', alt: 'Revolución 360 home screen',
     },
