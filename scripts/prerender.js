@@ -99,7 +99,7 @@ escribir('app.html', [
 ].join(''));
 escribir('404.html', `<title>${seoData.NOT_FOUND_TITLE}</title>${NOINDEX}`, pintar('/404'));
 
-const urls = seoData.ROUTES.filter((r) => !r.noindex && !r.fueraDelMapa)
+const urls = seoData.ROUTES.filter((r) => !r.noindex)
   .map((r) => `  <url><loc>${seoData.SITE_URL}${r.path}</loc></url>`);
 fs.writeFileSync(
   path.join(buildDir, 'sitemap.xml'),

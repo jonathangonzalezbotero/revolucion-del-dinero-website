@@ -8,8 +8,8 @@ const SKOOL_URL = 'https://www.skool.com/revolucion-del-dinero-7029';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/jonathangonzalezbotero/';
 
-const HOME_TITLE = 'Revolución del Dinero: educación financiera en español y la app Revolución 360';
-const HOME_DESCRIPTION = 'Educación financiera en español con Jonathan González: Revolución 360, la app para planear tu año financiero con cierres mensuales, y la Ruta del Revolucionario, desde cualquier país.';
+const HOME_TITLE = 'Revolución del Dinero | Educación financiera en español';
+const HOME_DESCRIPTION = 'Aprende finanzas personales en español con Jonathan González y ponlas en práctica en Revolución 360, la app para administrar tu dinero de todo el año';
 
 // Quién es quién para Google y la IA. Cada ficha tiene un @id y las demás la citan, así se entiende
 // que 360 es de Revolución del Dinero y no otra app con un nombre parecido.
@@ -23,7 +23,7 @@ const ORGANIZACION = {
   name: 'Revolución del Dinero',
   url: SITE_URL,
   logo: `${SITE_URL}/logo512.png`,
-  description: 'Educación financiera en español: la app Revolución 360, la Ruta del Revolucionario y eventos presenciales en Australia.',
+  description: 'Educación financiera en español, con la app Revolución 360, la Ruta del Revolucionario y eventos presenciales en Australia.',
   founder: { '@id': PERSONA_ID },
   sameAs: [SKOOL_URL],
 };
@@ -98,8 +98,8 @@ const EVENTO_JSON_LD = {
   },
 };
 
-const BOOTCAMP_TITLE = 'Bootcamp Financiero en Gold Coast · Sábado 28 de noviembre de 2026 | Revolución del Dinero';
-const BOOTCAMP_DESCRIPTION = 'Un día presencial en español para ordenar tu plata: tus números, tus deudas, tus hábitos y tu proyección del año. Sábado 28 de noviembre de 2026, de 10:00 a 20:00, en Gold Coast, Australia. $250 AUD por persona o $400 AUD para dos, con el curso completo «Proyección anual financiera» incluido.';
+const BOOTCAMP_TITLE = 'Bootcamp Financiero en Gold Coast · Sábado 1 de mayo de 2027 | Revolución del Dinero';
+const BOOTCAMP_DESCRIPTION = 'Un día presencial en español para ordenar tu plata, con tus números, tus deudas, tus hábitos y tu proyección del año. Sábado 1 de mayo de 2027, de 10:00 a 20:00, en Gold Coast, Australia. $250 AUD por persona o $400 AUD para dos, con el curso completo «Proyección anual financiera» incluido.';
 
 // Educación y formación — deliberadamente sin temario publicado. Ver la cabecera de
 // src/pages/Bootcamp.js.
@@ -108,9 +108,9 @@ const BOOTCAMP_JSON_LD = {
   '@type': 'Event',
   name: 'Bootcamp Financiero — Revolución del Dinero',
   description: BOOTCAMP_DESCRIPTION,
-  startDate: '2026-11-28T10:00:00+10:00',
-  endDate: '2026-11-28T20:00:00+10:00',
-  doorTime: '2026-11-28T09:30:00+10:00',
+  startDate: '2027-05-01T10:00:00+10:00',
+  endDate: '2027-05-01T20:00:00+10:00',
+  doorTime: '2027-05-01T09:30:00+10:00',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',
   location: {
@@ -138,7 +138,7 @@ const BOOTCAMP_JSON_LD = {
       priceCurrency: 'AUD',
       availability: 'https://schema.org/InStock',
       url: `${SITE_URL}/bootcamp`,
-      validFrom: '2026-09-12',
+      validFrom: '2026-12-16',
     },
     {
       '@type': 'Offer',
@@ -147,13 +147,13 @@ const BOOTCAMP_JSON_LD = {
       priceCurrency: 'AUD',
       availability: 'https://schema.org/InStock',
       url: `${SITE_URL}/bootcamp`,
-      validFrom: '2026-09-12',
+      validFrom: '2026-12-16',
     },
   ],
 };
 
 const BOOTCAMP_GRACIAS_TITLE = 'Tu lugar en el Bootcamp está confirmado | Revolución del Dinero';
-const BOOTCAMP_GRACIAS_DESCRIPTION = 'Confirmación de compra del Bootcamp Financiero del sábado 28 de noviembre de 2026 en Gold Coast, con el curso «Proyección anual financiera» incluido.';
+const BOOTCAMP_GRACIAS_DESCRIPTION = 'Confirmación de compra del Bootcamp Financiero del sábado 1 de mayo de 2027 en Gold Coast, con el curso «Proyección anual financiera» incluido.';
 
 // Disclaimer legal obligatorio. Va en /terminos y en el JSON-LD de los programas. Jonathan no tiene licencia AFSL en Australia y opera bajo su ABN personal:
 // esta línea es la que separa educación financiera general de asesoría sobre productos
@@ -278,14 +278,14 @@ const PROGRAMAS_SEO = {
 };
 
 // /360 — Revolución 360, la app.
-const R360_TITLE = 'Revolución 360: planea tu año financiero con cierres mensuales | Revolución del Dinero';
+const R360_TITLE = 'Revolución 360, planea tu año financiero con cierres mensuales | Revolución del Dinero';
 // Imagen para compartir: escena hecha en Higgsfield + captura de Inicio + logo (1200x630).
 // 15 dic 2026: una por idioma, con el titular nuevo. Nombre nuevo para que WhatsApp y Facebook no muestren la vieja guardada.
 const R360_OG_IMAGE = `${SITE_URL}/360/og-360-es.jpg`;
 const R360_OG_IMAGE_EN = `${SITE_URL}/360/og-360-en.jpg`;
 const R360_DESCRIPTION = 'Tu plan del año, tus metas, tus deudas y tus inversiones en una sola app, en español y sin conectar tu banco. US$1 el primer mes; después US$8 al mes o US$80 al año.';
 // /en/360 — la misma página en inglés (14 dic 2026). Mismo precio. hreflang une las dos versiones para Google.
-const R360_EN_TITLE = 'Revolución 360: plan your money for the year with monthly reviews | Revolución del Dinero';
+const R360_EN_TITLE = 'Revolución 360, plan your money for the year with monthly reviews | Revolución del Dinero';
 const R360_EN_DESCRIPTION = 'Your yearly plan, goals, debts and investments in one app, in English or Spanish, without connecting your bank. US$1 for the first month, then US$8 a month or US$80 a year.';
 const R360_ALTERNATES = [
   { lang: 'es', path: '/360' },
@@ -326,8 +326,8 @@ const R360_SEO = {
 const TERMINOS_TITLE = 'Términos y política de reembolso | Revolución del Dinero';
 const TERMINOS_DESCRIPTION = 'Términos de compra y política de reembolso de los programas y eventos presenciales de Revolución del Dinero, en lenguaje llano.';
 
-// Cada página pública: scripts/prerender.js escribe su HTML completo y, si no es noindex ni
-// fueraDelMapa, la pone en el sitemap. Necesita también su rewrite en vercel.json.
+// Cada página pública: scripts/prerender.js escribe su HTML completo y, si no es noindex, la pone
+// en el sitemap. Necesita también su rewrite en vercel.json.
 const ROUTES = [
   {
     path: '/',
@@ -339,7 +339,6 @@ const ROUTES = [
   },
   {
     path: '/bootcamp',
-    fueraDelMapa: true, // el Bootcamp del 28 de noviembre de 2026 ya pasó
     outputFile: 'bootcamp/index.html',
     title: BOOTCAMP_TITLE,
     description: BOOTCAMP_DESCRIPTION,

@@ -41,7 +41,7 @@ function TestimonialsSection({
     <section className="sec vt-sec" id={id}>
       <div className="wrap">
         <div className="sec-head center reveal">
-          <span className="eyebrow">{eyebrow}</span>
+          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
           <h2>{heading}</h2>
         </div>
         <div className="vtcards">

@@ -134,6 +134,9 @@
 .r3-hero h1 {
   font-size: clamp(44px, 7.4vw, 96px); line-height: 1.02; max-width: 15ch;
 }
+.r3-marca { color: #D9D6CC; font-size: 15px; line-height: 24px; text-decoration: underline; text-decoration-color: rgba(246,245,240,.35); text-underline-offset: 5px; padding: 10px 0; margin-bottom: -12px; }
+.r3-marca b { font-weight: 600; color: var(--papel); }
+.r3-marca:hover { text-decoration-color: var(--amarillo); }
 .r3-hero h1 .r3-ital { color: var(--amarillo); }
 .r3-hero p { max-width: 560px; font-size: 19px; line-height: 29px; color: #D9D6CC; }
 .r3-hero-cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
