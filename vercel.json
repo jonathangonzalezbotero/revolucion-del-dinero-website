@@ -164,6 +164,10 @@
     {
       "source": "/circulo/gracias/",
       "destination": "/app.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api/no-existe"
     }
   ]
 }
