@@ -22,7 +22,7 @@
  * entrada y suben a la tarjeta, así hay un único formulario y un único juego de refs.
  *
  * FLUJO DE COMPRA (el orden no es negociable)
- *   1. POST /api/bootcamp-lead   → crea/actualiza el contacto en systeme.io con el tag
+ *   1. POST /api/bootcamp-lead   → crea/actualiza el contacto en Revolución 360 con el tag
  *                                  `bootcamp-may-2027`. Fire-and-forget con `keepalive`:
  *                                  si el CRM falla, se registra en consola con el prefijo
  *                                  "bootcamp-lead" y el checkout se abre igual. Nunca se
@@ -39,7 +39,7 @@
  * VARIABLES DE ENTORNO (Vercel → Project → Settings → Environment Variables)
  *   REACT_APP_STRIPE_PRICE_BOOTCAMP_INDIVIDUAL   price ID de AUD 255,00 (anunciado $250)
  *   REACT_APP_STRIPE_PRICE_BOOTCAMP_PAREJA       price ID de AUD 408,00 (anunciado $400)
- *   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SYSTEME_API_KEY  (ya configuradas)
+ *   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, R360_CONEXION_URL, R360_CONEXION_CLAVE  (ya configuradas)
  * Ningún price ID está hardcodeado y no hay fallback: si falta una variable, la página
  * muestra un error en español y no intenta cobrar. El prefijo REACT_APP_ solo controla
  * qué inyecta CRA en el bundle del navegador — Vercel expone la misma variable a la
@@ -95,7 +95,7 @@ import {
 const INDIVIDUAL = 'bootcamp-individual';
 const PAREJA = 'bootcamp-pareja';
 
-// Un contacto en systeme.io antes del pago, siempre. Deliberadamente sin `await` y sin
+// Un contacto en Revolución 360 antes del pago, siempre. Deliberadamente sin `await` y sin
 // superficie en la interfaz: la escritura en el CRM no puede retrasar la redirección a
 // Stripe, y una caída del CRM no puede impedirle a nadie pagar. `keepalive` deja que la
 // petición termine aunque el navegador ya se haya ido a Stripe.
@@ -122,6 +122,7 @@ function Bootcamp() {
   const amigoNombreRef = useRef(null);
   const amigoTelRef = useRef(null);
   const empresaRef = useRef(null);
+  const aceptaRef = useRef(null);
   const compraRef = useRef(null);
   const abiertoEnRef = useRef(Date.now());
   const leadEnviadoRef = useRef(false);
@@ -199,6 +200,7 @@ function Bootcamp() {
       amigoTel,
       empresa: empresaRef.current?.value || '',
       startedAt: abiertoEnRef.current,
+      aceptaCorreos: aceptaRef.current?.checked === true,
     });
 
     // 2. Píxel: Lead, con email y teléfono en los parámetros.
@@ -413,6 +415,11 @@ function Bootcamp() {
                     </div>
                   </>
                 )}
+
+                <label className="acepta-correos">
+                  <input type="checkbox" name="aceptaCorreos" defaultChecked ref={aceptaRef} />
+                  <span>Quiero recibir correos de Revolución del Dinero</span>
+                </label>
 
                 <button type="submit" className="btn btn-gold btn-block btn-lg" disabled={cargando || faltaConfiguracion}>
                   {cargando ? 'Abriendo el pago…' : 'Sí, reservar mi entrada'}

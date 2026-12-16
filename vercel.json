@@ -168,14 +168,6 @@
     {
       "source": "/circulo/gracias/",
       "destination": "/app.html"
-    },
-    {
-      "source": "/checkin",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/checkin/",
-      "destination": "/app.html"
     }
   ]
 }

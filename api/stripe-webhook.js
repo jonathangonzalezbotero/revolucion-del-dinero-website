@@ -1,7 +1,5 @@
 const Stripe = require('stripe');
-const { syncPaidCheckoutSession } = require('./_lib/eventoRegistration');
 const { syncPaidBootcampSession } = require('./_lib/bootcampRegistration');
-const { syncPaidCirculoSession } = require('./_lib/circuloRegistration');
 const { syncPaidProgramaSession } = require('./_lib/programaRegistration');
 const { programaPorOferta } = require('./_lib/programas');
 const { cancelAtTrasCuotas } = require('./_lib/planCuotas');
@@ -11,10 +9,8 @@ const { cancelAtTrasCuotas } = require('./_lib/planCuotas');
 // anuncian las páginas.
 const NUMERO_CUOTAS = 6;
 
-// Source of truth for "this person paid." Stripe calls this once a Checkout Session
-// actually completes, and only then does the contact get the buyer tags in systeme.io and
-// lose the "hasn't paid yet" tag that api/evento-lead.js applied at form submit. The
-// EVENT_TAG a systeme.io automation hangs off is assigned here and nowhere else.
+// La fuente de verdad de "esta persona pagó". Solo acá se ponen las etiquetas de comprador en
+// Revolución 360, incluida la que manda el acceso a Skool.
 //
 // Vercel auto-parses JSON bodies by default, but Stripe signature verification requires
 // the exact raw bytes that were sent, so body parsing is disabled below and the raw
@@ -49,32 +45,23 @@ module.exports = async (req, res) => {
 
   const session = event.data.object;
 
-  // One Stripe account, one webhook, several products — so the session has to be routed by
-  // what it was sold as, or a Bootcamp or Círculo buyer would be tagged into the September
-  // event's systeme.io automation. Only the newer pages set metadata.oferta; an event
-  // session has no such key, so it falls through to exactly the path it has always taken.
+  // Una cuenta de Stripe, varios productos: la sesión se enruta por `metadata.oferta`. La llevan las
+  // páginas (/bootcamp, /ruta, /base, /circulo) y los payment links de los QR. Una sesión sin oferta
+  // conocida (p. ej. la suscripción de la app) no es de este sitio y se ignora.
   const oferta = session.metadata?.oferta;
-
-  // Ruta del Revolucionario, Revolución Base o Círculo Privado. La misma `oferta` llega
-  // desde las páginas (/ruta, /base, /circulo) y desde los 12 payment links de los QR,
-  // que la llevan en su metadata y Stripe la copia a la sesión.
   const programa = programaPorOferta(oferta);
 
-  // Best-effort CRM sync: always ack 200 to Stripe (no retries) so a systeme.io hiccup
-  // never holds up or duplicates a registration. Anything not synced is logged so it can
-  // be added to systeme.io manually.
+  // Si 360 no guardó la compra se le responde 500 a Stripe, que reintenta durante días: no hay otro
+  // lugar donde quede y de ahí sale el acceso a Skool. Repetir el envío no duplica nada.
+  let reintentar = false;
   try {
-    let result;
+    let result = null;
     if (oferta === 'bootcamp') result = await syncPaidBootcampSession(session);
-    else if (oferta === 'circulo-presencial') result = await syncPaidCirculoSession(session);
     else if (programa) result = await syncPaidProgramaSession(session, programa);
-    else result = await syncPaidCheckoutSession(session);
-
-    if (!result.synced) {
-      console.error('checkout.session.completed not synced:', result.reason, session.id);
-    }
+    if (result && !result.synced) console.error('stripe-webhook: sesión sin registrar en 360:', result.reason, session.id);
   } catch (err) {
-    console.error('stripe-webhook: systeme.io sync failed for session', session.id, err);
+    reintentar = !err.permanente;
+    console.error('stripe-webhook: 360 no guardó la sesión', session.id, err.message);
   }
 
   // El plan en cuotas del Círculo es una suscripción mensual que TIENE que apagarse sola
@@ -83,8 +70,8 @@ module.exports = async (req, res) => {
   //
   // Esto no se puede dejar para después: una suscripción sin `cancel_at` cobra el séptimo
   // mes, el octavo y el noveno. Es un cargo no autorizado a alguien que pagó $1.000 —
-  // disputa y reputación. Va después del sync del CRM y en su propio try, para que un
-  // fallo del CRM no impida programar la cancelación ni al revés.
+  // disputa y reputación. Va después del envío a 360 y en su propio try, para que un
+  // fallo de 360 no impida programar la cancelación ni al revés.
   //
   // Vale para el Círculo Presencial (la página anterior de /circulo) y para los tres
   // programas nuevos, vengan de la página o de un QR: una suscripción creada desde un
@@ -105,6 +92,7 @@ module.exports = async (req, res) => {
     }
   }
 
+  if (reintentar) return res.status(500).json({ error: 'No se pudo registrar la compra en 360.' });
   return res.status(200).json({ received: true });
 };
 

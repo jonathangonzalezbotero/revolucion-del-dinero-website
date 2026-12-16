@@ -7,11 +7,8 @@
     <meta name="theme-color" content="#0f6b4f" />
     <meta name="facebook-domain-verification" content="zrfh0pj4t2qo64cy7vmg6c4tw1ej6u" />
 
-    <!-- Meta Pixel Code. /checkin (check-in en la puerta del evento) no se mide: ni se
-         carga el script ni dispara PageView. src/hooks/useFacebookPixelPageView.js hace
-         lo mismo para las navegaciones dentro de la SPA. -->
+    <!-- Meta Pixel Code -->
     <script>
-      if (!/^\/checkin(\/|$)/.test(window.location.pathname))
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};

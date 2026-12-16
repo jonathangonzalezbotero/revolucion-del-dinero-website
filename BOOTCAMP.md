@@ -16,7 +16,7 @@ están puestas.
 | `REACT_APP_STRIPE_PRICE_BOOTCAMP_PAREJA` | Price ID de **AUD 408,00** (anunciado $400) |
 
 Ya configuradas y reutilizadas tal cual: `STRIPE_SECRET_KEY`,
-`STRIPE_WEBHOOK_SECRET`, `SYSTEME_API_KEY`.
+`STRIPE_WEBHOOK_SECRET`, `R360_CONEXION_URL` y `R360_CONEXION_CLAVE`.
 
 **Después de añadirlas hay que redesplegar**: el prefijo `REACT_APP_` se inyecta en el
 bundle en tiempo de build, no se lee en caliente.
@@ -35,7 +35,7 @@ intenta cobrar con ningún fallback.
 La persona elige individual ($250) o para dos ($400) y llena el formulario
    ↓
 1. POST /api/bootcamp-lead
-   → crea/actualiza el contacto en systeme.io con el tag `bootcamp-may-2027`
+   → crea/actualiza el contacto en Revolución 360 con el tag `bootcamp-may-2027`
    → fire-and-forget con keepalive; si falla, log con prefijo "bootcamp-lead:" y
      el checkout se abre IGUAL. Nunca se bloquea una venta por el CRM.
    ↓
@@ -66,7 +66,7 @@ dashboard de Stripe. `oferta` se añade para poder separar reportes.
 Los eventos del píxel aparecen duplicados en las estadísticas porque la Conversions API
 también está activa. Es esperado, no hay que arreglarlo.
 
-## El tag de systeme.io
+## El tag de Revolución 360
 
 **`bootcamp-may-2027`, y nada más.** No es `acceso-comunidad`: ese es del Círculo
 Presencial ($1.000) y dispara el email con el acceso a Skool. El Bootcamp son $250 por un
@@ -83,7 +83,7 @@ día, sin comunidad. El tag vive en un solo sitio: `BOOTCAMP_TAG` en
 | `src/pages/Bootcamp.js` / `.css` | La página de venta. |
 | `src/pages/BootcampGracias.js` | `/bootcamp/gracias`. Confirma la compra y anuncia el curso. |
 | `src/pages/Terminos.js` | `/terminos`. Política de reembolso, enlazada solo desde el pie. |
-| `api/bootcamp-lead.js` | Guarda el contacto en systeme.io antes del pago. |
+| `api/bootcamp-lead.js` | Guarda el contacto en Revolución 360 antes del pago. |
 | `api/create-bootcamp-checkout.js` | Crea la Stripe Checkout Session. |
 | `api/_lib/bootcampRegistration.js` | Upsert del contacto + `bootcamp-may-2027`. |
 
@@ -132,7 +132,7 @@ baja a la tarjeta, para que haya CTA sin hacer scroll.
 
 **`/evento` y su endpoint no se tocaron.** `git diff` sobre `src/pages/Evento.js`,
 `src/pages/Evento.css`, `api/create-checkout-session.js`, `api/evento-lead.js`,
-`api/_lib/eventoRegistration.js`, `api/_lib/systeme.js` y `api/_lib/antiSpam.js` sale
+`api/_lib/crm360.js` y `api/_lib/antiSpam.js` sale
 vacío.
 
 ## Decisiones de negocio que el código respeta

@@ -9,7 +9,7 @@
  * NO menciona ni enlaza la comunidad ni Skool: el Bootcamp no los incluye. Eso es del
  * Círculo Presencial ($1.000), y su tag `acceso-comunidad` no aparece en este código.
  *
- * El contacto en systeme.io ya existe desde antes del pago (api/bootcamp-lead.js) y
+ * El contacto en Revolución 360 ya existe desde antes del pago (api/bootcamp-lead.js) y
  * api/stripe-webhook.js lo reconfirma cuando Stripe avisa que el pago entró. Acá solo se
  * confirma la compra a la persona y se dispara el evento Purchase del píxel.
  *

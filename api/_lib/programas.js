@@ -3,7 +3,7 @@
 //
 // Este archivo es la autoridad del SERVIDOR: qué precio de Stripe corresponde a cada
 // combinación, cuánto tiene que valer ese precio y qué tags lleva cada programa en
-// systeme.io. El espejo para el navegador es src/config/programas.js — si cambia un
+// Revolución 360. El espejo para el navegador es src/config/programas.js — si cambia un
 // importe hay que cambiarlo en los dos.
 //
 // `oferta` es el valor de `metadata.oferta` de la Stripe Checkout Session. Es el mismo
@@ -84,7 +84,7 @@ const PROGRAMAS = {
   },
 };
 
-// El tag que dispara en systeme.io el correo de bienvenida con el acceso a Skool. Los tres
+// El tag que dispara en Revolución 360 el correo de bienvenida con el acceso a Skool. Los tres
 // programas incluyen Skool, así que los tres lo llevan — pero SOLO cuando Stripe confirma
 // el pago (ver _lib/programaRegistration.js), nunca al llenar el formulario.
 const TAG_ACCESO = 'acceso-comunidad';

@@ -1,4 +1,5 @@
 const { registerBootcampLead } = require('./_lib/bootcampRegistration');
+const { consentimientoDe } = require('./_lib/crm360');
 const {
   isTrustedOrigin,
   isSubmittedTooFast,
@@ -7,7 +8,7 @@ const {
   isPlausibleName,
 } = require('./_lib/antiSpam');
 
-// Guarda el contacto del Bootcamp en systeme.io con el tag `bootcamp-may-2027` ANTES de
+// Guarda el contacto del Bootcamp en Revolución 360 con el tag `bootcamp-may-2027` ANTES de
 // que se abra el checkout de Stripe. Ese orden es el requisito no negociable de
 // /bootcamp: quien llena el formulario y nunca paga tiene que quedar en el CRM.
 //
@@ -15,8 +16,6 @@ const {
 // que no puede retrasar la redirección a Stripe. Siempre responde 200: el cliente no
 // tiene nada útil que hacer con un fallo, y cualquier problema del CRM se registra acá
 // con el prefijo "bootcamp-lead:" para recuperarlo a mano.
-//
-// Nada de este archivo toca el flujo del evento de septiembre.
 const SILENT_OK = { ok: true };
 
 module.exports = async (req, res) => {
@@ -33,7 +32,7 @@ module.exports = async (req, res) => {
     return res.status(403).json({ error: 'Solicitud no permitida.' });
   }
 
-  const { nombre, email, tel, amigoNombre, amigoTel, empresa, startedAt } = req.body || {};
+  const { nombre, email, tel, amigoNombre, amigoTel, aceptaCorreos, empresa, startedAt } = req.body || {};
 
   // Honeypot invisible: una persona no puede llenar este campo.
   if (empresa) {
@@ -65,11 +64,12 @@ module.exports = async (req, res) => {
       tel: cleanTel,
       amigoNombre: amigoNombre?.trim() || '',
       amigoTel: amigoTel?.trim() || '',
+      consentimiento: consentimientoDe(req, aceptaCorreos),
     });
   } catch (err) {
     // Se traga a propósito: una caída del CRM no puede aparecerle a alguien que va camino
     // a pagar. Queda en el log para recuperar el registro a mano.
-    console.error('bootcamp-lead: fallo el registro en systeme.io para', cleanEmail, err);
+    console.error('bootcamp-lead: fallo el registro en 360 para', cleanEmail, err.message);
   }
 
   return res.status(200).json({ ok: true });

@@ -1,20 +1,24 @@
 // Prueba de los tres programas de un año (PROGRAMAS.md): simula el webhook de Stripe y el
-// endpoint de checkout con Stripe y systeme.io FALSOS. No toca nada real ni necesita
+// endpoint de checkout con Stripe y Revolución 360 FALSOS. No toca nada real ni necesita
 // claves.
 //
 //   node scripts/test-programas.js
 const path = require('path');
 const Module = require('module');
 const root = path.join(__dirname, '..');
-const calls = [];
-// systeme falso
-const systemePath = require.resolve(path.join(root, 'api/_lib/systeme.js'));
-require.cache[systemePath] = { id: systemePath, filename: systemePath, loaded: true, exports: {
-  splitName: (n) => { const p = n.trim().split(/\s+/); return { firstName: p.shift() || '', surname: p.join(' ') }; },
-  upsertContact: async (c) => { calls.push(['upsert', c.email, c.firstName, c.phone, JSON.stringify(c.extraFields)]); return { id: 'c_' + c.email }; },
-  addTagByName: async (id, t) => { calls.push(['tag+', id, t]); return true; },
-  removeTagByName: async (id, t) => { calls.push(['tag-', id, t]); return true; },
-}};
+const calls = []; const enviados = []; let estado360 = 200;
+// 360 falso: registra cada envío como las llamadas de antes (contacto, etiquetas puestas y quitadas)
+process.env.R360_CONEXION_URL = 'https://app.revoluciondeldinero.com/api/crm/conexiones/prueba';
+process.env.R360_CONEXION_CLAVE = 'rk_fake';
+global.fetch = async (url, o) => {
+  const b = JSON.parse(o.body); const id = 'c_' + b.email;
+  enviados.push({ url, clave: o.headers.Authorization, ...b });
+  if (estado360 !== 200) return { ok: false, status: estado360, text: async () => 'error' };
+  calls.push(['upsert', b.email, b.name, b.phone, JSON.stringify(b.fields)]);
+  for (const t of b.removeTags) calls.push(['tag-', id, t]);
+  for (const t of b.tags) calls.push(['tag+', id, t]);
+  return { ok: true, status: 200 };
+};
 // stripe falso
 let currentEvent; const subUpdates = []; let priceReturned; const sessionsCreated = [];
 const stripePath = require.resolve('stripe', { paths: [root] });
@@ -39,7 +43,7 @@ const checkout = require(path.join(root, 'api/create-programa-checkout.js'));
 const { Readable } = require('stream');
 function res() { const r = { code: 0, body: null, setHeader() {}, status(c) { r.code = c; return r; }, json(b) { r.body = b; return r; } }; return r; }
 async function hook(session) {
-  calls.length = 0; subUpdates.length = 0;
+  calls.length = 0; enviados.length = 0; subUpdates.length = 0;
   currentEvent = { type: 'checkout.session.completed', data: { object: session } };
   const req = Readable.from([Buffer.from('{}')]); req.method = 'POST'; req.headers = { 'stripe-signature': 'x' };
   const r = res(); await webhook(req, r); return r;
@@ -62,7 +66,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   await hook({ id: 'cs_2', mode: 'subscription', subscription: 'sub_2', payment_status: 'paid',
     customer_details: { email: 'qr@x.com', name: 'Carla Ruiz', phone: '+61400111222' },
     metadata: { oferta: 'ruta-del-revolucionario', origen: 'bootcamp-28-nov', plan: 'cuotas', tier: 'individual' } });
-  ok(calls.some(c => c[0] === 'upsert' && c[1] === 'qr@x.com' && c[2] === 'Carla' && c[3] === '+61400111222'), 'QR ruta: contacto creado con nombre y tel del checkout');
+  ok(calls.some(c => c[0] === 'upsert' && c[1] === 'qr@x.com' && c[2] === 'Carla Ruiz' && c[3] === '+61400111222'), 'QR ruta: contacto creado con nombre y tel del checkout');
   ok(calls.some(c => c[0] === 'tag+' && c[2] === 'ruta-revolucionario') && calls.some(c => c[2] === 'acceso-comunidad'), 'QR ruta: tags de pago');
   ok(subUpdates.length === 1 && subUpdates[0][1].cancel_at && subUpdates[0][1].metadata?.oferta === 'ruta-del-revolucionario', 'QR ruta: cuotas se apagan y la suscripción recibe metadata');
 
@@ -70,11 +74,28 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   await hook({ id: 'cs_3', mode: 'payment', payment_status: 'paid', customer_details: { email: 'b@x.com', name: 'Beto' }, metadata: { oferta: 'revolucion-base', plan: 'unico', tier: 'individual' } });
   ok(calls.some(c => c[2] === 'revolucion-base') && subUpdates.length === 0, 'QR base pago único: tags y ninguna suscripción tocada');
 
-  // 4. Lo viejo sigue igual
-  await hook({ id: 'cs_4', mode: 'subscription', subscription: 'sub_4', payment_status: 'paid', customer_details: { email: 'v@x.com' }, metadata: { oferta: 'circulo-presencial', nombre: 'Vieja Compra', tel: '0412345678' } });
-  ok(calls.some(c => c[2] === 'acceso-comunidad') && !calls.some(c => c[2] === 'circulo-privado') && subUpdates.length === 1, 'circulo-presencial (en curso): mismo camino de antes');
+  // 4. Bootcamp y fallos de 360
   await hook({ id: 'cs_5', mode: 'payment', payment_status: 'paid', customer_details: { email: 'bc@x.com' }, metadata: { oferta: 'bootcamp', nombre: 'Boot Camp', tel: '0412345678' } });
   ok(calls.some(c => c[2] === 'bootcamp-may-2027') && !calls.some(c => c[2] === 'acceso-comunidad'), 'bootcamp: solo bootcamp-may-2027');
+
+  const compraRuta = { id: 'cs_6', mode: 'subscription', subscription: 'sub_6', payment_status: 'paid', customer_details: { email: 'r@x.com', name: 'Rita' }, metadata: { oferta: 'ruta-del-revolucionario' } };
+  estado360 = 503; let w = await hook(compraRuta);
+  ok(w.code === 500 && subUpdates.length === 1, '360 caído → 500 (Stripe reintenta) y las cuotas igual se programan');
+  estado360 = 400; w = await hook(compraRuta);
+  ok(w.code === 200, '360 rechaza el correo → no se reintenta');
+  estado360 = 200; w = await hook({ id: 'cs_7', mode: 'subscription', subscription: 'sub_7', payment_status: 'paid', customer_details: { email: 'app@x.com' }, metadata: {} });
+  ok(w.code === 200 && enviados.length === 0 && subUpdates.length === 0, 'sesión sin oferta (p. ej. la app) → se ignora');
+  const buena = process.env.R360_CONEXION_URL;
+  process.env.R360_CONEXION_URL = 'https://otro-sitio.com/api/crm/conexiones/x'; w = await hook(compraRuta);
+  ok(w.code === 500 && enviados.length === 0, 'dirección que no es de la app → la clave no sale');
+  process.env.R360_CONEXION_URL = buena;
+
+  // Formularios: casilla de correos
+  const lead = async (archivo, extra) => { enviados.length = 0; const x = res(); await require(path.join(root, archivo))({ method: 'POST', socket: {}, headers: { origin: 'https://www.revoluciondeldinero.com', 'x-forwarded-for': '203.0.113.7, 10.0.0.1' }, body: { nombre: 'Ana Pérez', email: 'ana@gmail.com', tel: '0412345678', startedAt: Date.now() - 10000, ...extra } }, x); return x; };
+  await lead('api/programa-lead.js', { programa: 'ruta', aceptaCorreos: true });
+  ok(enviados[0].consent.email === true && enviados[0].evidence.ip === '203.0.113.7' && enviados[0].tags.join() === 'ruta-revolucionario-no-pago', 'formulario Ruta: no-pago, permiso y constancia');
+  await lead('api/bootcamp-lead.js', { aceptaCorreos: false });
+  ok(!enviados[0].consent && enviados[0].tags.join() === 'bootcamp-may-2027', 'formulario Bootcamp sin casilla: sin permiso de marketing');
 
   // 5. Checkout: precio correcto, precio equivocado, variable faltante
   const body = { programa: 'base', nombre: 'Ana Pérez', email: 'ana@gmail.com', tel: '0412345678', tier: 'individual', plan: 'unico', startedAt: Date.now() - 10000 };

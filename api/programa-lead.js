@@ -1,5 +1,6 @@
 const { registerProgramaLead } = require('./_lib/programaRegistration');
 const { programaPorId } = require('./_lib/programas');
+const { consentimientoDe } = require('./_lib/crm360');
 const {
   isTrustedOrigin,
   isSubmittedTooFast,
@@ -8,7 +9,7 @@ const {
   isPlausibleName,
 } = require('./_lib/antiSpam');
 
-// Guarda en systeme.io el contacto de quien llena el formulario de /ruta, /base o
+// Guarda en Revolución 360 el contacto de quien llena el formulario de /ruta, /base o
 // /circulo, ANTES de que se abra el checkout de Stripe, con el tag `<programa>-no-pago`.
 // Un abandono de checkout sin el correo capturado es la venta más cara que puede perder
 // el negocio.
@@ -33,7 +34,7 @@ module.exports = async (req, res) => {
     return res.status(403).json({ error: 'Solicitud no permitida.' });
   }
 
-  const { programa: programaId, nombre, email, tel, amigoNombre, amigoTel, amigoEmail, empresa, startedAt } = req.body || {};
+  const { programa: programaId, nombre, email, tel, amigoNombre, amigoTel, amigoEmail, aceptaCorreos, empresa, startedAt } = req.body || {};
 
   const programa = programaPorId(programaId);
   if (!programa) {
@@ -73,9 +74,10 @@ module.exports = async (req, res) => {
       amigoTel: amigoTel?.trim() || '',
       // Un correo de acompañante mal escrito no puede tumbar el registro de quien compra.
       amigoEmail: isPlausibleEmail(cleanAmigoEmail) ? cleanAmigoEmail : '',
+      consentimiento: consentimientoDe(req, aceptaCorreos),
     });
   } catch (err) {
-    console.error(`programa-lead: fallo el registro en systeme.io (${programa.id}) para`, cleanEmail, err);
+    console.error(`programa-lead: fallo el registro en 360 (${programa.id}) para`, cleanEmail, err.message);
   }
 
   return res.status(200).json({ ok: true });

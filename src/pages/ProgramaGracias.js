@@ -4,7 +4,7 @@
  * success_url de la Stripe Checkout Session de los tres programas de un año. Recibe
  * `programaId` desde src/App.js y lee `nombre`, `tier` y `plan` de la URL.
  *
- * Esta página NO manda el acceso a Skool. Lo manda systeme.io por correo cuando
+ * Esta página NO manda el acceso a Skool. Lo manda Revolución 360 por correo cuando
  * api/stripe-webhook.js le pone `acceso-comunidad` al contacto, que solo pasa con el pago
  * confirmado.
  *

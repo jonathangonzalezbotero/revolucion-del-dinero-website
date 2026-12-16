@@ -59,45 +59,6 @@ const HOME_JSON_LD = [
 
 const NOT_FOUND_TITLE = 'Página no encontrada | Revolución del Dinero';
 
-const EVENTO_TITLE = 'Taller de Finanzas Personales en Gold Coast · $10 AUD | Revolución del Dinero';
-const EVENTO_DESCRIPTION = 'Taller presencial de finanzas personales en español, en el Robina Events Centre, Gold Coast, Australia. Sábado 12 de septiembre de 2026, de 3:00 a 6:30 pm. Entrada $10 AUD e incluye a tu pareja o acompañante. Lo recaudado en entradas se dona a las familias afectadas por el terremoto en Colombia.';
-
-const EVENTO_JSON_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'Event',
-  name: 'Taller de Finanzas Personales — Revolución del Dinero',
-  description: EVENTO_DESCRIPTION,
-  startDate: '2026-09-12T15:00:00+10:00',
-  endDate: '2026-09-12T18:30:00+10:00',
-  doorTime: '2026-09-12T14:30:00+10:00',
-  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  eventStatus: 'https://schema.org/EventScheduled',
-  location: {
-    '@type': 'Place',
-    name: 'Robina Events Centre',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Robina',
-      addressRegion: 'QLD',
-      addressCountry: 'AU',
-    },
-  },
-  image: [DEFAULT_OG_IMAGE],
-  organizer: {
-    '@type': 'Person',
-    name: 'Jonathan González Botero',
-    url: SITE_URL,
-  },
-  offers: {
-    '@type': 'Offer',
-    price: '10',
-    priceCurrency: 'AUD',
-    availability: 'https://schema.org/InStock',
-    url: `${SITE_URL}/evento`,
-    validFrom: '2026-01-01',
-  },
-};
-
 const BOOTCAMP_TITLE = 'Bootcamp Financiero en Gold Coast · Sábado 1 de mayo de 2027 | Revolución del Dinero';
 const BOOTCAMP_DESCRIPTION = 'Un día presencial en español para ordenar tu plata, con tus números, tus deudas, tus hábitos y tu proyección del año. Sábado 1 de mayo de 2027, de 10:00 a 20:00, en Gold Coast, Australia. $250 AUD por persona o $400 AUD para dos, con el curso completo «Proyección anual financiera» incluido.';
 
@@ -160,58 +121,6 @@ const BOOTCAMP_GRACIAS_DESCRIPTION = 'Confirmación de compra del Bootcamp Finan
 // financieros. Se declara una sola vez acá para que no pueda divergir entre páginas, y se
 // pinta legible (ver .cir-disclaimer), no gris sobre gris.
 const DISCLAIMER_AFSL = 'Revolución del Dinero ofrece educación financiera general. No damos asesoría sobre productos financieros específicos. Para decisiones sobre inversiones, seguros, superannuation, préstamos o impuestos, consulta a un profesional licenciado en Australia.';
-
-// CIRCULO_* describe la página anterior de /circulo (el "Círculo Presencial" de $1.000,
-// que hoy es Revolución Base). Solo lo usan src/pages/Circulo.js y CirculoGracias.js, que
-// se conservan como referencia y ya no tienen ruta. /circulo es ahora el Círculo Privado:
-// ver PROGRAMAS_SEO más abajo.
-const CIRCULO_TITLE = 'Círculo Presencial — Un año de acompañamiento financiero en español, en Australia | Revolución del Dinero';
-const CIRCULO_DESCRIPTION = 'Un año con Jonathan González y un grupo pequeño de latinos en Australia para ordenar tu plata: grupo privado de WhatsApp, sesiones mensuales en grupo, 4 sesiones uno a uno, el Bootcamp Financiero de noviembre y el evento «Libera tu potencial» de marzo, presenciales e incluidos. $1.000 AUD o 6 cuotas de $180. Todo en español.';
-
-// Se declara como Service y no como Event: es un programa de un año, no una fecha. Sin
-// conteo de contenido y sin lenguaje de asesoría sobre productos financieros — ver la
-// cabecera de src/pages/Circulo.js.
-const CIRCULO_JSON_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Círculo Presencial — Revolución del Dinero',
-  description: CIRCULO_DESCRIPTION,
-  serviceType: 'Programa de educación financiera y acompañamiento en grupo',
-  inLanguage: 'es',
-  areaServed: {
-    '@type': 'Place',
-    name: 'Gold Coast, Queensland, Australia',
-  },
-  provider: {
-    '@type': 'Person',
-    name: 'Jonathan González Botero',
-    url: SITE_URL,
-  },
-  image: [DEFAULT_OG_IMAGE],
-  offers: [
-    {
-      '@type': 'Offer',
-      name: 'Círculo Presencial — Individual',
-      price: '1000',
-      priceCurrency: 'AUD',
-      availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/circulo`,
-    },
-    {
-      '@type': 'Offer',
-      name: 'Círculo Presencial — Para dos personas',
-      price: '1500',
-      priceCurrency: 'AUD',
-      availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/circulo`,
-    },
-  ],
-  termsOfService: `${SITE_URL}/terminos`,
-  disclaimer: DISCLAIMER_AFSL,
-};
-
-const CIRCULO_GRACIAS_TITLE = 'Ya estás en el Círculo Presencial | Revolución del Dinero';
-const CIRCULO_GRACIAS_DESCRIPTION = 'Confirmación de tu entrada al Círculo Presencial de Revolución del Dinero, con tu plan de pago, el enlace para agendar tu primera sesión uno a uno y la fecha del Bootcamp Financiero incluido.';
 
 // --- Los tres programas de un año (/ruta, /base, /circulo) -------------------------------
 //
@@ -409,19 +318,11 @@ module.exports = {
   HOME_TITLE,
   HOME_DESCRIPTION,
   HOME_JSON_LD,
-  EVENTO_TITLE,
-  EVENTO_DESCRIPTION,
-  EVENTO_JSON_LD,
   BOOTCAMP_TITLE,
   BOOTCAMP_DESCRIPTION,
   BOOTCAMP_JSON_LD,
   BOOTCAMP_GRACIAS_TITLE,
   BOOTCAMP_GRACIAS_DESCRIPTION,
-  CIRCULO_TITLE,
-  CIRCULO_DESCRIPTION,
-  CIRCULO_JSON_LD,
-  CIRCULO_GRACIAS_TITLE,
-  CIRCULO_GRACIAS_DESCRIPTION,
   PROGRAMAS_SEO,
   R360_TITLE,
   R360_DESCRIPTION,

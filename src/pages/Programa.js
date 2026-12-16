@@ -21,7 +21,7 @@
  * (.cir-*) y lo propio de la página en Programa.css (.pg-*).
  *
  * FLUJO DE COMPRA (el orden no es negociable)
- *   1. POST /api/programa-lead   → contacto en systeme.io con el tag `<programa>-no-pago`.
+ *   1. POST /api/programa-lead   → contacto en Revolución 360 con el tag `<programa>-no-pago`.
  *                                  Fire-and-forget con `keepalive`: si el CRM falla, el
  *                                  checkout se abre igual.
  *   2. Píxel de Meta             → `Lead`.
@@ -57,7 +57,7 @@ import { PROGRAMAS, ESCALERA, NUMERO_CUOTAS, RECARGO_CUOTAS_PCT } from '../confi
 const INDIVIDUAL = 'individual';
 const PAREJA = 'pareja';
 
-// Un contacto en systeme.io antes del pago, siempre. Sin `await`: la escritura en el CRM
+// Un contacto en Revolución 360 antes del pago, siempre. Sin `await`: la escritura en el CRM
 // no puede retrasar la redirección a Stripe, y una caída del CRM no puede impedirle a
 // nadie pagar.
 function enviarContactoAlCrm(payload) {
@@ -90,6 +90,7 @@ function Programa({ programaId, soloPago = false }) {
   const amigoTelRef = useRef(null);
   const amigoEmailRef = useRef(null);
   const empresaRef = useRef(null);
+  const aceptaRef = useRef(null);
   const compraRef = useRef(null);
   const abiertoEnRef = useRef(Date.now());
   const leadEnviadoRef = useRef(false);
@@ -165,6 +166,7 @@ function Programa({ programaId, soloPago = false }) {
     // 1. El contacto se guarda ANTES del pago. Siempre.
     enviarContactoAlCrm({
       programa: programa.id, nombre, email, tel, amigoNombre, amigoTel, amigoEmail, empresa, startedAt,
+      aceptaCorreos: aceptaRef.current?.checked === true,
     });
 
     // 2. Píxel: Lead.
@@ -339,6 +341,11 @@ function Programa({ programaId, soloPago = false }) {
                     </div>
                   </>
                 )}
+
+                <label className="acepta-correos">
+                  <input type="checkbox" name="aceptaCorreos" defaultChecked ref={aceptaRef} />
+                  <span>Quiero recibir correos de Revolución del Dinero</span>
+                </label>
 
                 <button type="submit" className="btn btn-yellow btn-block btn-lg" disabled={cargando || faltaConfiguracion}>
                   {cargando ? 'Abriendo el pago…' : programa.cta}

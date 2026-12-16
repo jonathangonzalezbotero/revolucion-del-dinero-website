@@ -59,7 +59,7 @@ Si una variable apunta a un precio equivocado, `api/create-programa-checkout.js`
 ```
 Elige individual o para dos, pago único o 6 cuotas, y llena el formulario
    ↓
-1. POST /api/programa-lead → contacto en systeme.io con `<programa>-no-pago`
+1. POST /api/programa-lead → contacto en Revolución 360 con `<programa>-no-pago`
    (fire-and-forget; si el CRM falla, el checkout se abre igual)
 2. Píxel → Lead
 3. POST /api/create-programa-checkout → Stripe Checkout Session
@@ -103,7 +103,7 @@ segunda persona (hay que mandarle el acceso a mano) y no pasa por la página de 
 🔴 Esto solo funciona con el código desplegado. Con la versión anterior del webhook, una
 venta en cuotas por QR **no se apaga sola** y el comprador no llega al CRM.
 
-## Tags de systeme.io
+## Tags de Revolución 360
 
 | Momento | Ruta | Base | Privado |
 |---|---|---|---|
@@ -123,7 +123,7 @@ el acceso a Skool) se pone **solo con el pago confirmado**, nunca al llenar el f
 | `src/pages/Programa.js` / `.css` | La página de venta, una sola para los tres. |
 | `src/pages/ProgramaGracias.js` | `<ruta>/gracias`. |
 | `api/_lib/programas.js` | Price IDs, importes y tags. Fuente única del servidor. |
-| `api/_lib/programaRegistration.js` | systeme.io: lead y compra confirmada. |
+| `api/_lib/programaRegistration.js` | Revolución 360: lead y compra confirmada. |
 | `api/programa-lead.js` | Guarda el contacto antes del pago. |
 | `api/create-programa-checkout.js` | Crea la Stripe Checkout Session. |
 
@@ -152,7 +152,7 @@ Ruta (360 cobra en USD y la Ruta en AUD; Stripe Checkout no mezcla monedas).
 ## Cómo probar
 
 - Sin tocar nada real: `node scripts/test-programas.js` simula el webhook y el checkout
-  con Stripe y systeme.io falsos (18 casos: página, QR, cuotas, precio equivocado…).
+  con Stripe y Revolución 360 falsos (18 casos: página, QR, cuotas, precio equivocado…).
 - De punta a punta: en producción, comprar la Ruta individual en cuotas ($126), comprobar
-  en systeme.io los tags y en Stripe que la suscripción tiene fecha de cancelación a seis
+  en Revolución 360 los tags y en Stripe que la suscripción tiene fecha de cancelación a seis
   meses, y reembolsar.

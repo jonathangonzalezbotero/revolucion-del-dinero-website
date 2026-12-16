@@ -39,7 +39,7 @@ No conectar el banco es un hecho de hoy (se dice en la página), pero no es lo q
 
 - Los visitantes llegan desde el teléfono en su mayoría (redes, anuncios, QR en la sala del Bootcamp).
 - Idioma por el navegador, nunca por el país; país por IP. `/360` y `/en/360` están unidas con hreflang.
-- La compra de programas pasa por Stripe Checkout y guarda el contacto en systeme.io antes del pago; la comunidad vive en Skool. La compra de 360 ocurre dentro de la app (`/activar`).
+- La compra de programas pasa por Stripe Checkout y guarda el contacto en Revolución 360 antes del pago; la comunidad vive en Skool. La compra de 360 ocurre dentro de la app (`/activar`).
 - Píxel de Meta en el embudo (Lead, InitiateCheckout, Purchase).
 
 ## Capabilities and Constraints
