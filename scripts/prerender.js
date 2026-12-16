@@ -1,15 +1,14 @@
-// Runs after `react-scripts build` (as the npm "postbuild" hook). This is a plain
-// CRA/client-rendered app: react-helmet-async only sets <title>/og:*/twitter:*/
-// canonical/JSON-LD once JS runs in the browser, which social/link-preview
-// crawlers (WhatsApp, Facebook, Twitter) never execute. So those crawlers only
-// ever see build/index.html as shipped by webpack — the same file for every
-// route — and it has no per-page meta tags at all.
+// Corre después de `react-scripts build` (hook "postbuild" de npm). Escribe un HTML completo por
+// página pública: el <head> (título, descripción, canonical, OG, JSON-LD) sale de src/seoData.js
+// y el <body> es la página misma, pintada con scripts/ssr.js. Así la leen igual las personas,
+// Google, las vistas previas de WhatsApp y los robots de IA, que no ejecutan JavaScript.
 //
-// This script writes a real static HTML file per route (build/index.html,
-// build/evento/index.html, ...) with the correct <head> baked in, using
-// src/seoData.js as the single source of truth. vercel.json routes each path to
-// its matching file. Every injected tag is marked data-prerendered so Seo.js can
-// strip it once Helmet takes over client-side, avoiding duplicates.
+// Además escribe:
+//   build/app.html     cáscara vacía y noindex para las rutas privadas (gracias, pagar, check-in)
+//   build/404.html     Vercel la sirve con estado 404 en cualquier dirección que no exista
+//   build/sitemap.xml  las rutas indexables
+//
+// Cada etiqueta inyectada lleva data-prerendered para que Seo.js la quite cuando Helmet toma el control.
 
 const fs = require('fs');
 const path = require('path');
@@ -37,7 +36,7 @@ function buildHead(route) {
   const url = `${seoData.SITE_URL}${route.path}`;
   const title = escapeHtmlAttr(route.title);
   const description = escapeHtmlAttr(route.description);
-  const jsonLdList = Array.isArray(route.jsonLd) ? route.jsonLd : [route.jsonLd];
+  const jsonLdList = [].concat(route.jsonLd || []);
   const jsonLdTags = jsonLdList
     .map((schema) => `<script type="application/ld+json" data-prerendered="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`)
     .join('');
@@ -63,17 +62,48 @@ function buildHead(route) {
   ].join('');
 }
 
-let count = 0;
-for (const route of seoData.ROUTES) {
-  let html = template.replace(/<meta name="description"[^>]*>/, '');
-  html = html.replace(/<title>[^<]*<\/title>/, buildHead(route));
-  if (route.htmlLang) html = html.replace(/<html lang="[^"]*"/, `<html lang="${route.htmlLang}"`);
+const ROOT = '<div id="root"></div>';
+if (!template.includes(ROOT)) throw new Error('prerender: no encontré el contenedor #root en build/index.html');
 
-  const outPath = path.join(buildDir, route.outputFile);
+const pintar = require('./ssr');
+const base = template.replace(/<meta name="description"[^>]*>/, '');
+
+// Los reemplazos van con función: el texto trae "$250", que String.replace leería como un patrón.
+function escribir(archivo, head, body, lang) {
+  let html = base.replace(/<title>[^<]*<\/title>/, () => head);
+  if (lang) html = html.replace(/<html lang="[^"]*"/, () => `<html lang="${lang}"`);
+  if (body) html = html.replace(ROOT, () => `<div id="root">${body}</div>`);
+  const outPath = path.join(buildDir, archivo);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, html);
-  console.log(`prerender: ${route.path} -> build/${route.outputFile}`);
-  count += 1;
 }
 
-console.log(`prerender: done (${count} route${count === 1 ? '' : 's'}).`);
+for (const route of seoData.ROUTES) {
+  const body = pintar(route.path);
+  if (!body.includes('<h1')) throw new Error(`prerender: ${route.path} salió sin <h1>`);
+  escribir(route.outputFile, buildHead(route), body, route.htmlLang);
+  console.log(`prerender: ${route.path} -> build/${route.outputFile}`);
+}
+
+const NOINDEX = '<meta name="robots" content="noindex, nofollow" data-prerendered="true" />';
+// Con OG de la marca: /ruta/pagar y /base/pagar se comparten por WhatsApp como enlaces de referido.
+const og = (prop, valor) => `<meta property="og:${prop}" content="${escapeHtmlAttr(valor)}" data-prerendered="true" />`;
+escribir('app.html', [
+  '<title>Revolución del Dinero</title>',
+  NOINDEX,
+  og('type', 'website'),
+  og('site_name', 'Revolución del Dinero'),
+  og('title', 'Revolución del Dinero'),
+  og('description', 'Educación financiera en español'),
+  og('image', seoData.DEFAULT_OG_IMAGE),
+].join(''));
+escribir('404.html', `<title>${seoData.NOT_FOUND_TITLE}</title>${NOINDEX}`, pintar('/404'));
+
+const urls = seoData.ROUTES.filter((r) => !r.noindex && !r.fueraDelMapa)
+  .map((r) => `  <url><loc>${seoData.SITE_URL}${r.path}</loc></url>`);
+fs.writeFileSync(
+  path.join(buildDir, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+);
+
+console.log(`prerender: listo (${seoData.ROUTES.length} páginas, ${urls.length} en el sitemap).`);

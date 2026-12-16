@@ -29,17 +29,9 @@
       src="https://www.facebook.com/tr?id=739694059200821&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
-    <!--
-      This is the pre-JS fallback (search engines/social crawlers that don't run
-      JavaScript, or the instant before React mounts). Every route sets its own
-      title/description/canonical/OG/Twitter/JSON-LD via the <Seo> component
-      (src/components/Seo.js, powered by react-helmet-async) — don't add
-      og:*/twitter:*/canonical tags here too, or they'll duplicate once Helmet mounts.
-    -->
-    <meta
-      name="description"
-      content="Aprende a reprogramar tu mente, administrar tu dinero e invertir con confianza. Comunidad de educación financiera 100% en español para latinos en Australia y el mundo, liderada por Jonathan González."
-    />
+    <!-- Título, descripción, canonical, OG y JSON-LD los pone scripts/prerender.js por página, y luego
+         <Seo> (src/components/Seo.js). No agregarlos acá: quedarían duplicados. -->
+    <meta name="description" content="Educación financiera en español." />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,10 +40,10 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap"
       rel="stylesheet"
     />
-    <title>Revolución del Dinero — Educación Financiera en Español para Latinos | Jonathan González</title>
+    <title>Revolución del Dinero</title>
   </head>
   <body>
-    <noscript>Necesitas activar JavaScript para ver esta página.</noscript>
+    <noscript>Activa JavaScript para comprar o usar los formularios.</noscript>
     <div id="root"></div>
   </body>
 </html>

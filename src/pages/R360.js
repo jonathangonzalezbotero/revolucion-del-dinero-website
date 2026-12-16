@@ -302,6 +302,7 @@ function R360({ lang = 'es' }) {
         path={t.path}
         image={R360_SEO[lang].image}
         locale={R360_SEO[lang].ogLocale}
+        jsonLd={R360_SEO[lang].jsonLd}
         alternates={[{ lang: 'es', path: COPY.es.path }, { lang: 'en', path: COPY.en.path }, { lang: 'x-default', path: COPY.es.path }]}
       />
       <Helmet>

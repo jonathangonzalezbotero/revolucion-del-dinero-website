@@ -1,16 +1,43 @@
 {
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
   "headers": [
     {
       "source": "/base(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/ruta/pagar(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/circulo(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -30,7 +57,10 @@
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },
-    { "source": "/r/:codigo/:destino", "destination": "/api/ref?codigo=:codigo&destino=:destino" },
+    {
+      "source": "/r/:codigo/:destino",
+      "destination": "/api/ref?codigo=:codigo&destino=:destino"
+    },
     {
       "source": "/r/:codigo",
       "destination": "/api/ref?codigo=:codigo"
@@ -84,8 +114,68 @@
       "destination": "/circulo/index.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/terminos",
+      "destination": "/terminos/index.html"
+    },
+    {
+      "source": "/terminos/",
+      "destination": "/terminos/index.html"
+    },
+    {
+      "source": "/bootcamp/gracias",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/bootcamp/gracias/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/ruta/pagar",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/ruta/pagar/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/ruta/gracias",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/ruta/gracias/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/base/pagar",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/base/pagar/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/base/gracias",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/base/gracias/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/circulo/gracias",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/circulo/gracias/",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/checkin",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/checkin/",
+      "destination": "/app.html"
     }
   ]
 }

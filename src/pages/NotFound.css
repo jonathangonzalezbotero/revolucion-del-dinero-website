@@ -1,0 +1,6 @@
+/* Página 404. Todo lo demás sale de shared.css. */
+.page-404 { --maxw: 1080px; }
+.page-404 .nf-head { padding-top: 64px; padding-bottom: 96px; }
+.page-404 .nf-head h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin-bottom: 20px; }
+.page-404 .nf-lead { font-size: 1.15rem; color: var(--tinta-suave); }
+.page-404 .nf-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }

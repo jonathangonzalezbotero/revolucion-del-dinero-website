@@ -6,8 +6,43 @@ const SITE_URL = 'https://www.revoluciondeldinero.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/comunidad-og.jpg`;
 const SKOOL_URL = 'https://www.skool.com/revolucion-del-dinero-7029';
 
-const HOME_TITLE = 'Revolución del Dinero — Educación Financiera en Español para Latinos | Jonathan González';
-const HOME_DESCRIPTION = 'Aprende a reprogramar tu mente, administrar tu dinero e invertir con confianza. Comunidad de educación financiera 100% en español para latinos en Australia y el mundo, liderada por Jonathan González.';
+const INSTAGRAM_URL = 'https://www.instagram.com/jonathangonzalezbotero/';
+
+const HOME_TITLE = 'Revolución del Dinero: educación financiera en español y la app Revolución 360';
+const HOME_DESCRIPTION = 'Educación financiera en español con Jonathan González: Revolución 360, la app para planear tu año financiero con cierres mensuales, y la Ruta del Revolucionario, desde cualquier país.';
+
+// Quién es quién para Google y la IA. Cada ficha tiene un @id y las demás la citan, así se entiende
+// que 360 es de Revolución del Dinero y no otra app con un nombre parecido.
+const ORG_ID = `${SITE_URL}/#organizacion`;
+const PERSONA_ID = `${SITE_URL}/#jonathan`;
+
+const ORGANIZACION = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'Revolución del Dinero',
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo512.png`,
+  description: 'Educación financiera en español: la app Revolución 360, la Ruta del Revolucionario y eventos presenciales en Australia.',
+  founder: { '@id': PERSONA_ID },
+  sameAs: [SKOOL_URL],
+};
+
+// Solo lo que ya está publicado en el sitio. Un dato nuevo lo confirma Jonathan antes.
+const PERSONA = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': PERSONA_ID,
+  name: 'Jonathan González Botero',
+  alternateName: 'Jonathan González',
+  url: SITE_URL,
+  image: `${SITE_URL}/360/jonathan-evento.webp`,
+  jobTitle: 'Fundador de Revolución del Dinero',
+  description: 'Enseña finanzas personales en español. Ingeniero de software colombiano que vive en Australia.',
+  knowsAbout: ['Finanzas personales', 'Educación financiera', 'Presupuesto'],
+  worksFor: { '@id': ORG_ID },
+  sameAs: [INSTAGRAM_URL],
+};
 
 const HOME_JSON_LD = [
   {
@@ -16,18 +51,13 @@ const HOME_JSON_LD = [
     name: 'Revolución del Dinero',
     url: SITE_URL,
     inLanguage: 'es',
+    publisher: { '@id': ORG_ID },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Jonathan González Botero',
-    url: SITE_URL,
-    image: DEFAULT_OG_IMAGE,
-    jobTitle: 'Fundador, Revolución del Dinero',
-    description: 'Educador financiero para la comunidad latina en Australia y el mundo.',
-    sameAs: [SKOOL_URL],
-  },
+  ORGANIZACION,
+  PERSONA,
 ];
+
+const NOT_FOUND_TITLE = 'Página no encontrada | Revolución del Dinero';
 
 const EVENTO_TITLE = 'Taller de Finanzas Personales en Gold Coast · $10 AUD | Revolución del Dinero';
 const EVENTO_DESCRIPTION = 'Taller presencial de finanzas personales en español, en el Robina Events Centre, Gold Coast, Australia. Sábado 12 de septiembre de 2026, de 3:00 a 6:30 pm. Entrada $10 AUD e incluye a tu pareja o acompañante. Lo recaudado en entradas se dona a las familias afectadas por el terremoto en Colombia.';
@@ -187,8 +217,7 @@ const CIRCULO_GRACIAS_DESCRIPTION = 'Confirmación de tu entrada al Círculo Pre
 //
 // Qué incluye cada uno sale de src/config/programas.js; acá va solo lo que leen Google,
 // WhatsApp y Meta. Se declaran como Service: son programas de un año, no una fecha. El
-// mismo texto está copiado en middleware.js, que corre en otro runtime y no puede
-// importar este archivo.
+// mismo texto sale en el HTML de cada página (scripts/prerender.js).
 function programaJsonLd({ nombre, path, description, individual, pareja }) {
   return {
     '@context': 'https://schema.org',
@@ -263,16 +292,42 @@ const R360_ALTERNATES = [
   { lang: 'en', path: '/en/360' },
   { lang: 'x-default', path: '/360' },
 ];
+// Sin calificaciones ni número de usuarios: todavía no hay datos reales que declarar.
+function r360JsonLd({ path, description, inLanguage }) {
+  const oferta = (name, price) => ({ '@type': 'Offer', name, price, priceCurrency: 'USD', url: `${SITE_URL}${path}` });
+  const en = inLanguage === 'en';
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/360#app`,
+      name: 'Revolución 360',
+      alternateName: en ? 'Revolución 360 by Revolución del Dinero' : 'Revolución 360 de Revolución del Dinero',
+      url: `${SITE_URL}${path}`,
+      image: `${SITE_URL}/360/og-360-${inLanguage}.jpg`,
+      screenshot: `${SITE_URL}/360/${en ? 'en/' : ''}m-inicio.webp`,
+      description,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Web',
+      inLanguage: ['es', 'en'],
+      offers: en
+        ? [oferta('First month', '1'), oferta('Monthly', '8'), oferta('Yearly', '80')]
+        : [oferta('Primer mes', '1'), oferta('Mensual', '8'), oferta('Anual', '80')],
+      publisher: { '@id': ORG_ID },
+    },
+    ORGANIZACION,
+  ];
+}
 const R360_SEO = {
-  es: { title: R360_TITLE, description: R360_DESCRIPTION, ogLocale: 'es_AU', image: R360_OG_IMAGE },
-  en: { title: R360_EN_TITLE, description: R360_EN_DESCRIPTION, ogLocale: 'en_US', image: R360_OG_IMAGE_EN },
+  es: { title: R360_TITLE, description: R360_DESCRIPTION, ogLocale: 'es_AU', image: R360_OG_IMAGE, jsonLd: r360JsonLd({ path: '/360', description: R360_DESCRIPTION, inLanguage: 'es' }) },
+  en: { title: R360_EN_TITLE, description: R360_EN_DESCRIPTION, ogLocale: 'en_US', image: R360_OG_IMAGE_EN, jsonLd: r360JsonLd({ path: '/en/360', description: R360_EN_DESCRIPTION, inLanguage: 'en' }) },
 };
 
 const TERMINOS_TITLE = 'Términos y política de reembolso | Revolución del Dinero';
 const TERMINOS_DESCRIPTION = 'Términos de compra y política de reembolso de los programas y eventos presenciales de Revolución del Dinero, en lenguaje llano.';
 
-// Add an entry here (+ a matching rewrite in vercel.json) whenever a new route
-// needs its own prerendered <head> tags for social/search crawlers.
+// Cada página pública: scripts/prerender.js escribe su HTML completo y, si no es noindex ni
+// fueraDelMapa, la pone en el sitemap. Necesita también su rewrite en vercel.json.
 const ROUTES = [
   {
     path: '/',
@@ -284,6 +339,7 @@ const ROUTES = [
   },
   {
     path: '/bootcamp',
+    fueraDelMapa: true, // el Bootcamp del 28 de noviembre de 2026 ya pasó
     outputFile: 'bootcamp/index.html',
     title: BOOTCAMP_TITLE,
     description: BOOTCAMP_DESCRIPTION,
@@ -296,7 +352,7 @@ const ROUTES = [
     title: R360_TITLE,
     description: R360_DESCRIPTION,
     image: R360_OG_IMAGE,
-    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: R360_TITLE, description: R360_DESCRIPTION, url: `${SITE_URL}/360`, inLanguage: 'es' },
+    jsonLd: R360_SEO.es.jsonLd,
     alternates: R360_ALTERNATES,
   },
   {
@@ -307,7 +363,7 @@ const ROUTES = [
     image: R360_OG_IMAGE_EN,
     ogLocale: 'en_US',
     htmlLang: 'en',
-    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: R360_EN_TITLE, description: R360_EN_DESCRIPTION, url: `${SITE_URL}/en/360`, inLanguage: 'en' },
+    jsonLd: R360_SEO.en.jsonLd,
     alternates: R360_ALTERNATES,
   },
   {
@@ -336,12 +392,21 @@ const ROUTES = [
     image: DEFAULT_OG_IMAGE,
     jsonLd: PROGRAMAS_SEO.privado.jsonLd,
   },
+  {
+    path: '/terminos',
+    outputFile: 'terminos/index.html',
+    title: TERMINOS_TITLE,
+    description: TERMINOS_DESCRIPTION,
+    image: DEFAULT_OG_IMAGE,
+  },
 ];
 
 module.exports = {
   SITE_URL,
   DEFAULT_OG_IMAGE,
   SKOOL_URL,
+  INSTAGRAM_URL,
+  NOT_FOUND_TITLE,
   HOME_TITLE,
   HOME_DESCRIPTION,
   HOME_JSON_LD,
