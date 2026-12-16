@@ -364,12 +364,13 @@ function Terminos() {
             que no se haya prestado, sin que tengas que pedirlo.
           </p>
 
-          <h2>Las entradas de $10 a los eventos</h2>
+          <h2>Las entradas al taller</h2>
           <p>
-            Las entradas al evento del 12 de septiembre de 2026 <strong>no son
-            reembolsables</strong>, porque lo recaudado en entradas se dona íntegramente a
-            las familias afectadas por el terremoto del 10 de agosto de 2026 en Colombia. Si
-            no puedes ir, puedes mandar a alguien en tu lugar: escríbenos y lo cambiamos.
+            Las entradas al taller del 27 de febrero de 2027 <strong>no son
+            reembolsables</strong> si cambias de planes, pero puedes mandar a alguien en tu
+            lugar. Escríbenos y lo cambiamos. Si el taller se cancela, te devolvemos el
+            dinero. Nada de esto limita los derechos que te da la ley del consumidor en
+            Australia.
           </p>
 
           <h2>Pagos</h2>

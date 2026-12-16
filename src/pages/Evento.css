@@ -1,0 +1,43 @@
+/* /evento. El hero y la tarjeta de compra son los de Programa.css (.pg-*); acá solo lo propio. */
+.page-evento .pg-hero h1 { margin-top: 0; }
+.page-evento .pg-meta-row { grid-template-columns: repeat(2, auto); gap: 16px 40px; }
+.page-evento .pg-formcard h2 { font-size: 30px; line-height: 1.1; margin-bottom: 20px; }
+.ev-grupo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; margin-top: 40px; }
+.page-evento .ev-sec { padding: 104px 0; }
+.page-evento .ev-sec > .wrap > h2 { font-size: clamp(34px, 4.2vw, 52px); line-height: 1.06; margin-bottom: 40px; }
+
+.ev-tarde { display: grid; grid-template-columns: 6fr 5fr; gap: 72px; align-items: start; }
+.ev-tarde h2 { font-size: clamp(34px, 4.2vw, 52px); line-height: 1.06; margin-bottom: 28px; }
+.ev-tarde dl { margin: 0; border-top: 1px solid var(--linea); }
+.ev-tarde dl > div { padding: 20px 0; border-bottom: 1px solid var(--linea); }
+.ev-tarde dt { font-family: var(--display); font-size: 25px; line-height: 31px; font-weight: 500; margin-bottom: 4px; }
+.ev-tarde dd { margin: 0; font-size: 17px; line-height: 26px; color: var(--tinta-suave); }
+.ev-tarde img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+
+.ev-entradas { background: var(--superficie-suave); }
+.ev-tabla { border-top: 1px solid var(--tinta); }
+.ev-fila {
+  display: grid; grid-template-columns: 180px 130px 1fr 170px; gap: 32px; align-items: center;
+  padding: 28px 0; border-bottom: 1px solid var(--linea);
+}
+.ev-fila h3 { font-size: 32px; }
+.ev-fila b { font-family: var(--display); font-size: 32px; font-weight: 500; white-space: nowrap; }
+.ev-fila b small { font-family: var(--sans); font-size: 14px; color: var(--gris); }
+.ev-fila p { font-size: 17px; line-height: 26px; color: var(--tinta-suave); }
+
+.page-evento .vt-sec { background: none; padding: 104px 0; }
+.page-evento .vt-sec .sec-head { margin: 0 0 36px; text-align: left; max-width: none; }
+.page-evento .vt-sec .sec-head h2 { font-size: clamp(28px, 3.2vw, 40px); margin: 0; }
+.page-evento .ev-faq h2 { text-align: center; }
+.ev-cierre { border-top: 1px solid var(--linea); text-align: center; }
+.ev-listo { background: var(--amarillo-suave); border-bottom: 1px solid var(--linea); text-align: center; padding: 16px 24px; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .page-evento .ev-sec, .page-evento .vt-sec { padding: 72px 0; }
+  .ev-grupo { display: none; }
+  .ev-tarde { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ev-tarde img { aspect-ratio: 1; }
+  .ev-fila { grid-template-columns: 1fr auto; gap: 8px 20px; }
+  .ev-fila p, .ev-fila .btn { grid-column: 1 / -1; }
+  .ev-fila .btn { margin-top: 8px; }
+}

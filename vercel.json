@@ -40,18 +40,6 @@
       ]
     }
   ],
-  "redirects": [
-    {
-      "source": "/evento",
-      "destination": "/bootcamp",
-      "permanent": true
-    },
-    {
-      "source": "/evento/",
-      "destination": "/bootcamp",
-      "permanent": true
-    }
-  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
@@ -64,6 +52,14 @@
     {
       "source": "/r/:codigo",
       "destination": "/api/ref?codigo=:codigo"
+    },
+    {
+      "source": "/evento",
+      "destination": "/evento/index.html"
+    },
+    {
+      "source": "/evento/",
+      "destination": "/evento/index.html"
     },
     {
       "source": "/bootcamp",

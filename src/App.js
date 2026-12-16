@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
+import Evento from './pages/Evento';
 import Bootcamp from './pages/Bootcamp';
 import BootcampGracias from './pages/BootcampGracias';
 import Programa from './pages/Programa';
@@ -32,7 +33,7 @@ export function Rutas() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      {/* /evento (taller del 12 de septiembre de 2026) ya pasó: vercel.json la redirige a /bootcamp. */}
+      <Route path="/evento" element={<Evento />} />
       <Route path="/bootcamp" element={<Bootcamp />} />
       <Route path="/bootcamp/gracias" element={<BootcampGracias />} />
       {/* Los tres programas de un año, una sola página (src/config/programas.js). `key` fuerza un

@@ -78,6 +78,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   await hook({ id: 'cs_5', mode: 'payment', payment_status: 'paid', customer_details: { email: 'bc@x.com' }, metadata: { oferta: 'bootcamp', nombre: 'Boot Camp', tel: '0412345678' } });
   ok(calls.some(c => c[2] === 'bootcamp-may-2027') && !calls.some(c => c[2] === 'acceso-comunidad'), 'bootcamp: solo bootcamp-may-2027');
 
+  await hook({ id: 'cs_t', mode: 'payment', payment_status: 'paid', customer_details: { email: 't@x.com' }, metadata: { oferta: 'taller', nombre: 'Tere', tel: '0412345678', tier: 'vip', amigoNombre: 'Leo' } });
+  ok(enviados[0].tags.join() === 'taller-feb-2027,entrada-vip' && enviados[0].removeTags.join() === 'taller-feb-2027-no-pago' && enviados[0].fields.partners_name === 'Leo', 'taller VIP pagado: etiquetas y acompañante');
   const compraRuta = { id: 'cs_6', mode: 'subscription', subscription: 'sub_6', payment_status: 'paid', customer_details: { email: 'r@x.com', name: 'Rita' }, metadata: { oferta: 'ruta-del-revolucionario' } };
   estado360 = 503; let w = await hook(compraRuta);
   ok(w.code === 500 && subUpdates.length === 1, '360 caído → 500 (Stripe reintenta) y las cuotas igual se programan');
@@ -96,6 +98,21 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   ok(enviados[0].consent.email === true && enviados[0].evidence.ip === '203.0.113.7' && enviados[0].tags.join() === 'ruta-revolucionario-no-pago', 'formulario Ruta: no-pago, permiso y constancia');
   await lead('api/bootcamp-lead.js', { aceptaCorreos: false });
   ok(!enviados[0].consent && enviados[0].tags.join() === 'bootcamp-may-2027', 'formulario Bootcamp sin casilla: sin permiso de marketing');
+
+  await lead('api/evento-lead.js', { aceptaCorreos: true });
+  ok(enviados[0].tags.join() === 'taller-feb-2027-no-pago' && enviados[0].consent.email, 'formulario taller: no-pago y permiso');
+
+  // Checkout del taller
+  process.env.STRIPE_PRICE_GENERAL = 'price_gen';
+  const taller = require(path.join(root, 'api/create-evento-checkout.js'));
+  const pedir = async (precio, extra) => { priceReturned = precio; const x = res(); await taller({ method: 'POST', socket: {}, headers: { origin: 'https://www.revoluciondeldinero.com' }, body: { nombre: 'Ana Pérez', email: 'ana@gmail.com', tel: '0412345678', tier: 'general', startedAt: Date.now() - 10000, ...extra } }, x); return x; };
+  let k = await pedir({ active: true, currency: 'aud', unit_amount: 1050, type: 'one_time' });
+  ok(k.code === 200 && sessionsCreated[0].metadata.oferta === 'taller' && sessionsCreated[0].success_url.endsWith('/evento?pago=ok&entrada=general'), 'checkout taller: $10,50 → sesión creada');
+  k = await pedir({ active: true, currency: 'aud', unit_amount: 25500, type: 'one_time' });
+  ok(k.code === 500 && sessionsCreated.length === 1, 'checkout taller: precio que no coincide → NO cobra');
+  k = await pedir({}, { tier: 'vip' });
+  ok(k.code === 500 && sessionsCreated.length === 1, 'checkout taller VIP sin variable → NO cobra');
+  sessionsCreated.length = 0;
 
   // 5. Checkout: precio correcto, precio equivocado, variable faltante
   const body = { programa: 'base', nombre: 'Ana Pérez', email: 'ana@gmail.com', tel: '0412345678', tier: 'individual', plan: 'unico', startedAt: Date.now() - 10000 };

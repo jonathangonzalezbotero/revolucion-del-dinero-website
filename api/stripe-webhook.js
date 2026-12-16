@@ -1,5 +1,6 @@
 const Stripe = require('stripe');
 const { syncPaidBootcampSession } = require('./_lib/bootcampRegistration');
+const { syncPaidTallerSession } = require('./_lib/tallerRegistration');
 const { syncPaidProgramaSession } = require('./_lib/programaRegistration');
 const { programaPorOferta } = require('./_lib/programas');
 const { cancelAtTrasCuotas } = require('./_lib/planCuotas');
@@ -46,7 +47,7 @@ module.exports = async (req, res) => {
   const session = event.data.object;
 
   // Una cuenta de Stripe, varios productos: la sesión se enruta por `metadata.oferta`. La llevan las
-  // páginas (/bootcamp, /ruta, /base, /circulo) y los payment links de los QR. Una sesión sin oferta
+  // páginas (/bootcamp, /evento, /ruta, /base, /circulo) y los payment links de los QR. Una sesión sin oferta
   // conocida (p. ej. la suscripción de la app) no es de este sitio y se ignora.
   const oferta = session.metadata?.oferta;
   const programa = programaPorOferta(oferta);
@@ -57,6 +58,7 @@ module.exports = async (req, res) => {
   try {
     let result = null;
     if (oferta === 'bootcamp') result = await syncPaidBootcampSession(session);
+    else if (oferta === 'taller') result = await syncPaidTallerSession(session);
     else if (programa) result = await syncPaidProgramaSession(session, programa);
     if (result && !result.synced) console.error('stripe-webhook: sesión sin registrar en 360:', result.reason, session.id);
   } catch (err) {

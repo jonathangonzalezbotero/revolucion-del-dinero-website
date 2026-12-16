@@ -35,14 +35,6 @@
 .hm-tel { border: 9px solid var(--tinta); border-radius: 46px; overflow: hidden; background: var(--superficie); box-shadow: 0 40px 80px -30px rgba(20, 22, 18, .45); }
 .hm-tel img { width: 100%; height: auto; }
 
-/* ---------- Jonathan ---------- */
-.hm-jona-sec { background: var(--superficie-suave); }
-.hm-jona { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center; }
-.hm-jona img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 48% 50%; border-radius: 16px; }
-.hm-jona h2 { max-width: 17ch; margin-bottom: 24px; }
-.hm-jona p + p { margin-top: 18px; }
-.hm-jona a { color: var(--tinta); font-weight: 600; text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-
 /* ---------- eventos ---------- */
 .hm-evento { display: grid; grid-template-columns: 6fr 5fr; gap: 72px; align-items: center; }
 .hm-evento h2 { max-width: 13ch; margin-bottom: 20px; }
@@ -61,9 +53,8 @@
   .hm-hero-grid { grid-template-columns: 1fr; min-height: 0; }
   .hm-hero-text { padding: 56px 24px 48px; }
   .hm-hero-foto { aspect-ratio: 4 / 3; }
-  .hm-app, .hm-jona, .hm-evento { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .hm-app, .hm-evento { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .hm-tel { width: min(280px, 78vw); margin: 0 auto; border-radius: 42px; }
-  .hm-jona img { aspect-ratio: 1; }
   .page-home .vt-sec { padding-top: 0; }
 }
 @media (max-width: 480px) {

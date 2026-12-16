@@ -59,6 +59,32 @@ const HOME_JSON_LD = [
 
 const NOT_FOUND_TITLE = 'Página no encontrada | Revolución del Dinero';
 
+const EVENTO_TITLE = 'Taller de finanzas personales en Gold Coast, 27 de febrero | Revolución del Dinero';
+const EVENTO_DESCRIPTION = 'Una tarde en español con Jonathan González para sentarte con tus números y salir con tu plan de gastos del mes hecho. Sábado 27 de febrero de 2027, de 3:00 a 6:30 pm, en el Robina Events Centre. $10 AUD e incluye a alguien más';
+const EVENTO_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'Taller de finanzas personales',
+  description: EVENTO_DESCRIPTION,
+  startDate: '2027-02-27T15:00:00+10:00',
+  endDate: '2027-02-27T18:30:00+10:00',
+  doorTime: '2027-02-27T14:30:00+10:00',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  inLanguage: 'es',
+  location: {
+    '@type': 'Place',
+    name: 'Robina Events Centre',
+    address: { '@type': 'PostalAddress', addressLocality: 'Robina', addressRegion: 'QLD', addressCountry: 'AU' },
+  },
+  image: [DEFAULT_OG_IMAGE],
+  organizer: { '@id': ORG_ID, '@type': 'Organization', name: 'Revolución del Dinero', url: SITE_URL },
+  performer: { '@id': PERSONA_ID, '@type': 'Person', name: 'Jonathan González Botero' },
+  offers: [{ name: 'General', price: '10' }, { name: 'VIP', price: '20' }].map((x) => ({
+    '@type': 'Offer', name: x.name, price: x.price, priceCurrency: 'AUD', availability: 'https://schema.org/InStock', url: `${SITE_URL}/evento`,
+  })),
+};
+
 const BOOTCAMP_TITLE = 'Bootcamp Financiero en Gold Coast · Sábado 1 de mayo de 2027 | Revolución del Dinero';
 const BOOTCAMP_DESCRIPTION = 'Un día presencial en español para ordenar tu plata, con tus números, tus deudas, tus hábitos y tu proyección del año. Sábado 1 de mayo de 2027, de 10:00 a 20:00, en Gold Coast, Australia. $250 AUD por persona o $400 AUD para dos, con el curso completo «Proyección anual financiera» incluido.';
 
@@ -247,6 +273,14 @@ const ROUTES = [
     jsonLd: HOME_JSON_LD,
   },
   {
+    path: '/evento',
+    outputFile: 'evento/index.html',
+    title: EVENTO_TITLE,
+    description: EVENTO_DESCRIPTION,
+    image: DEFAULT_OG_IMAGE,
+    jsonLd: EVENTO_JSON_LD,
+  },
+  {
     path: '/bootcamp',
     outputFile: 'bootcamp/index.html',
     title: BOOTCAMP_TITLE,
@@ -318,6 +352,9 @@ module.exports = {
   HOME_TITLE,
   HOME_DESCRIPTION,
   HOME_JSON_LD,
+  EVENTO_TITLE,
+  EVENTO_DESCRIPTION,
+  EVENTO_JSON_LD,
   BOOTCAMP_TITLE,
   BOOTCAMP_DESCRIPTION,
   BOOTCAMP_JSON_LD,
