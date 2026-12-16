@@ -19,7 +19,7 @@ import SiteFooter from '../components/SiteFooter';
 import TestimonialsSection from '../components/TestimonialsSection';
 import Seo from '../components/Seo';
 import { refActual } from '../referido';
-import { FECHA_DIA } from '../config/bootcamp';
+import { TALLER_DIA } from '../config/taller';
 import { HOME_TITLE, HOME_DESCRIPTION, HOME_JSON_LD } from '../seoData';
 
 const APP = 'https://app.revoluciondeldinero.com';
@@ -104,9 +104,8 @@ function Home() {
         <section className="sec" id="eventos">
           <div className="wrap hm-evento">
             <div>
-              <h2>El próximo Bootcamp es el {FECHA_DIA}</h2>
-              <p>Es un sábado entero en persona, en Gold Coast, Australia</p>
-              <Link to="/bootcamp" className="btn btn-outline btn-lg">Ver el Bootcamp</Link>
+              <h2>El próximo taller es el {TALLER_DIA}</h2>
+              <p>Es en persona, en Gold Coast, Australia</p>
             </div>
             <img src={FotoSala} alt="Personas levantando la mano durante un evento de Revolución del Dinero" loading="lazy" />
           </div>
@@ -126,7 +125,6 @@ function Home() {
         links={[
           { label: 'Revolución 360', to: '/360' },
           { label: 'Ruta del Revolucionario', to: '/ruta' },
-          { label: 'Bootcamp Financiero', to: '/bootcamp' },
           { label: 'Términos', to: '/terminos' },
         ]}
         legal={['© 2026 Revolución del Dinero · Jonathan González Botero']}

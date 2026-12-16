@@ -1,5 +1,5 @@
 // Single source of truth for the Bootcamp Financiero (sábado 1 de mayo de 2027; Jonathan, 16 dic 2026: puede cambiar).
-// Para cambiar la fecha: las tres constantes de abajo y BOOTCAMP_* en src/seoData.js.
+// Para cambiar la fecha: las dos constantes de abajo y BOOTCAMP_* en src/seoData.js.
 // Imported by src/pages/Bootcamp.js and src/pages/BootcampGracias.js so no date, price
 // or link is ever typed twice.
 //
@@ -8,7 +8,6 @@
 
 export const FECHA_LARGA = 'Sábado 1 de mayo de 2027';
 export const FECHA_CORTA = 'Sáb 1 de mayo de 2027';
-export const FECHA_DIA = '1 de mayo'; // portada
 // Horario decidido por Jonathan el 9 nov: 10:00–20:00 (de 20:00 a 21:00 se recoge).
 export const HORARIO = '10:00 a 8:00pm';
 export const REGISTRO = '09:30';

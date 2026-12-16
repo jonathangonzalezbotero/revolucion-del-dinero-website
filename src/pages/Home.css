@@ -46,7 +46,6 @@
 /* ---------- eventos ---------- */
 .hm-evento { display: grid; grid-template-columns: 6fr 5fr; gap: 72px; align-items: center; }
 .hm-evento h2 { max-width: 13ch; margin-bottom: 20px; }
-.hm-evento p { margin-bottom: 28px; }
 .hm-evento img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
 .page-home .vt-sec { background: none; padding-top: 0; }
 .page-home .vt-sec .sec-head { margin: 0 0 36px; text-align: left; max-width: none; }
