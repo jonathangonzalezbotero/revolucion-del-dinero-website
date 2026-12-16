@@ -79,7 +79,9 @@ function escribir(archivo, head, body, lang) {
 }
 
 for (const route of seoData.ROUTES) {
-  const body = pintar(route.path);
+  // Los botones de enviar salen apagados y React los enciende al montar. Sin esto, un envío antes de que
+  // cargue el JavaScript sería un GET nativo con nombre, correo y teléfono en la URL (y en el píxel).
+  const body = pintar(route.path).replace(/<button type="submit"(?![^>]*\sdisabled)/g, '<button type="submit" disabled=""');
   if (!body.includes('<h1')) throw new Error(`prerender: ${route.path} salió sin <h1>`);
   escribir(route.outputFile, buildHead(route), body, route.htmlLang);
   console.log(`prerender: ${route.path} -> build/${route.outputFile}`);
