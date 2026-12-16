@@ -105,7 +105,8 @@ function Home() {
           <div className="wrap hm-evento">
             <div>
               <h2>El próximo taller es el {TALLER_DIA}</h2>
-              <p>Es en persona, en Gold Coast, Australia</p>
+              <p>Es un sábado en persona, en Gold Coast, Australia</p>
+              <Link to="/evento" className="btn btn-outline btn-lg">Ver el taller</Link>
             </div>
             <img src={FotoSala} alt="Personas levantando la mano durante un evento de Revolución del Dinero" loading="lazy" />
           </div>
