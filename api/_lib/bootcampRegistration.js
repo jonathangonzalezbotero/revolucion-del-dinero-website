@@ -11,7 +11,7 @@ const { splitName, upsertContact, addTagByName } = require('./systeme');
 // triggers a systeme.io automation that emails the Skool access link. A Bootcamp buyer
 // pays $250 for a single day — no community, no Skool. Tagging a Bootcamp buyer with
 // acceso-comunidad hands them a $1.000 product for free.
-const BOOTCAMP_TAG = 'bootcamp-nov-2026';
+const BOOTCAMP_TAG = 'bootcamp-may-2027';
 
 // Same reasoning as eventoRegistration.normalizePhone: the form is a bare <input type="tel">
 // with no country-code enforcement, and systeme.io defaults untagged numbers to its own

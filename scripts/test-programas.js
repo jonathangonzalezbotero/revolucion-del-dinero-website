@@ -74,7 +74,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   await hook({ id: 'cs_4', mode: 'subscription', subscription: 'sub_4', payment_status: 'paid', customer_details: { email: 'v@x.com' }, metadata: { oferta: 'circulo-presencial', nombre: 'Vieja Compra', tel: '0412345678' } });
   ok(calls.some(c => c[2] === 'acceso-comunidad') && !calls.some(c => c[2] === 'circulo-privado') && subUpdates.length === 1, 'circulo-presencial (en curso): mismo camino de antes');
   await hook({ id: 'cs_5', mode: 'payment', payment_status: 'paid', customer_details: { email: 'bc@x.com' }, metadata: { oferta: 'bootcamp', nombre: 'Boot Camp', tel: '0412345678' } });
-  ok(calls.some(c => c[2] === 'bootcamp-nov-2026') && !calls.some(c => c[2] === 'acceso-comunidad'), 'bootcamp: solo bootcamp-nov-2026');
+  ok(calls.some(c => c[2] === 'bootcamp-may-2027') && !calls.some(c => c[2] === 'acceso-comunidad'), 'bootcamp: solo bootcamp-may-2027');
 
   // 5. Checkout: precio correcto, precio equivocado, variable faltante
   const body = { programa: 'base', nombre: 'Ana Pérez', email: 'ana@gmail.com', tel: '0412345678', tier: 'individual', plan: 'unico', startedAt: Date.now() - 10000 };

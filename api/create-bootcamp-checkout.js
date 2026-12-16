@@ -46,7 +46,7 @@ const TIER_PRICES = {
 // api/stripe-webhook.js usa para enrutar el contacto al tag correcto.
 //
 // Este endpoint no toca el CRM: el contacto ya se creó al enviar el formulario, en
-// api/bootcamp-lead.js, con el tag `bootcamp-nov-2026`.
+// api/bootcamp-lead.js, con el tag `bootcamp-may-2027`.
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');

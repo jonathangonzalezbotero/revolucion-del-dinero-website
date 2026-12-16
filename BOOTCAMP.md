@@ -35,7 +35,7 @@ intenta cobrar con ningún fallback.
 La persona elige individual ($250) o para dos ($400) y llena el formulario
    ↓
 1. POST /api/bootcamp-lead
-   → crea/actualiza el contacto en systeme.io con el tag `bootcamp-nov-2026`
+   → crea/actualiza el contacto en systeme.io con el tag `bootcamp-may-2027`
    → fire-and-forget con keepalive; si falla, log con prefijo "bootcamp-lead:" y
      el checkout se abre IGUAL. Nunca se bloquea una venta por el CRM.
    ↓
@@ -54,7 +54,7 @@ La persona elige individual ($250) o para dos ($400) y llena el formulario
 success_url → /bootcamp/gracias     cancel_url → /bootcamp
    ↓
 6. Stripe llama a /api/stripe-webhook, que enruta por `metadata.oferta` y
-   reconfirma el contacto con `bootcamp-nov-2026`. Nada más.
+   reconfirma el contacto con `bootcamp-may-2027`. Nada más.
    ↓
 7. /bootcamp/gracias dispara `Purchase` y anuncia el curso incluido
 ```
@@ -68,7 +68,7 @@ también está activa. Es esperado, no hay que arreglarlo.
 
 ## El tag de systeme.io
 
-**`bootcamp-nov-2026`, y nada más.** No es `acceso-comunidad`: ese es del Círculo
+**`bootcamp-may-2027`, y nada más.** No es `acceso-comunidad`: ese es del Círculo
 Presencial ($1.000) y dispara el email con el acceso a Skool. El Bootcamp son $250 por un
 día, sin comunidad. El tag vive en un solo sitio: `BOOTCAMP_TAG` en
 `api/_lib/bootcampRegistration.js`.
@@ -85,7 +85,7 @@ día, sin comunidad. El tag vive en un solo sitio: `BOOTCAMP_TAG` en
 | `src/pages/Terminos.js` | `/terminos`. Política de reembolso, enlazada solo desde el pie. |
 | `api/bootcamp-lead.js` | Guarda el contacto en systeme.io antes del pago. |
 | `api/create-bootcamp-checkout.js` | Crea la Stripe Checkout Session. |
-| `api/_lib/bootcampRegistration.js` | Upsert del contacto + `bootcamp-nov-2026`. |
+| `api/_lib/bootcampRegistration.js` | Upsert del contacto + `bootcamp-may-2027`. |
 
 **Modificados** — `src/App.js` (rutas), `src/seoData.js`, `vercel.json`,
 `public/sitemap.xml`, `middleware.js`, `.env.example`, `api/stripe-webhook.js` (una rama

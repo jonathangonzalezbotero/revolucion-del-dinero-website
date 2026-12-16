@@ -23,7 +23,7 @@
  *
  * FLUJO DE COMPRA (el orden no es negociable)
  *   1. POST /api/bootcamp-lead   → crea/actualiza el contacto en systeme.io con el tag
- *                                  `bootcamp-nov-2026`. Fire-and-forget con `keepalive`:
+ *                                  `bootcamp-may-2027`. Fire-and-forget con `keepalive`:
  *                                  si el CRM falla, se registra en consola con el prefijo
  *                                  "bootcamp-lead" y el checkout se abre igual. Nunca se
  *                                  bloquea una venta por el CRM.
@@ -138,7 +138,7 @@ function Bootcamp() {
 
   useEffect(() => {
     window.fbq?.('track', 'ViewContent', {
-      content_name: 'Bootcamp Financiero Noviembre 2026',
+      content_name: 'Bootcamp Financiero Mayo 2027',
       content_category: 'bootcamp',
       currency: 'AUD',
       value: PRECIO_INDIVIDUAL,
@@ -206,7 +206,7 @@ function Bootcamp() {
       window.fbq?.('track', 'Lead', {
         em: email.toLowerCase(),
         ph: tel,
-        content_name: 'Bootcamp Financiero Noviembre 2026',
+        content_name: 'Bootcamp Financiero Mayo 2027',
         content_category: 'bootcamp',
         currency: 'AUD',
         value: seleccionado.precio,

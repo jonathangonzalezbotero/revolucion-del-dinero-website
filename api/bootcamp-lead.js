@@ -7,7 +7,7 @@ const {
   isPlausibleName,
 } = require('./_lib/antiSpam');
 
-// Guarda el contacto del Bootcamp en systeme.io con el tag `bootcamp-nov-2026` ANTES de
+// Guarda el contacto del Bootcamp en systeme.io con el tag `bootcamp-may-2027` ANTES de
 // que se abra el checkout de Stripe. Ese orden es el requisito no negociable de
 // /bootcamp: quien llena el formulario y nunca paga tiene que quedar en el CRM.
 //

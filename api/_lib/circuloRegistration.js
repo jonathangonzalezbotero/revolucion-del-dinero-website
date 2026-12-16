@@ -10,7 +10,7 @@ const { splitName, upsertContact, addTagByName } = require('./systeme');
 // `acceso-comunidad` dispara una automatización en systeme.io que manda el email de
 // bienvenida con el link de acceso a Skool. Eso es correcto acá y SOLO acá: el Círculo
 // Presencial ($1.000) es el único producto que incluye la comunidad. El Bootcamp ($250)
-// usa `bootcamp-nov-2026` y no debe llevar este tag nunca — ver la cabecera de
+// usa `bootcamp-may-2027` y no debe llevar este tag nunca — ver la cabecera de
 // _lib/bootcampRegistration.js.
 const CIRCULO_TAG = 'acceso-comunidad';
 
